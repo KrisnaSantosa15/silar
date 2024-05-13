@@ -2,6 +2,14 @@ This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next
 
 ## Getting Started
 
+Open API documentation with command:
+
+```bash
+npm run api-docs
+```
+
+copy url from terminal and paste it in browser.
+
 First, run the development server:
 
 ```bash
