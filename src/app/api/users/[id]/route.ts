@@ -76,6 +76,18 @@ export async function PUT(req: any, { params }: any) {
 export async function DELETE(req: any, { params }: any) {
   try {
     const id = parseInt(params.id);
+
+    const userExists = await prisma.user.findUnique({
+      where: { id: id },
+    });
+
+    if (!userExists) {
+      return NextResponse.json(
+        { status: "error", message: "User Not Found" },
+        { status: 404 }
+      );
+    }
+
     const user = await prisma.user.delete({
       where: { id: id },
     });
