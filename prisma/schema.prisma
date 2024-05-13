@@ -63,14 +63,14 @@ model student {
   classCode String
 
   // Relation
-  assesment       assesment[]
-  adventures_mode adventures_mode[]
-  alphabets_mode  alphabets_mode[]
-  numbers_mode    numbers_mode[]
-  silar_class     silar_class       @relation(fields: [classCode], references: [classCode])
+  assesment   assesment[]
+  adventures  adventures[]
+  alphabets   alphabets[]
+  numbers     numbers[]
+  silar_class silar_class  @relation(fields: [classCode], references: [classCode])
 }
 
-model adventures_mode {
+model adventures {
   id        Int      @id @default(autoincrement())
   duration  Int
   studentId Int
@@ -79,7 +79,7 @@ model adventures_mode {
   student   student  @relation(fields: [studentId], references: [id])
 }
 
-model alphabets_mode {
+model alphabets {
   id        Int      @id @default(autoincrement())
   alphabet  String
   duration  Int
@@ -89,7 +89,7 @@ model alphabets_mode {
   student   student  @relation(fields: [studentId], references: [id])
 }
 
-model numbers_mode {
+model numbers {
   id        Int      @id @default(autoincrement())
   number    Int
   duration  Int
