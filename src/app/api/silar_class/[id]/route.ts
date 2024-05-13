@@ -1,0 +1,102 @@
+import { NextResponse } from "next/server";
+import { PrismaClient } from "@prisma/client";
+
+const prisma = new PrismaClient();
+
+export async function GET(req: any, { params }: any) {
+  try {
+    const classCode = params.id;
+    const silarClass = await prisma.silar_class.findUnique({
+      where: { classCode: classCode },
+      include: {
+        teacher: true,
+      },
+    });
+    if (!silarClass) {
+      return NextResponse.json(
+        { status: "error", message: "Class Not Found" },
+        { status: 404 }
+      );
+    }
+    return NextResponse.json(
+      { status: "success", silarClass },
+      { status: 200 }
+    );
+  } catch (error: any) {
+    return NextResponse.json(
+      { status: "error", message: error.message || "Internal Server Error" },
+      { status: 500 }
+    );
+  }
+}
+
+export async function PUT(req: any, { params }: any) {
+  try {
+    const classCodeUpdate = params.id;
+    const silarClass = await prisma.silar_class.findUnique({
+      where: { classCode: classCodeUpdate },
+    });
+
+    if (!silarClass) {
+      return NextResponse.json(
+        { status: "error", message: "Class Not Found" },
+        { status: 404 }
+      );
+    }
+
+    const data = await req.json();
+    const { name, teacherId } = data;
+
+    const updatedClass = await prisma.silar_class.update({
+      where: { classCode: classCodeUpdate },
+      data: {
+        name,
+        teacherId,
+      },
+    });
+
+    return NextResponse.json(
+      {
+        status: "success",
+        message: "Class Updated Successfully",
+        updatedClass,
+      },
+      { status: 200 }
+    );
+  } catch (error: any) {
+    return NextResponse.json(
+      { status: "error", message: error.message || "Internal Server Error" },
+      { status: 500 }
+    );
+  }
+}
+
+export async function DELETE(req: any, { params }: any) {
+  try {
+    const classCode = params.id;
+
+    const studentExist = await prisma.silar_class.findUnique({
+      where: { classCode: classCode },
+    });
+
+    if (!studentExist) {
+      return NextResponse.json(
+        { status: "error", message: "Class Not Found" },
+        { status: 404 }
+      );
+    }
+
+    const silar_class = await prisma.silar_class.delete({
+      where: { classCode: classCode },
+    });
+    return NextResponse.json(
+      { status: "success", message: "Class Deleted Successfully", silar_class },
+      { status: 200 }
+    );
+  } catch (error: any) {
+    return NextResponse.json(
+      { status: "error", message: error.message || "Internal Server Error" },
+      { status: 500 }
+    );
+  }
+}
