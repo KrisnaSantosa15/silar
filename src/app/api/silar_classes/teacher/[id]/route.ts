@@ -21,6 +21,13 @@ export async function GET(req: any, { params }: any) {
       );
     }
 
+    if (silarClass.length === 0) {
+      return NextResponse.json(
+        { status: "error", message: "No Classes Found" },
+        { status: 404 }
+      );
+    }
+
     return NextResponse.json(
       { status: "success", silarClass },
       { status: 200 }
