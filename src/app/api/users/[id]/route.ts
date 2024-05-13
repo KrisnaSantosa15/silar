@@ -9,7 +9,7 @@ export async function GET(req: any, { params }: any) {
     const id = parseInt(params.id);
     const user = await prisma.user.findUnique({
       where: { id: id },
-      include: { Teacher: true },
+      include: { teacher: true },
     });
     if (!user) {
       return NextResponse.json(
@@ -31,6 +31,17 @@ export async function PUT(req: any, { params }: any) {
     const id = parseInt(params.id);
     const data = await req.json();
     const { email, password } = data;
+
+    const userExists = await prisma.user.findUnique({
+      where: { id: id },
+    });
+
+    if (!userExists) {
+      return NextResponse.json(
+        { status: "error", message: "User Not Found" },
+        { status: 404 }
+      );
+    }
 
     // Check if password is provided and not empty
     let hashedPassword;

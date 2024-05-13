@@ -13,88 +13,88 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-model User {
+model user {
   id        Int       @id @default(autoincrement())
   email     String    @unique
   password  String?
   createdAt DateTime  @default(now())
   updatedAt DateTime? @updatedAt
   // Relation
-  Teacher   Teacher? // One to One
+  teacher   teacher? // One to One
 }
 
-model Teacher {
-  id        Int         @id @default(autoincrement())
-  name      String
-  userId    Int         @unique
-  createdAt DateTime    @default(now())
-  updatedAt DateTime?   @updatedAt
+model teacher {
+  id          Int           @id @default(autoincrement())
+  name        String
+  userId      Int           @unique
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime?     @updatedAt
   // Relation
-  User      User        @relation(fields: [userId], references: [id]) // One to One
-  Assesment Assesment[]
-  Class     Class[]
+  user        user          @relation(fields: [userId], references: [id]) // One to One
+  assesment   assesment[]
+  silar_class silar_class[]
 }
 
-model Assesment {
+model assesment {
   id        Int      @id @default(autoincrement())
   question  String
   studentId Int
   teacherId Int
   createdAt DateTime @default(now())
   // Relation
-  Student   Student  @relation(fields: [studentId], references: [id])
-  Teacher   Teacher  @relation(fields: [teacherId], references: [id])
+  student   student  @relation(fields: [studentId], references: [id])
+  teacher   teacher  @relation(fields: [teacherId], references: [id])
 }
 
-model Class {
+model silar_class {
   classCode String    @id
   name      String
   teacherId Int
   createdAt DateTime  @default(now())
   updatedAt DateTime? @updatedAt
   // Relation
-  Student   Student[]
-  Teacher   Teacher   @relation(fields: [teacherId], references: [id])
+  student   student[]
+  teacher   teacher   @relation(fields: [teacherId], references: [id])
 }
 
-model Student {
+model student {
   id        Int    @id @default(autoincrement())
   name      String
   classCode String
 
   // Relation
-  Assesment     Assesment[]
-  AdventureMode AdventureMode[]
-  AlphabetsMode AlphabetsMode[]
-  NumbersMode   NumbersMode[]
-  Class         Class           @relation(fields: [classCode], references: [classCode])
+  assesment       assesment[]
+  adventures_mode adventures_mode[]
+  alphabets_mode  alphabets_mode[]
+  numbers_mode    numbers_mode[]
+  silar_class     silar_class       @relation(fields: [classCode], references: [classCode])
 }
 
-model AdventureMode {
+model adventures_mode {
   id        Int      @id @default(autoincrement())
   duration  Int
   studentId Int
   createdAt DateTime @default(now())
   // Relation
-  Student   Student  @relation(fields: [studentId], references: [id])
+  student   student  @relation(fields: [studentId], references: [id])
 }
 
-model AlphabetsMode {
+model alphabets_mode {
   id        Int      @id @default(autoincrement())
   alphabet  String
   duration  Int
   studentId Int
   createdAt DateTime @default(now())
   // Relation
-  Student   Student  @relation(fields: [studentId], references: [id])
+  student   student  @relation(fields: [studentId], references: [id])
 }
 
-model NumbersMode {
+model numbers_mode {
   id        Int      @id @default(autoincrement())
   number    Int
   duration  Int
   studentId Int
   createdAt DateTime @default(now())
   // Relation
-  Student   Student  @relation(fields: [studentId], references: [id])
+  student   student  @relation(fields: [studentId], references: [id])
 }
