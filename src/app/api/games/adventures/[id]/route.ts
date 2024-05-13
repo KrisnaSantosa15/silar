@@ -81,7 +81,7 @@ export async function DELETE(req: any, { params }: any) {
       where: { id: id },
     });
 
-    return NextResponse.json({ status: "success" }, { status: 200 });
+    return NextResponse.json({ status: "success", adventure }, { status: 200 });
   } catch (error: any) {
     return NextResponse.json(
       { status: "error", message: error.message || "Internal Server Error" },
