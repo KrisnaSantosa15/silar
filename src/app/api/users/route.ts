@@ -5,5 +5,5 @@ const prisma = new PrismaClient();
 
 export async function GET(req: NextRequest) {
   const users = await prisma.user.findMany({});
-  return NextResponse.json({ users });
+  return NextResponse.json({ status: "success", users }, { status: 200 });
 }

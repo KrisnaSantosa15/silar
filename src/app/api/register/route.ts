@@ -8,7 +8,7 @@ export async function POST(req: NextRequest) {
   try {
     const { email, password } = await req.json();
     if (!email || !password) {
-      throw new Error("Email and password are required");
+      throw new Error("Email and Password are Required");
     }
     const hashedPassword = await bcrypt.hash(password, 10);
     const user = await prisma.user.create({
@@ -17,7 +17,10 @@ export async function POST(req: NextRequest) {
         password: hashedPassword,
       },
     });
-    return NextResponse.json({ user }, { status: 201 });
+    return NextResponse.json(
+      { status: "success", message: "User Created Successfully", user },
+      { status: 201 }
+    );
   } catch (error: any) {
     console.error("Error:", error);
     return NextResponse.json(
