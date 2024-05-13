@@ -8,6 +8,9 @@ export async function GET(req: any, { params }: any) {
     const id = parseInt(params.id);
     const student = await prisma.student.findUnique({
       where: { id: id },
+      include: {
+        silar_class: true,
+      },
     });
     if (!student) {
       return NextResponse.json(
@@ -40,6 +43,18 @@ export async function PUT(req: any, { params }: any) {
 
     const data = await req.json();
     const { name, classCode } = data;
+
+    // Check if class code exists
+    const classExists = await prisma.silar_class.findUnique({
+      where: { classCode: classCode },
+    });
+
+    if (!classExists) {
+      return NextResponse.json(
+        { status: "error", message: "Class Code Doesn't Exists" },
+        { status: 404 }
+      );
+    }
 
     const updatedTeacher = await prisma.student.update({
       where: { id: id },
