@@ -7,6 +7,9 @@ const prisma = new PrismaClient();
 export async function POST(req: NextRequest) {
   try {
     const { email, password } = await req.json();
+    if (!email || !password) {
+      throw new Error("Email and password are required");
+    }
     const hashedPassword = await bcrypt.hash(password, 10);
     const user = await prisma.user.create({
       data: {
@@ -14,13 +17,12 @@ export async function POST(req: NextRequest) {
         password: hashedPassword,
       },
     });
-    return NextResponse.json({ user });
-  } catch (error) {
-    if (error instanceof Error) {
-      return NextResponse.json(
-        { status: "error", message: error.message },
-        { status: 500 }
-      );
-    }
+    return NextResponse.json({ user }, { status: 201 });
+  } catch (error: any) {
+    console.error("Error:", error);
+    return NextResponse.json(
+      { status: "error", message: error.message || "Internal Server Error" },
+      { status: 500 }
+    );
   }
 }

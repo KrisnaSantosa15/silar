@@ -8,7 +8,7 @@ const prisma = new PrismaClient();
 export const authOptions: NextAuthOptions = {
   providers: [
     Credentials({
-      name: "Sign In",
+      name: "Credentials",
       credentials: {
         email: {
           label: "Email",
@@ -60,6 +60,9 @@ export const authOptions: NextAuthOptions = {
         },
       };
     },
+  },
+  session: {
+    strategy: "jwt",
   },
   jwt: {
     secret: "silar-dream-team",
