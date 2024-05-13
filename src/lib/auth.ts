@@ -65,7 +65,7 @@ export const authOptions: NextAuthOptions = {
     strategy: "jwt",
   },
   jwt: {
-    secret: "silar-dream-team",
+    secret: process.env.JWT_SECRET,
     maxAge: 60 * 60 * 24 * 30,
   },
 };
