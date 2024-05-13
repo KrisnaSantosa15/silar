@@ -15,14 +15,14 @@ export async function GET(req: any, { params }: any) {
     });
     if (!adventures) {
       return NextResponse.json(
-        { status: "error", message: "Adventures Not Found" },
+        { status: "error", message: "Adventures Data Not Found" },
         { status: 404 }
       );
     }
 
     if (adventures.length === 0) {
       return NextResponse.json(
-        { status: "error", message: "No Adventures Found" },
+        { status: "error", message: "No Adventures Data Found" },
         { status: 404 }
       );
     }
