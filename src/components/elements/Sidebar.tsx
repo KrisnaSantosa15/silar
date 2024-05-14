@@ -1,0 +1,220 @@
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useRef } from "react";
+
+const Sidebar = ({
+    isOpen,
+    toggleSidebar,
+}: {
+    isOpen: boolean;
+    toggleSidebar: () => void;
+}) => {
+    const contactModal: any = useRef(null);
+
+    const showModal = () => {
+        if (contactModal.current) {
+            contactModal.current.showModal();
+        }
+    };
+
+    const pathname = usePathname();
+
+    return (
+        <>
+            {/* SIDEBAR */}
+            <div
+                className={`${
+                    isOpen ? "open " : ""
+                }bg-white group fixed h-full w-[78px] z-10 transition-all duration-500 ease-in-out px-3.5 py-1.5 left-0 top-0 border border-r border-gray-300 [&.open]:w-[250px] hidden sm:block`}
+            >
+                <div className="h-[60px] flex justify-between items-center relative">
+                    <div>
+                        <Link
+                            href="/dashboard"
+                            className="text-2xl font-semibold opacity-0 transition-all duration-75 ease-in-out group-[.open]:opacity-100"
+                        >
+                            SILAR
+                        </Link>
+                    </div>
+                    <i
+                        className="material-symbols-outlined h-[60px] min-w-[50px] !leading-[60px] text-center absolute -translate-y-2/4 !text-xl transition-all duration-500 ease-in-out cursor-pointer right-0 top-2/4"
+                        onClick={() => toggleSidebar()}
+                    >
+                        {isOpen ? "menu_open" : "menu"}
+                    </i>
+                </div>
+                {/* <p
+                class="text-sm opacity-0 transition-all duration-75 ease-in-out hidden group-[.open]:opacity-100 group-[.open]:block"
+            >
+                Sistem Informasi Sign Language Augmented Reality
+            </p> */}
+                <ul className="h-full mt-5">
+                    <li className="group/nav-link relative mx-0 my-2">
+                        <Link
+                            href="/dashboard"
+                            className={`${
+                                pathname === "/dashboard"
+                                    ? "bg-cyan-700 text-white "
+                                    : ""
+                            }flex h-full w-full items-center no-underline transition-all duration-500 ease-in-out rounded-lg group-hover/nav-link:bg-cyan-700 group-hover/nav-link:text-white`}
+                        >
+                            <i
+                                className={`${
+                                    pathname === "/dashboard" ? "filled " : ""
+                                }material-symbols-outlined h-[50px] min-w-[47px] !text-xl text-center !leading-[50px]`}
+                            >
+                                window
+                            </i>
+                            <span className="whitespace-nowrap opacity-0 pointer-events-none text-sm group-[.open]:opacity-100 group-[.open]:pointer-events-auto">
+                                Dashboard
+                            </span>
+                        </Link>
+                        <span className="bg-white absolute z-10 shadow-lg rounded text-sm opacity-0 whitespace-nowrap pointer-events-none transition-all duration-500 ease-in-out px-3 py-1.5 left-[calc(100%_+_15px)] -top-5 group-[.open]:hidden group-hover/nav-link:opacity-100 group-hover/nav-link:pointer-events-auto group-hover/nav-link:-translate-y-2/4 group-hover/nav-link:top-2/4">
+                            Dashboard
+                        </span>
+                    </li>
+                    <li className="group/nav-link relative mx-0 my-2">
+                        <Link
+                            href="/dashboard/settings"
+                            className={`${
+                                pathname === "/dashboard/settings"
+                                    ? "bg-cyan-700 text-white "
+                                    : ""
+                            }flex h-full w-full items-center no-underline transition-all duration-500 ease-in-out rounded-lg group-hover/nav-link:bg-cyan-700 group-hover/nav-link:text-white`}
+                        >
+                            <i
+                                className={`${
+                                    pathname === "/dashboard/settings"
+                                        ? "filled "
+                                        : ""
+                                }material-symbols-outlined h-[50px] min-w-[47px] !text-xl text-center !leading-[50px]`}
+                            >
+                                settings
+                            </i>
+                            <span className="whitespace-nowrap opacity-0 pointer-events-none text-sm group-[.open]:opacity-100 group-[.open]:pointer-events-auto">
+                                Settings
+                            </span>
+                        </Link>
+                        <span className="bg-white absolute z-10 shadow-lg rounded text-sm opacity-0 whitespace-nowrap pointer-events-none transition-all duration-500 ease-in-out px-3 py-1.5 left-[calc(100%_+_15px)] -top-5 group-[.open]:hidden group-hover/nav-link:opacity-100 group-hover/nav-link:pointer-events-auto group-hover/nav-link:-translate-y-2/4 group-hover/nav-link:top-2/4">
+                            Settings
+                        </span>
+                    </li>
+                    <li className="group/nav-link relative mx-0 my-2">
+                        <button
+                            type="button"
+                            onClick={showModal}
+                            className="flex h-full w-full items-center no-underline transition-all duration-500 ease-in-out rounded-lg group-hover/nav-link:bg-cyan-700 group-hover/nav-link:text-white"
+                        >
+                            <i className="material-symbols-outlined h-[50px] min-w-[47px] !text-xl text-center !leading-[50px]">
+                                contacts
+                            </i>
+                            <span className="whitespace-nowrap opacity-0 pointer-events-none text-sm group-[.open]:opacity-100 group-[.open]:pointer-events-auto">
+                                Admin Contact
+                            </span>
+                        </button>
+                        <span className="bg-white absolute z-10 shadow-lg rounded text-sm opacity-0 whitespace-nowrap pointer-events-none transition-all duration-500 ease-in-out px-3 py-1.5 left-[calc(100%_+_15px)] -top-5 group-[.open]:hidden group-hover/nav-link:opacity-100 group-hover/nav-link:pointer-events-auto group-hover/nav-link:-translate-y-2/4 group-hover/nav-link:top-2/4">
+                            Admin Contact
+                        </span>
+                    </li>
+                    <li className="mx-0 my-2 fixed h-[60px] w-[78px] transition-all duration-[0.5s] ease-[ease] overflow-hidden px-3.5 py-2.5 left-0 -bottom-2 group-[.open]:w-[250px] group-[.open]:border-t group-[.open]:border-gray-300">
+                        <div className="flex items-center flex-nowrap">
+                            <div>
+                                <div className="text-sm whitespace-nowrap">
+                                    Akwan Cakra
+                                </div>
+                                <div className="text-xs whitespace-nowrap">
+                                    Administrator
+                                </div>
+                            </div>
+                        </div>
+                        <a href="#">
+                            <i
+                                className="material-symbols-outlined text-white bg-cyan-700 !text-xl h-[60px] min-w-[50px] text-center !leading-[60px] absolute -translate-y-2/4 w-full transition-all duration-500 ease-in-out right-0 top-2/4 group-[.open]:w-[50px] group-[.open]:bg-none hover:text-white"
+                                id="log_out"
+                            >
+                                logout
+                            </i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            {/* BOTTOM BAR */}
+            <div className="fixed bottom-0 border-t border-gray-300 grid grid-cols-3 w-full h-16 bg-white z-20 sm:hidden">
+                <Link
+                    href="/dashboard"
+                    className={`${
+                        pathname === "/dashboard" ? "text-cyan-500 " : ""
+                    }flex flex-col justify-center items-center transition-colors duration-200 ease-in-out  hover:text-cyan-500`}
+                >
+                    <span
+                        className={`${
+                            pathname === "/dashboard" ? "filled " : ""
+                        }material-symbols-outlined`}
+                    >
+                        {" "}
+                        home{" "}
+                    </span>
+                    <p className="text-xs">Home</p>
+                </Link>
+                <Link
+                    href="/dashboard/settings"
+                    className={`${
+                        pathname === "/dashboard/settings"
+                            ? "text-cyan-500 "
+                            : ""
+                    }flex flex-col justify-center items-center transition-colors duration-200 ease-in-out  hover:text-cyan-500`}
+                >
+                    <span
+                        className={`${
+                            pathname === "/dashboard/settings" ? "filled " : ""
+                        }material-symbols-outlined`}
+                    >
+                        {" "}
+                        settings{" "}
+                    </span>
+                    <p className="text-xs">Settings</p>
+                </Link>
+                <button
+                    type="button"
+                    onClick={showModal}
+                    className="flex flex-col justify-center items-center transition-colors duration-200 ease-in-out hover:text-cyan-500"
+                >
+                    <span className="material-symbols-outlined">
+                        {" "}
+                        contacts{" "}
+                    </span>
+                    <p className="text-xs">Contact</p>
+                </button>
+            </div>
+
+            {/* CONTACT DIALOG */}
+            <dialog
+                className="modal modal-bottom sm:modal-middle"
+                ref={contactModal}
+            >
+                <div className="modal-box rounded-lg p-4">
+                    <h3 className="font-bold text-lg">Hello!</h3>
+                    <p className="py-4">
+                        Press ESC key or click outside to close
+                    </p>
+                    <div className="modal-action">
+                        <form method="dialog">
+                            <button
+                                type="submit"
+                                className="btn py-2 px-3 text-sm h-fit min-h-fit"
+                            >
+                                Close
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                <form method="dialog" className="modal-backdrop">
+                    <button type="submit">close</button>
+                </form>
+            </dialog>
+        </>
+    );
+};
+
+export default Sidebar;
