@@ -8,6 +8,7 @@ import AssemenNumericList from "@/components/elements/content/AsesmenNumericList
 import Link from "next/link";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { useEffect } from "react";
+import Banner from "@/components/elements/banners/Banner";
 
 const Page = () => {
     const router = useRouter();
@@ -18,21 +19,21 @@ const Page = () => {
     const dropdownClassItems = [
         {
             icon: "abc",
-            text: "Asesmen Alfabet",
+            text: "Assessment Alphabet",
             type: "default",
-            url: "#",
+            url: `/dashboard/class/${id}/student/${studentId}/assessment/alphabet`,
         },
         {
             icon: "123",
-            text: "Asesmen Numerik",
+            text: "Assessment Numeric",
             type: "default",
-            url: "#",
+            url: `/dashboard/class/${id}/student/${studentId}/assessment/numeric`,
         },
         {
             icon: "landscape",
-            text: "Asesmen Adventure",
+            text: "Assessment Adventure",
             type: "default",
-            url: "#",
+            url: `/dashboard/class/${id}/student/${studentId}/assessment/adventure`,
         },
     ];
 
@@ -58,14 +59,10 @@ const Page = () => {
     return (
         <main className="relative min-h-screen left-0 w-full transition-all duration-500 ease-in-out z-0 top-0 p-4 sm:group-[.open]:w-[calc(100%_-_250px)] sm:group-[.open]:left-[250px] sm:left-[78px] sm:w-[calc(100%_-_78px)]">
             <section className="mx-auto max-w-7xl mb-4">
-                <div className="rounded-lg p-4 w-full flex items-center bg-gradient-to-r from-cyan-400 to-cyan-600 h-28 sm:h-36">
-                    <div>
-                        <p className="text-white text-sm -mb-1">Student</p>
-                        <p className="font-semibold tracking-tight text-xl text-white">
-                            Akmal Wirajo - {studentId}
-                        </p>
-                    </div>
-                </div>
+                <Banner
+                    textMain="Student Name"
+                    textSecondary="Assessment History"
+                />
                 <div className="flex justify-between items-center my-3">
                     <Link
                         href={`/dashboard/class/${id}`}

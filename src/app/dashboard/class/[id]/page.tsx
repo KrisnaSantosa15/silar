@@ -5,18 +5,30 @@ import Link from "next/link";
 import "chart.js/auto";
 import StudentCard from "@/components/elements/cards/StudentCard";
 import BarChart from "@/components/elements/charts/BarChart";
+import { fetcher } from "@/utils/db/fetcher";
+import { SilarClass } from "@/types/class.tyoes";
+import useSWR from "swr";
+import { Student } from "@/types/student.types";
 
 const Page = () => {
     const { id } = useParams();
 
+    const { data, error, isLoading } = useSWR(
+        `/api/silar_classes/${id}`,
+        fetcher
+    );
+    const silarClass: SilarClass = data?.silarClass;
+
     return (
         <main className="relative min-h-screen left-0 w-full transition-all duration-500 ease-in-out z-0 top-0 p-4 sm:group-[.open]:w-[calc(100%_-_250px)] sm:group-[.open]:left-[250px] sm:left-[78px] sm:w-[calc(100%_-_78px)]">
             <section className="mx-auto max-w-7xl mb-4">
-                <div className="rounded-lg p-4 w-full flex items-center bg-gradient-to-r from-cyan-400 to-cyan-600 h-28 sm:h-36">
+                <div
+                    className={`rounded-lg p-4 w-full flex items-center bg-gradient-to-r from-cyan-400 to-cyan-700 h-28 sm:h-36`}
+                >
                     <div>
                         <p className="text-white text-sm -mb-1">Class</p>
                         <p className="font-semibold tracking-tight text-xl text-white">
-                            SDN LabSchool
+                            {silarClass?.name || "Class Name"}
                         </p>
                     </div>
                 </div>
@@ -72,9 +84,11 @@ const Page = () => {
                         </div>
                     </div>
                     <div className="grid grid-cols-2 gap-2 group-[.open]:grid-cols-2 md:group-[.open]:grid-cols-4 md:grid-cols-4">
-                        {Array.from({ length: 6 }, (_, i) => (
-                            <StudentCard key={i} />
-                        ))}
+                        {silarClass?.student?.map(
+                            (item: Student, i: number) => (
+                                <StudentCard key={i} id={id} student={item} />
+                            )
+                        )}
                     </div>
                 </div>
             </section>

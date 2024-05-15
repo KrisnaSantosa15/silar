@@ -1,7 +1,7 @@
 type BannerRules = {
     textMain: string;
     textSecondary: string;
-    className: string;
+    className?: string;
     color?: "default" | "info" | "success" | "warning" | "error";
 };
 
