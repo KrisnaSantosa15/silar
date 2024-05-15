@@ -50,6 +50,7 @@ model silar_class {
   classCode String    @id
   name      String
   teacherId Int
+  bgColor   String?   @default("from-cyan-300 to-cyan-800")
   createdAt DateTime  @default(now())
   updatedAt DateTime? @updatedAt
   // Relation

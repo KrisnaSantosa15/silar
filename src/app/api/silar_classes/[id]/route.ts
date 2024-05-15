@@ -45,12 +45,13 @@ export async function PUT(req: any, { params }: any) {
     }
 
     const data = await req.json();
-    const { name, teacherId } = data;
+    const { name, teacherId, bgColor } = data;
 
     const updatedClass = await prisma.silar_class.update({
       where: { classCode: classCodeUpdate },
       data: {
         name,
+        bgColor,
         teacherId,
       },
     });

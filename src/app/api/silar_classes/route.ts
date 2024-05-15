@@ -17,7 +17,7 @@ export async function GET(req: NextRequest) {
 export async function POST(req: NextRequest) {
   try {
     const data = await req.json();
-    const { name, teacherId } = data;
+    const { name, teacherId, bgColor } = data;
 
     if (!name) {
       return NextResponse.json(
@@ -48,6 +48,7 @@ export async function POST(req: NextRequest) {
       data: {
         name,
         classCode,
+        bgColor,
         teacherId,
       },
     });
