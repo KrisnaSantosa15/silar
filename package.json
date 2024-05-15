@@ -12,13 +12,15 @@
   "dependencies": {
     "@prisma/client": "^5.13.0",
     "bcrypt": "^5.1.1",
+    "chart.js": "^4.4.2",
     "daisyui": "^4.11.1",
     "formik": "^2.4.6",
     "next": "14.2.3",
     "next-auth": "^4.24.7",
     "react": "^18",
+    "react-chartjs-2": "^5.2.0",
     "react-dom": "^18",
-    "sooner": "^1.1.4",
+    "sonner": "^1.4.41",
     "swr": "^2.2.5",
     "yup": "^1.4.0"
   },
