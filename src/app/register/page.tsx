@@ -109,10 +109,10 @@ const Page = () => {
                         Log In with Google
                     </button>
                     <p className="text-sm text-gray-400 text-center mt-3">
-                        Already have an account?
-                        <a href="login.html" className="hover:text-primary">
+                        Already have an account?{" "}
+                        <Link href={"/login"} className="hover:text-primary">
                             Login now
-                        </a>
+                        </Link>
                     </p>
                 </form>
             </div>

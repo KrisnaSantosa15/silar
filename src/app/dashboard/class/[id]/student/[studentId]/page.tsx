@@ -12,7 +12,7 @@ import { useEffect } from "react";
 const Page = () => {
     const router = useRouter();
     const searchParams = useSearchParams();
-    const { id } = useParams();
+    const { id, studentId } = useParams();
     const type = searchParams.get("type");
 
     const dropdownClassItems = [
@@ -49,7 +49,9 @@ const Page = () => {
             type !== "numeric" &&
             type !== "adventure"
         ) {
-            router.push(`/dashboard/student/${id}?type=alphabets`);
+            router.push(
+                `/dashboard/class/${id}/student/${studentId}?type=alphabets`
+            );
         }
     }, []);
 
@@ -60,13 +62,13 @@ const Page = () => {
                     <div>
                         <p className="text-white text-sm -mb-1">Student</p>
                         <p className="font-semibold tracking-tight text-xl text-white">
-                            Akmal Wirajo - {id}
+                            Akmal Wirajo - {studentId}
                         </p>
                     </div>
                 </div>
                 <div className="flex justify-between items-center my-3">
                     <Link
-                        href={"/dashboard/class"}
+                        href={`/dashboard/class/${id}`}
                         className="btn btn-primary text-white py-2 px-3 text-sm h-fit min-h-fit"
                     >
                         <span className="material-symbols-outlined filled !text-xl !leading-4">

@@ -1,11 +1,14 @@
 "use client";
 
+import { useParams } from "next/navigation";
 import Link from "next/link";
 import "chart.js/auto";
 import StudentCard from "@/components/elements/cards/StudentCard";
 import BarChart from "@/components/elements/charts/BarChart";
 
 const Page = () => {
+    const { id } = useParams();
+
     return (
         <main className="relative min-h-screen left-0 w-full transition-all duration-500 ease-in-out z-0 top-0 p-4 sm:group-[.open]:w-[calc(100%_-_250px)] sm:group-[.open]:left-[250px] sm:left-[78px] sm:w-[calc(100%_-_78px)]">
             <section className="mx-auto max-w-7xl mb-4">
@@ -20,7 +23,7 @@ const Page = () => {
                 <div className="flex justify-between items-center my-3">
                     <p className="text-header">Statistics</p>
                     <Link
-                        href={"/dashboard/class/settings"}
+                        href={`/dashboard/class/${id}/settings`}
                         className="btn btn-primary text-white py-2 px-3 text-sm h-fit min-h-fit"
                     >
                         Class Settings

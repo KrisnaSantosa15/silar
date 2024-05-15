@@ -21,7 +21,7 @@ const StudentCard = () => {
         <div className="group/card border border-gray-300 p-2 rounded-lg min-h-32 flex flex-col justify-between transition-shadow duration-200 ease-in-out hover:shadow-lg">
             <div className="flex justify-between items-center">
                 <Link
-                    href={"/dashboard/student/23"}
+                    href={`/dashboard/class/1/student/23?type=alphabets`}
                     className="font-semibold tracking-tight text-base lg:text-nowrap transition-colors duration-100 ease-in-out hover:text-cyan-600 sm:text-lg"
                 >
                     Ucok Akmal

@@ -28,8 +28,8 @@ const Button = ({
     const typeList = {
         primary: "btn-primary text-white",
         secondary: "btn-secondary",
-        error: "btn-error",
-        ghost: "btn-ghost",
+        error: "btn-error text-white",
+        ghost: "btn-ghost border-gray-300",
     };
 
     return (

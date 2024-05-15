@@ -1,5 +1,6 @@
 "use client";
 
+import Banner from "@/components/elements/banners/Banner";
 import Link from "next/link";
 import { useRef } from "react";
 
@@ -15,14 +16,7 @@ const Page = () => {
     return (
         <main className="relative min-h-screen left-0 w-full transition-all duration-500 ease-in-out z-0 top-0 p-4 sm:group-[.open]:w-[calc(100%_-_250px)] sm:group-[.open]:left-[250px] sm:left-[78px] sm:w-[calc(100%_-_78px)]">
             <section className="mx-auto max-w-7xl mb-4">
-                <div className="rounded-lg p-4 w-full flex items-center bg-gradient-to-r from-cyan-400 to-cyan-600 h-28 sm:h-36">
-                    <div>
-                        <p className="text-white text-sm -mb-1">Settings</p>
-                        <p className="font-semibold tracking-tight text-xl text-white">
-                            SILAR
-                        </p>
-                    </div>
-                </div>
+                <Banner textMain="SILAR" textSecondary="Settings" />
                 <div className="my-5">
                     <p className="text-header">Personalize</p>
                     <div className="divider my-0" />
