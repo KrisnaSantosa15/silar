@@ -1,3 +1,4 @@
+import { signOut } from "next-auth/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef } from "react";
@@ -9,7 +10,7 @@ const Sidebar = ({
     isOpen: boolean;
     toggleSidebar: () => void;
 }) => {
-    const contactModal: any = useRef(null);
+    const contactModal = useRef<HTMLDialogElement>(null);
 
     const showModal = () => {
         if (contactModal.current) {
@@ -127,14 +128,14 @@ const Sidebar = ({
                                 </div>
                             </div>
                         </div>
-                        <a href="#">
+                        <button type="button" onClick={() => signOut()}>
                             <i
                                 className="material-symbols-outlined text-white bg-cyan-700 !text-xl h-[60px] min-w-[50px] text-center !leading-[60px] absolute -translate-y-2/4 w-full transition-all duration-500 ease-in-out right-0 top-2/4 group-[.open]:w-[50px] group-[.open]:bg-none hover:text-white"
                                 id="log_out"
                             >
                                 logout
                             </i>
-                        </a>
+                        </button>
                     </li>
                 </ul>
             </div>

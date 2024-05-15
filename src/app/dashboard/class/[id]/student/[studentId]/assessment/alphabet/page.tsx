@@ -2,8 +2,11 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useParams } from "next/navigation";
 
 const Page = () => {
+    const { id, studentId } = useParams();
+
     return (
         <main className="relative min-h-screen left-0 w-full transition-all duration-500 ease-in-out z-0 top-0 p-4 sm:group-[.open]:w-[calc(100%_-_250px)] sm:group-[.open]:left-[250px] sm:left-[78px] sm:w-[calc(100%_-_78px)]">
             <section className="mx-auto max-w-7xl mb-4">
@@ -380,15 +383,15 @@ const Page = () => {
                                             cancel
                                         </span>
                                     </button>
-                                    <a
-                                        href="assessment-result.html"
+                                    <Link
+                                        href={`/dashboard/class/${id}/student/${studentId}/assessment/alphabet/result`}
                                         className="btn btn-primary rounded-md text-white py-2 px-3 text-sm h-fit min-h-fit"
                                     >
                                         See Result
                                         <span className="material-symbols-outlined !text-xl !leading-4">
                                             assignment_turned_in
                                         </span>
-                                    </a>
+                                    </Link>
                                 </div>
                             </form>
                         </div>

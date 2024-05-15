@@ -1,10 +1,96 @@
 "use client";
 
+import Banner from "@/components/elements/banners/Banner";
+import Button from "@/components/elements/buttons/Button";
+import DropdownColor from "@/components/elements/buttons/DropdownColor";
 import Link from "next/link";
 
 const Page = () => {
+    const dropdownItems = [
+        {
+            content: (
+                <>
+                    <div className="w-8 h-8 rounded-md bg-gradient-to-br from-cyan-300 to-cyan-800"></div>
+                    Electric Lagoon
+                </>
+            ),
+            onClick: () => {},
+        },
+        {
+            content: (
+                <>
+                    <div className="w-8 h-8 rounded-md bg-gradient-to-br from-purple-300 to-purple-800"></div>
+                    Royal Amethyst
+                </>
+            ),
+            onClick: () => {},
+        },
+        {
+            content: (
+                <>
+                    <div className="w-8 h-8 rounded-md bg-gradient-to-br from-yellow-300 to-yellow-800" />
+                    Sunny Delight
+                </>
+            ),
+            onClick: () => {},
+        },
+        {
+            content: (
+                <>
+                    <div className="w-8 h-8 rounded-md bg-gradient-to-br from-red-300 to-red-800" />
+                    Fiery Passion
+                </>
+            ),
+            onClick: () => {},
+        },
+        {
+            content: (
+                <>
+                    <div className="w-8 h-8 rounded-md bg-gradient-to-br from-purple-400 to-red-800" />
+                    Mystic Ember
+                </>
+            ),
+            onClick: () => {},
+        },
+        {
+            content: (
+                <>
+                    <div className="w-8 h-8 rounded-md bg-gradient-to-br from-cyan-400 to-purple-800" />
+                    Cosmic Twilight
+                </>
+            ),
+            onClick: () => {},
+        },
+        {
+            content: (
+                <>
+                    <div className="w-8 h-8 rounded-md bg-gradient-to-br from-purple-400 to-green-600" />
+                    Toxic Jungle
+                </>
+            ),
+            onClick: () => {},
+        },
+    ];
+
     return (
         <main className="relative min-h-screen left-0 w-full transition-all duration-500 ease-in-out z-0 top-0 p-4 sm:group-[.open]:w-[calc(100%_-_250px)] sm:group-[.open]:left-[250px] sm:left-[78px] sm:w-[calc(100%_-_78px)]">
+            <Banner
+                textMain="Class"
+                textSecondary="Add New"
+                className="mx-auto max-w-7xl mb-3"
+            />
+
+            <div className="mx-auto max-w-7xl mb-3">
+                <Link href={"/dashboard"}>
+                    <Button
+                        text="Back"
+                        textPosition="right"
+                        icon="chevron_left"
+                        type="ghost"
+                    />
+                </Link>
+            </div>
+
             <section className="mx-auto max-w-7xl mb-4 gap-2 grid grid-cols-1 group-[.open]:grid-cols-1 sm:grid-cols-2 lg:group-[.open]:grid-cols-2">
                 <div className="border border-gray-300 rounded-lg p-4">
                     <p className="text-header">Class Form</p>
@@ -36,7 +122,26 @@ const Page = () => {
                                     defaultValue={""}
                                 />
                             </label>
-                            <label className="form-control w-full">
+                            <div className="my-3">
+                                <p className="text-sm mb-2 px-1">
+                                    Change Color
+                                </p>
+                                <DropdownColor
+                                    dropdownItems={dropdownItems}
+                                    width="w-full"
+                                >
+                                    <div className="flex w-full justify-between items-center">
+                                        <div className="flex gap-2 items-center">
+                                            <div className="w-8 h-8 rounded-md bg-gradient-to-br from-cyan-300 to-cyan-800"></div>
+                                            Electric Lagoon
+                                        </div>
+                                        <span className="material-symbols-outlined !text-xl !leading-[0]">
+                                            expand_more
+                                        </span>
+                                    </div>
+                                </DropdownColor>
+                            </div>
+                            {/* <label className="form-control w-full">
                                 <div className="label">
                                     <span className="label-text">
                                         Class Code
@@ -64,7 +169,7 @@ const Page = () => {
                                         </span>
                                     </button>
                                 </div>
-                            </label>
+                            </label> */}
                         </div>
                         <div className="flex justify-end items-center gap-2">
                             <Link
@@ -82,6 +187,7 @@ const Page = () => {
                         </div>
                     </form>
                 </div>
+
                 <div>
                     <p className="text-header">Preview</p>
                     <div className="group/class border border-gray-300 rounded-lg transition-shadow duration-200 ease-in-out hover:shadow-lg">

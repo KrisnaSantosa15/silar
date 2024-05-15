@@ -1,11 +1,15 @@
 "use client";
 
+import DropdownColor from "@/components/elements/buttons/DropdownColor";
 // import { Metadata } from "next";
 import Link from "next/link";
+import { useParams } from "next/navigation";
 import { useRef, useState } from "react";
 import { toast } from "sonner";
 
 const Page = () => {
+    const { id } = useParams();
+
     const [inviteCode] = useState("AJ8003");
     const modalDeleteRef: any = useRef(null);
 
@@ -26,6 +30,72 @@ const Page = () => {
             });
     };
 
+    const dropdownItems = [
+        {
+            content: (
+                <>
+                    <div className="w-8 h-8 rounded-md bg-gradient-to-br from-cyan-300 to-cyan-800"></div>
+                    Electric Lagoon
+                </>
+            ),
+            onClick: () => {},
+        },
+        {
+            content: (
+                <>
+                    <div className="w-8 h-8 rounded-md bg-gradient-to-br from-purple-300 to-purple-800"></div>
+                    Royal Amethyst
+                </>
+            ),
+            onClick: () => {},
+        },
+        {
+            content: (
+                <>
+                    <div className="w-8 h-8 rounded-md bg-gradient-to-br from-yellow-300 to-yellow-800" />
+                    Sunny Delight
+                </>
+            ),
+            onClick: () => {},
+        },
+        {
+            content: (
+                <>
+                    <div className="w-8 h-8 rounded-md bg-gradient-to-br from-red-300 to-red-800" />
+                    Fiery Passion
+                </>
+            ),
+            onClick: () => {},
+        },
+        {
+            content: (
+                <>
+                    <div className="w-8 h-8 rounded-md bg-gradient-to-br from-purple-400 to-red-800" />
+                    Mystic Ember
+                </>
+            ),
+            onClick: () => {},
+        },
+        {
+            content: (
+                <>
+                    <div className="w-8 h-8 rounded-md bg-gradient-to-br from-cyan-400 to-purple-800" />
+                    Cosmic Twilight
+                </>
+            ),
+            onClick: () => {},
+        },
+        {
+            content: (
+                <>
+                    <div className="w-8 h-8 rounded-md bg-gradient-to-br from-purple-400 to-green-600" />
+                    Toxic Jungle
+                </>
+            ),
+            onClick: () => {},
+        },
+    ];
+
     return (
         <main className="relative min-h-screen left-0 w-full transition-all duration-500 ease-in-out z-0 top-0 p-4 sm:group-[.open]:w-[calc(100%_-_250px)] sm:group-[.open]:left-[250px] sm:left-[78px] sm:w-[calc(100%_-_78px)]">
             <section className="mx-auto max-w-7xl mb-4">
@@ -38,7 +108,7 @@ const Page = () => {
                     </div>
                 </div>
                 <Link
-                    href="/dashboard/class"
+                    href={`/dashboard/class/${id}`}
                     className="btn btn-primary text-white py-2 px-3 mt-3 text-sm h-fit min-h-fit"
                 >
                     <span className="material-symbols-outlined filled !text-xl !leading-4">
@@ -51,98 +121,13 @@ const Page = () => {
                     <div className="divider my-0" />
                     <div className="flex justify-between items-center my-3">
                         <p>Change Color</p>
-                        <div className="relative inline-block text-left">
-                            <div>
-                                <button
-                                    id="menu-button"
-                                    type="button"
-                                    className="btn btn-ghost border-gray-300 py-2 px-3 text-sm h-fit min-h-fit"
-                                    aria-expanded="true"
-                                    aria-haspopup="true"
-                                    // onclick="dropdownToggle()"
-                                >
-                                    Options
-                                    <span className="material-symbols-outlined !text-xl !leading-4 pointer-events-none">
-                                        expand_more
-                                    </span>
-                                </button>
-                            </div>
-                            <div
-                                id="menu-dropdown"
-                                className="absolute right-0 z-20 mt-2 w-44 origin-top-right rounded-md bg-white shadow-lg ring-1 ring-black ring-opacity-5 transition-all ease-in-out duration-100 hidden opacity-0 scale-95 focus:outline-none sm:w-56"
-                                role="menu"
-                                aria-orientation="vertical"
-                                aria-labelledby="menu-button"
-                                tabIndex={-1}
-                            >
-                                <div className="py-1" role="none">
-                                    {/* Active: "bg-gray-100 text-gray-900", Not Active: "text-gray-700" */}
-                                    <button
-                                        type="button"
-                                        className="text-gray-700 w-full flex items-center gap-2 px-4 py-2 text-sm transition-colors duration-150 ease-in-out hover:bg-gray-200"
-                                        role="menuitem"
-                                        tabIndex={-1}
-                                    >
-                                        <div className="w-8 h-8 rounded-md bg-gradient-to-br from-cyan-300 to-cyan-800" />
-                                        Cyan Blaze
-                                    </button>
-                                    <button
-                                        type="button"
-                                        className="text-gray-700 w-full flex items-center gap-2 px-4 py-2 text-sm transition-colors duration-150 ease-in-out hover:bg-gray-200"
-                                        role="menuitem"
-                                        tabIndex={-1}
-                                    >
-                                        <div className="w-8 h-8 rounded-md bg-gradient-to-br from-purple-300 to-purple-800" />
-                                        Purple Blaze
-                                    </button>
-                                    <button
-                                        type="button"
-                                        className="text-gray-700 w-full flex items-center gap-2 px-4 py-2 text-sm transition-colors duration-150 ease-in-out hover:bg-gray-200"
-                                        role="menuitem"
-                                        tabIndex={-1}
-                                    >
-                                        <div className="w-8 h-8 rounded-md bg-gradient-to-br from-yellow-300 to-yellow-800" />
-                                        Yellow Blaze
-                                    </button>
-                                    <button
-                                        type="button"
-                                        className="text-gray-700 w-full flex items-center gap-2 px-4 py-2 text-sm transition-colors duration-150 ease-in-out hover:bg-gray-200"
-                                        role="menuitem"
-                                        tabIndex={-1}
-                                    >
-                                        <div className="w-8 h-8 rounded-md bg-gradient-to-br from-red-300 to-red-800" />
-                                        Red Blaze
-                                    </button>
-                                    <button
-                                        type="button"
-                                        className="text-gray-700 w-full flex items-center gap-2 px-4 py-2 text-sm transition-colors duration-150 ease-in-out hover:bg-gray-200"
-                                        role="menuitem"
-                                        tabIndex={-1}
-                                    >
-                                        <div className="w-8 h-8 rounded-md bg-gradient-to-br from-purple-400 to-red-800" />
-                                        Red Sumice
-                                    </button>
-                                    <button
-                                        type="button"
-                                        className="text-gray-700 w-full flex items-center gap-2 px-4 py-2 text-sm transition-colors duration-150 ease-in-out hover:bg-gray-200"
-                                        role="menuitem"
-                                        tabIndex={-1}
-                                    >
-                                        <div className="w-8 h-8 rounded-md bg-gradient-to-br from-cyan-400 to-purple-800" />
-                                        Cyan Sumice
-                                    </button>
-                                    <button
-                                        type="button"
-                                        className="text-gray-700 w-full flex items-center gap-2 px-4 py-2 text-sm transition-colors duration-150 ease-in-out hover:bg-gray-200"
-                                        role="menuitem"
-                                        tabIndex={-1}
-                                    >
-                                        <div className="w-8 h-8 rounded-md bg-gradient-to-br from-purple-400 to-green-600" />
-                                        Zombie Green
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
+                        <DropdownColor dropdownItems={dropdownItems}>
+                            <div className="w-8 h-8 rounded-md bg-gradient-to-br from-cyan-300 to-cyan-800"></div>
+                            Electric Lagoon
+                            <span className="material-symbols-outlined !text-xl !leading-[0]">
+                                expand_more
+                            </span>
+                        </DropdownColor>
                     </div>
                 </div>
                 <div>

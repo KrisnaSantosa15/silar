@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: "Student | SILAR",
+    title: "Assessment Result | SILAR",
 };
 
 export default function DashboardLayout({
