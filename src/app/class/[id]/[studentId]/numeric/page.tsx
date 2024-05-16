@@ -374,17 +374,17 @@ const Page = () => {
                                     />
                                 </label>
                                 <div className="flex justify-end gap-2">
-                                    <button
-                                        type="button"
+                                    <Link
+                                        href={`/class/${id}/${studentId}`}
                                         className="btn btn-outline btn-error rounded-md py-2 px-3 text-sm h-fit min-h-fit hover:!text-white"
                                     >
                                         Cancel
                                         <span className="material-symbols-outlined !text-xl !leading-4">
                                             cancel
                                         </span>
-                                    </button>
+                                    </Link>
                                     <Link
-                                        href={`/dashboard/class/${id}/student/${studentId}/assessment/alphabet/result`}
+                                        href={`/class/${id}/${studentId}/result`}
                                         className="btn btn-primary rounded-md text-white py-2 px-3 text-sm h-fit min-h-fit"
                                     >
                                         See Result

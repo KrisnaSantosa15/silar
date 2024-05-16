@@ -21,19 +21,19 @@ const Page = () => {
             icon: "abc",
             text: "Assessment Alphabet",
             type: "default",
-            url: `/dashboard/class/${id}/student/${studentId}/assessment/alphabet`,
+            url: `/class/${id}/${studentId}/alphabet`,
         },
         {
             icon: "123",
             text: "Assessment Numeric",
             type: "default",
-            url: `/dashboard/class/${id}/student/${studentId}/assessment/numeric`,
+            url: `/class/${id}/${studentId}/numeric`,
         },
         {
             icon: "landscape",
             text: "Assessment Adventure",
             type: "default",
-            url: `/dashboard/class/${id}/student/${studentId}/assessment/adventure`,
+            url: `/class/${id}/${studentId}/adventure`,
         },
     ];
 
@@ -50,9 +50,7 @@ const Page = () => {
             type !== "numeric" &&
             type !== "adventure"
         ) {
-            router.push(
-                `/dashboard/class/${id}/student/${studentId}?type=alphabets`
-            );
+            router.push(`/class/${id}/${studentId}?type=alphabets`);
         }
     }, []);
 
@@ -65,7 +63,7 @@ const Page = () => {
                 />
                 <div className="flex justify-between items-center my-3">
                     <Link
-                        href={`/dashboard/class/${id}`}
+                        href={`/class/${id}`}
                         className="btn btn-primary text-white py-2 px-3 text-sm h-fit min-h-fit"
                     >
                         <span className="material-symbols-outlined filled !text-xl !leading-4">

@@ -1,10 +1,10 @@
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: "Batu kelas baru | SILAR",
+    title: "Create new Class | SILAR",
 };
 
-export default function DashboardLayout({
+export default function AddClassLayout({
     children,
 }: {
     children: React.ReactNode;

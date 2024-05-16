@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 type DropdownItem = {
@@ -11,41 +10,15 @@ type DropdownItem = {
 type DropdownProps = {
     children: React.ReactNode;
     dropdownItems: DropdownItem[];
-    width: "w-fit" | "w-full";
+    width?: "w-fit" | "w-full";
     buttonColor?: "default" | "ghost" | "primary";
 };
-
-// const typeList: Record<string, { text: string; bg: string }> = {
-//     default: {
-//         text: "text-gray-700",
-//         bg: "hover:bg-gray-200",
-//     },
-//     warning: {
-//         text: "text-yellow-700",
-//         bg: "bg-yellow-100 hover:bg-yellow-200",
-//     },
-//     danger: {
-//         text: "text-red-700",
-//         bg: "bg-red-100 hover:bg-red-200",
-//     },
-// };
-
-// const btnType = {
-//     default: "btn-circle",
-//     square: "btn-square",
-// };
 
 const btnColor = {
     default: "bg-white text-black hover:bg-gray-200",
     ghost: "border-gray-400 bg-gray-200 text-black hover:bg-gray-300",
     primary: "btn-primary text-white",
 };
-
-// const sizeList = {
-//     sm: "w-6 h-6 sm:h-8 sm:w-8",
-//     md: "w-8 h-8 sm:h-10 sm:w-10",
-//     lg: "w-10 h-10 sm:h-12 sm:w-12",
-// };
 
 const DropdownColor = ({
     children,
@@ -113,7 +86,10 @@ const DropdownColor = ({
                                 className="flex w-full items-center gap-2 px-4 py-2 text-sm transition-colors duration-150 ease-in-out hover:bg-gray-200"
                                 role="menuitem"
                                 tabIndex={-1}
-                                onClick={() => item.onClick()}
+                                onClick={() => {
+                                    item.onClick();
+                                    setIsOpen(!isOpen);
+                                }}
                             >
                                 {item.content}
                             </button>

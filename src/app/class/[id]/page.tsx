@@ -9,6 +9,7 @@ import { fetcher } from "@/utils/db/fetcher";
 import { SilarClass } from "@/types/class.tyoes";
 import useSWR from "swr";
 import { Student } from "@/types/student.types";
+import { useFormik } from "formik";
 
 const Page = () => {
     const { id } = useParams();
@@ -18,6 +19,13 @@ const Page = () => {
         fetcher
     );
     const silarClass: SilarClass = data?.silarClass;
+
+    const formik = useFormik({
+        initialValues: { keyword: "" },
+        onSubmit: async (values) => {
+            console.log(values);
+        },
+    });
 
     return (
         <main className="relative min-h-screen left-0 w-full transition-all duration-500 ease-in-out z-0 top-0 p-4 sm:group-[.open]:w-[calc(100%_-_250px)] sm:group-[.open]:left-[250px] sm:left-[78px] sm:w-[calc(100%_-_78px)]">
@@ -35,7 +43,7 @@ const Page = () => {
                 <div className="flex justify-between items-center my-3">
                     <p className="text-header">Statistics</p>
                     <Link
-                        href={`/dashboard/class/${id}/settings`}
+                        href={`/class/${id}/settings`}
                         className="btn btn-primary text-white py-2 px-3 text-sm h-fit min-h-fit"
                     >
                         Class Settings
@@ -71,16 +79,25 @@ const Page = () => {
                     <div className="items-center justify-between my-3 sm:flex">
                         <p className="text-header">Students</p>
                         <div className="flex">
-                            <label className="input w-full input-bordered rounded-lg flex items-center gap-2 py-2 px-3 text-sm h-fit min-h-fit mt-2 sm:w-fit sm:mt-0">
-                                <input
-                                    type="text"
-                                    className="grow"
-                                    placeholder="Search"
-                                />
-                                <span className="material-symbols-outlined !text-xl !leading-4 opacity-70">
-                                    search
-                                </span>
-                            </label>
+                            <form onSubmit={formik.handleSubmit}>
+                                <label className="input w-full input-bordered rounded-lg flex items-center gap-2 py-2 px-3 text-sm h-fit min-h-fit mt-2 sm:w-fit sm:mt-0">
+                                    <input
+                                        type="text"
+                                        className="grow"
+                                        placeholder="Search"
+                                        name="keyword"
+                                        value={formik.values.keyword}
+                                        onChange={formik.handleChange}
+                                        onBlur={formik.handleBlur}
+                                    />
+                                    <button
+                                        type="submit"
+                                        className="material-symbols-outlined cursor-pointer !text-xl !leading-4 opacity-70"
+                                    >
+                                        search
+                                    </button>
+                                </label>
+                            </form>
                         </div>
                     </div>
                     <div className="grid grid-cols-2 gap-2 group-[.open]:grid-cols-2 md:group-[.open]:grid-cols-4 md:grid-cols-4">
