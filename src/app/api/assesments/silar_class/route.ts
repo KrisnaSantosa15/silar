@@ -3,9 +3,9 @@ import { NextRequest, NextResponse } from "next/server";
 export async function GET(req: NextRequest) {
   return NextResponse.json(
     {
-      message: "Please Specify Teacher Id!",
+      message: "Please Specify classCode!",
       example: {
-        "api/assesments/teacher/1": "Get All Teacher1's Assesments Data",
+        "api/assesments/silar_class/1": "Get All Class Assesments Data",
       },
     },
     { status: 400 }

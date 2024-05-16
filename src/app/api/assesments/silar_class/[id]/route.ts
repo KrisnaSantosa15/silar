@@ -6,11 +6,11 @@ const prisma = new PrismaClient();
 export async function GET(req: any, { params }: any) {
   try {
     // Find assesments by teacher id
-    const teacherId = parseInt(params.id);
+    const classCodeParams = params.id;
     const assesments = await prisma.assesment.findMany({
-      where: { teacherId: teacherId },
+      where: { classCode: classCodeParams },
       include: {
-        teacher: true,
+        silar_class: true,
       },
     });
 

@@ -31,31 +31,33 @@ model teacher {
   updatedAt   DateTime?     @updatedAt
   // Relation
   user        user          @relation(fields: [userId], references: [id]) // One to One
-  assesment   assesment[]
   silar_class silar_class[]
 }
 
 model assesment {
-  id        Int      @id @default(autoincrement())
-  question  String
-  studentId Int
-  teacherId Int
-  createdAt DateTime @default(now())
+  id            Int         @id @default(autoincrement())
+  clarity       Int
+  fluency       Int
+  comprehension Int
+  studentId     Int
+  classCode     String
+  createdAt     DateTime    @default(now())
   // Relation
-  student   student  @relation(fields: [studentId], references: [id])
-  teacher   teacher  @relation(fields: [teacherId], references: [id])
+  student       student     @relation(fields: [studentId], references: [id])
+  silar_class   silar_class @relation(fields: [classCode], references: [classCode])
 }
 
 model silar_class {
-  classCode String    @id
+  classCode String      @id
   name      String
   teacherId Int
-  bgColor   String?   @default("from-cyan-300 to-cyan-800")
-  createdAt DateTime  @default(now())
-  updatedAt DateTime? @updatedAt
+  bgColor   String?     @default("from-cyan-300 to-cyan-800")
+  createdAt DateTime    @default(now())
+  updatedAt DateTime?   @updatedAt
   // Relation
   student   student[]
-  teacher   teacher   @relation(fields: [teacherId], references: [id])
+  teacher   teacher     @relation(fields: [teacherId], references: [id])
+  assesment assesment[]
 }
 
 model student {
