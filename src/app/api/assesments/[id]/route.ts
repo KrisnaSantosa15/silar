@@ -40,14 +40,15 @@ export async function PUT(req: any, { params }: any) {
     }
 
     const data = await req.json();
-    const { studentId, teacherId, question } = data;
+    const { studentId, classCode, fluency, clarity, comprehension, type } =
+      data;
 
-    // Check studentId and teacherId exists
+    // Check studentId and classCode exists
     const student = await prisma.student.findUnique({
       where: { id: studentId },
     });
-    const teacher = await prisma.teacher.findUnique({
-      where: { id: teacherId },
+    const silarClass = await prisma.silar_class.findUnique({
+      where: { classCode: classCode },
     });
     if (!student) {
       return NextResponse.json(
@@ -55,9 +56,9 @@ export async function PUT(req: any, { params }: any) {
         { status: 404 }
       );
     }
-    if (!teacher) {
+    if (!silarClass) {
       return NextResponse.json(
-        { status: "error", message: "Teacher not found" },
+        { status: "error", message: "Class not found" },
         { status: 404 }
       );
     }
@@ -66,8 +67,11 @@ export async function PUT(req: any, { params }: any) {
       where: { id: id },
       data: {
         studentId,
-        teacherId,
-        question,
+        classCode,
+        fluency,
+        clarity,
+        comprehension,
+        type,
       },
     });
 

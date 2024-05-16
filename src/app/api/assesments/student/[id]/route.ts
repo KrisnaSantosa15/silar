@@ -11,7 +11,7 @@ export async function GET(req: any, { params }: any) {
       where: { studentId: studentId },
       include: {
         student: true,
-        teacher: true,
+        silar_class: true,
       },
     });
     if (!assesments) {

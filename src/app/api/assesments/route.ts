@@ -16,10 +16,18 @@ export async function GET(req: NextRequest) {
 export async function POST(req: NextRequest) {
   try {
     const data = await req.json();
-    const { studentId, teacherId, question } = data;
+    const { studentId, classCode, clarity, fluency, comprehension, type } =
+      data;
 
     // validate all fields
-    if (!studentId || !teacherId || !question) {
+    if (
+      !studentId ||
+      !classCode ||
+      !clarity ||
+      !fluency ||
+      !comprehension ||
+      !type
+    ) {
       return NextResponse.json(
         { status: "error", message: "Please provide all fields." },
         { status: 400 }
@@ -30,8 +38,8 @@ export async function POST(req: NextRequest) {
     const student = await prisma.student.findUnique({
       where: { id: studentId },
     });
-    const teacher = await prisma.teacher.findUnique({
-      where: { id: teacherId },
+    const silarClass = await prisma.silar_class.findUnique({
+      where: { classCode: classCode },
     });
     if (!student) {
       return NextResponse.json(
@@ -39,9 +47,9 @@ export async function POST(req: NextRequest) {
         { status: 404 }
       );
     }
-    if (!teacher) {
+    if (!silarClass) {
       return NextResponse.json(
-        { status: "error", message: "Teacher not found" },
+        { status: "error", message: "Class not found" },
         { status: 404 }
       );
     }
@@ -50,28 +58,19 @@ export async function POST(req: NextRequest) {
     const assesment = await prisma.assesment.create({
       data: {
         studentId,
-        teacherId,
-        question,
+        classCode,
+        clarity,
+        fluency,
+        comprehension,
+        type,
       },
     });
     return NextResponse.json({ status: "success", assesment }, { status: 201 });
   } catch (error: any) {
-    // Handling unique constraint violation error
-    if (error.code === "P2002" && error.meta?.target?.includes("studentId")) {
-      // Unique constraint violation on studentId
-      return NextResponse.json(
-        {
-          status: "error",
-          message: "StudentId already exists. Please choose a different one.",
-        },
-        { status: 400 }
-      );
-    } else {
-      // Other errors
-      return NextResponse.json(
-        { status: "error", message: error.message || "Internal Server Error" },
-        { status: 500 }
-      );
-    }
+    // Other errors
+    return NextResponse.json(
+      { status: "error", message: error.message || "Internal Server Error" },
+      { status: 500 }
+    );
   }
 }
