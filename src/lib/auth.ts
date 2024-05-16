@@ -9,12 +9,14 @@ const prisma = new PrismaClient();
 
 interface CustomUser extends NextAuthUser {
   teacherName?: string | null;
+  teacherId?: string;
 }
 
 interface CustomJWT extends JWT {
   id?: string;
   email?: string;
   teacherName?: string | null;
+  teacherId?: string;
 }
 
 interface CustomSession extends Session {
@@ -22,6 +24,7 @@ interface CustomSession extends Session {
     id?: string;
     email?: string;
     teacherName?: string | null;
+    teacherId?: string;
   };
 }
 
@@ -63,6 +66,7 @@ export const authOptions: NextAuthOptions = {
           createdAt: user.createdAt,
           updatedAt: user.updatedAt,
           teacherName: user.teacher?.name || null, // Add teacher name if exists
+          teacherId: user.teacher?.id, // Add teacher id if exists
         } as CustomUser; // Explicitly type the returned object
       },
     }),
@@ -75,6 +79,7 @@ export const authOptions: NextAuthOptions = {
         (token as CustomJWT).id = customUser.id;
         (token as CustomJWT).email = customUser.email ?? undefined;
         (token as CustomJWT).teacherName = customUser.teacherName; // Add teacher's name to token
+        (token as CustomJWT).teacherId = customUser.teacherId; // Add teacher's id to token
       }
       return token as CustomJWT;
     },
@@ -85,6 +90,7 @@ export const authOptions: NextAuthOptions = {
           id: (token as CustomJWT).id,
           email: (token as CustomJWT).email,
           teacherName: (token as CustomJWT).teacherName, // Include teacher's name in the session
+          teacherId: (token as CustomJWT).teacherId, // Include teacher's id in the session
         },
       } as CustomSession;
     },
