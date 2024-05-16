@@ -16,10 +16,18 @@ export async function GET(req: NextRequest) {
 export async function POST(req: NextRequest) {
   try {
     const data = await req.json();
-    const { studentId, classCode, clarity, fluency, comprehension } = data;
+    const { studentId, classCode, clarity, fluency, comprehension, type } =
+      data;
 
     // validate all fields
-    if (!studentId || !classCode || !clarity || !fluency || !comprehension) {
+    if (
+      !studentId ||
+      !classCode ||
+      !clarity ||
+      !fluency ||
+      !comprehension ||
+      !type
+    ) {
       return NextResponse.json(
         { status: "error", message: "Please provide all fields." },
         { status: 400 }
@@ -54,6 +62,7 @@ export async function POST(req: NextRequest) {
         clarity,
         fluency,
         comprehension,
+        type,
       },
     });
     return NextResponse.json({ status: "success", assesment }, { status: 201 });

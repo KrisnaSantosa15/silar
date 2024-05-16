@@ -40,7 +40,8 @@ export async function PUT(req: any, { params }: any) {
     }
 
     const data = await req.json();
-    const { studentId, classCode, fluency, clarity, comprehension } = data;
+    const { studentId, classCode, fluency, clarity, comprehension, type } =
+      data;
 
     // Check studentId and classCode exists
     const student = await prisma.student.findUnique({
@@ -70,6 +71,7 @@ export async function PUT(req: any, { params }: any) {
         fluency,
         clarity,
         comprehension,
+        type,
       },
     });
 

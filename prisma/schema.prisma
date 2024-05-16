@@ -13,6 +13,12 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+enum GAME_TYPE {
+  ADVENTURE
+  ALPHABET
+  NUMBER
+}
+
 model user {
   id        Int       @id @default(autoincrement())
   email     String    @unique
@@ -36,6 +42,7 @@ model teacher {
 
 model assesment {
   id            Int         @id @default(autoincrement())
+  type          GAME_TYPE
   clarity       Int
   fluency       Int
   comprehension Int
