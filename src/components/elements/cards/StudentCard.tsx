@@ -1,6 +1,8 @@
 import Link from "next/link";
 import Dropdown from "../buttons/Dropdown";
 import { Student } from "@/types/student.types";
+import useSWR from "swr";
+import { fetcher } from "@/utils/db/fetcher";
 
 const StudentCard = ({
     student,
@@ -12,6 +14,11 @@ const StudentCard = ({
     if (Array.isArray(id)) {
         id = id[0];
     }
+
+    // const { data, isLoading } = useSWR(
+    //     `/api/games/student/${student.id}`,
+    //     fetcher
+    // );
 
     const dropdownClassItems = [
         {
@@ -35,7 +42,7 @@ const StudentCard = ({
                     href={`/class/${id}/${student.id}`}
                     className="font-semibold tracking-tight text-base lg:text-nowrap transition-colors duration-100 ease-in-out hover:text-cyan-600 sm:text-lg"
                 >
-                    Ucok Akmal
+                    {student.name}
                 </Link>
                 <div className="w-full flex justify-end">
                     <Dropdown

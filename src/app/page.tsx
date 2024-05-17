@@ -18,7 +18,6 @@ const fetcherWithKeyword = async (url: string, keyword: string) => {
 
 const Page = () => {
     const { data: session } = useSession();
-    const searchParams = useSearchParams();
     const pathname = usePathname();
     const router = useRouter();
 
@@ -47,8 +46,14 @@ const Page = () => {
         },
     });
 
+    // Check if the session is loaded
+    const shouldFetch = session && session.user && session.user.id;
+
+    // Use SWR only when the session is available
     const { data, error, isLoading, mutate } = useSWR(
-        `/api/silar_classes/teacher/10?keyword=${formik.values.keyword}`,
+        shouldFetch
+            ? `/api/silar_classes/teacher/${session.user.id}?keyword=${formik.values.keyword}`
+            : null,
         fetcher
     );
 
@@ -58,7 +63,9 @@ const Page = () => {
                 <div className="h-32 overflow-hidden p-4 rounded-lg bg-gradient-to-b from-cyan-200 to-cyan-100 sm:h-64">
                     <p className="text-cyan-700 -mb-1">Good Morning</p>
                     <p className="text-cyan-700 font-semibold tracking-tight text-xl sm:text-3xl">
-                        {getTrimmedName(session?.user?.email || "Nama Kamu")}
+                        {getTrimmedName(
+                            session?.user?.teacherName || "Nama Kamu"
+                        )}
                     </p>
                 </div>
                 <Clock />
