@@ -61,6 +61,7 @@ model silar_class {
   bgColor   String?     @default("Electric Lagoon")
   createdAt DateTime    @default(now())
   updatedAt DateTime?   @updatedAt
+  
   // Relation
   student   student[]
   teacher   teacher     @relation(fields: [teacherId], references: [id])

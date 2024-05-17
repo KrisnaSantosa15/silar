@@ -1,6 +1,8 @@
 import Link from "next/link";
 import Dropdown from "../buttons/Dropdown";
 import { Student } from "@/types/student.types";
+import useSWR from "swr";
+import { fetcher } from "@/utils/db/fetcher";
 
 const StudentCard = ({
     student,
@@ -12,6 +14,11 @@ const StudentCard = ({
     if (Array.isArray(id)) {
         id = id[0];
     }
+
+    // const { data, isLoading } = useSWR(
+    //     `/api/games/student/${student.id}`,
+    //     fetcher
+    // );
 
     const dropdownClassItems = [
         {
@@ -32,10 +39,10 @@ const StudentCard = ({
         <div className="group/card border border-gray-300 p-2 rounded-lg min-h-32 flex flex-col justify-between transition-shadow duration-200 ease-in-out hover:shadow-lg">
             <div className="flex justify-between items-center">
                 <Link
-                    href={`/dashboard/class/${id}/student/${student.id}`}
+                    href={`/class/${id}/${student.id}`}
                     className="font-semibold tracking-tight text-base lg:text-nowrap transition-colors duration-100 ease-in-out hover:text-cyan-600 sm:text-lg"
                 >
-                    Ucok Akmal
+                    {student.name}
                 </Link>
                 <div className="w-full flex justify-end">
                     <Dropdown
@@ -47,7 +54,7 @@ const StudentCard = ({
                 </div>
             </div>
             <Link
-                href={`/dashboard/class/${id}/student/${student.id}`}
+                href={`/class/${id}/${student.id}`}
                 className="transition-colors duration-100 ease-in-out hover:text-cyan-600"
             >
                 <p className="text-sm text-gray-500 -mb-1">Total Plays</p>

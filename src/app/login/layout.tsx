@@ -4,7 +4,7 @@ export const metadata: Metadata = {
     title: "Login | SILAR",
 };
 
-export default function DashboardLayout({
+export default function LoginLayout({
     children,
 }: {
     children: React.ReactNode;

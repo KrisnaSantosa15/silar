@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Dropdown from "../buttons/Dropdown";
 import { SilarClass } from "@/types/class.tyoes";
+import { dropdownItemColors } from "@/utils/dropdownItemColors";
 
 type ClassCard = {
     classnews?: string;
@@ -13,7 +14,7 @@ const ClassCard = ({ classnews, classItem }: ClassCard) => {
             icon: "border_color",
             text: "Edit",
             type: "default",
-            url: "#",
+            url: `/class/${classItem.classCode}/edit`,
         },
         {
             icon: "delete",
@@ -38,13 +39,15 @@ const ClassCard = ({ classnews, classItem }: ClassCard) => {
             }group/class border border-gray-300 rounded-lg transition-shadow duration-200 ease-in-out hover:shadow-lg`}
         >
             <div
-                className={`flex flex-col justify-between rounded-t-lg text-white bg-gradient-to-br ${classItem.bgColor} p-2 h-fit sm:h-28`}
+                className={`flex flex-col justify-between rounded-t-lg text-white bg-gradient-to-br ${
+                    dropdownItemColors[classItem.bgColor || "Electric Lagoon"]
+                } p-2 h-fit sm:h-28`}
             >
                 <div className="w-full h-fit flex justify-end">
                     <Dropdown dropdownItems={dropdownClassItems} size="sm" />
                 </div>
                 <Link
-                    href={`/dashboard/class/${classItem.classCode}`}
+                    href={`/class/${classItem.classCode}`}
                     className="font-semibold tracking-tight mt-5 sm:mt-0"
                 >
                     {classItem.name}
@@ -52,7 +55,7 @@ const ClassCard = ({ classnews, classItem }: ClassCard) => {
             </div>
             <Link
                 className="p-2 flex flex-col justify-between pointer-events-auto"
-                href={`/dashboard/class/${classItem.classCode}`}
+                href={`/class/${classItem.classCode}`}
             >
                 <div className="flex gap-2">
                     <div>

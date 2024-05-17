@@ -1,13 +1,9 @@
 "use client";
 
-import Sidebar from "@/components/elements/Sidebar";
 import { useState } from "react";
+import Sidebar from "../elements/Sidebar";
 
-export default function DashboardLayout({
-    children, // will be a page or nested layout
-}: {
-    children: React.ReactNode;
-}) {
+const DashboardTeacher = ({ children }: { children: React.ReactNode }) => {
     const [isOpen, setIsOpen] = useState(false);
 
     const toggleSidebar = () => {
@@ -26,4 +22,6 @@ export default function DashboardLayout({
             </div>
         </section>
     );
-}
+};
+
+export default DashboardTeacher;

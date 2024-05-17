@@ -8,6 +8,7 @@ import * as Yup from "yup";
 import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import { signIn } from "next-auth/react";
+import { getToken } from "next-auth/jwt";
 
 const validationSchema = Yup.object().shape({
     email: Yup.string().email().required("Email is required"),
@@ -20,7 +21,7 @@ const Page = () => {
 
     const { push } = useRouter();
     const searchParams = useSearchParams();
-    const callbackUrl = searchParams.get("callbackUrl") || "/dashboard";
+    const callbackUrl = searchParams.get("callbackUrl") || "/";
 
     const togglePasswordVisibility = () => {
         setShowPassword(!showPassword);

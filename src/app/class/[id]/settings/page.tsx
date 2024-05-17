@@ -1,6 +1,8 @@
 "use client";
 
 import DropdownColor from "@/components/elements/buttons/DropdownColor";
+import DeleteModal from "@/components/elements/modals/DeleteModal";
+import DeleteClassModal from "@/components/elements/modals/DeleteModal";
 // import { Metadata } from "next";
 import Link from "next/link";
 import { useParams } from "next/navigation";
@@ -108,7 +110,7 @@ const Page = () => {
                     </div>
                 </div>
                 <Link
-                    href={`/dashboard/class/${id}`}
+                    href={`/class/${id}`}
                     className="btn btn-primary text-white py-2 px-3 mt-3 text-sm h-fit min-h-fit"
                 >
                     <span className="material-symbols-outlined filled !text-xl !leading-4">
@@ -170,58 +172,7 @@ const Page = () => {
                 </div>
             </section>
 
-            {/* MODAL DELETE CLASS */}
-            <dialog
-                className="modal modal-bottom sm:modal-middle"
-                ref={modalDeleteRef}
-            >
-                <div className="modal-box rounded-lg p-4">
-                    <div className="h-14 w-14 flex justify-center items-center rounded-full bg-red-100 mb-2">
-                        <div className="h-10 w-10 flex justify-center items-center rounded-full bg-red-200">
-                            <span className="material-symbols-outlined text-red-800">
-                                error
-                            </span>
-                        </div>
-                    </div>
-                    <h3 className="font-semibold tracking-tight">
-                        Are you sure want to delete this?
-                    </h3>
-                    <p className="py-2 text-gray-400 text-sm">
-                        This action will delete all your class data, and
-                        can&apos;t be undo
-                    </p>
-                    <div className="form-control">
-                        <label className="label cursor-pointer p-0 gap-2 !justify-start w-fit">
-                            <input
-                                type="checkbox"
-                                className="checkbox checkbox-error [--chkfg:white] checkbox-sm rounded-lg"
-                            />
-                            <span className="label-text text-gray-400">
-                                I know what i&apos;m doing
-                            </span>
-                        </label>
-                    </div>
-                    <div className="modal-action">
-                        <form method="dialog">
-                            <button
-                                type="submit"
-                                className="btn py-2 px-3 text-sm h-fit min-h-fit me-2"
-                            >
-                                Cancel
-                            </button>
-                            <button
-                                type="button"
-                                className="btn btn-error py-2 px-3 text-sm h-fit min-h-fit text-white"
-                            >
-                                Delete
-                            </button>
-                        </form>
-                    </div>
-                </div>
-                <form method="dialog" className="modal-backdrop">
-                    <button type="submit">close</button>
-                </form>
-            </dialog>
+            <DeleteModal ref={modalDeleteRef} textMain="Are you sure want to delete this?" textSecondary="This action will delete this class permanently, and can't undo" />
         </main>
     );
 };

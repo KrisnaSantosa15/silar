@@ -1,4 +1,4 @@
-import { signOut } from "next-auth/react";
+import { signOut, useSession } from "next-auth/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef } from "react";
@@ -11,6 +11,7 @@ const Sidebar = ({
     toggleSidebar: () => void;
 }) => {
     const contactModal = useRef<HTMLDialogElement>(null);
+    const { data: session, status } = useSession();
 
     const showModal = () => {
         if (contactModal.current) {
@@ -31,7 +32,7 @@ const Sidebar = ({
                 <div className="h-[60px] flex justify-between items-center relative">
                     <div>
                         <Link
-                            href="/dashboard"
+                            href="/"
                             className="text-2xl font-semibold opacity-0 transition-all duration-75 ease-in-out group-[.open]:opacity-100"
                         >
                             SILAR
@@ -52,16 +53,16 @@ const Sidebar = ({
                 <ul className="h-full mt-5">
                     <li className="group/nav-link relative mx-0 my-2">
                         <Link
-                            href="/dashboard"
+                            href="/"
                             className={`${
-                                pathname === "/dashboard"
+                                pathname === "/"
                                     ? "bg-cyan-700 text-white "
                                     : ""
                             }flex h-full w-full items-center no-underline transition-all duration-500 ease-in-out rounded-lg group-hover/nav-link:bg-cyan-700 group-hover/nav-link:text-white`}
                         >
                             <i
                                 className={`${
-                                    pathname === "/dashboard" ? "filled " : ""
+                                    pathname === "/" ? "filled " : ""
                                 }material-symbols-outlined h-[50px] min-w-[47px] !text-xl text-center !leading-[50px]`}
                             >
                                 window
@@ -76,18 +77,16 @@ const Sidebar = ({
                     </li>
                     <li className="group/nav-link relative mx-0 my-2">
                         <Link
-                            href="/dashboard/settings"
+                            href="/settings"
                             className={`${
-                                pathname === "/dashboard/settings"
+                                pathname === "/settings"
                                     ? "bg-cyan-700 text-white "
                                     : ""
                             }flex h-full w-full items-center no-underline transition-all duration-500 ease-in-out rounded-lg group-hover/nav-link:bg-cyan-700 group-hover/nav-link:text-white`}
                         >
                             <i
                                 className={`${
-                                    pathname === "/dashboard/settings"
-                                        ? "filled "
-                                        : ""
+                                    pathname === "/settings" ? "filled " : ""
                                 }material-symbols-outlined h-[50px] min-w-[47px] !text-xl text-center !leading-[50px]`}
                             >
                                 settings
@@ -121,10 +120,10 @@ const Sidebar = ({
                         <div className="flex items-center flex-nowrap">
                             <div>
                                 <div className="text-sm whitespace-nowrap">
-                                    Akwan Cakra
+                                    {session?.user?.email}
                                 </div>
                                 <div className="text-xs whitespace-nowrap">
-                                    Administrator
+                                    Teacher
                                 </div>
                             </div>
                         </div>
@@ -143,14 +142,14 @@ const Sidebar = ({
             {/* BOTTOM BAR */}
             <div className="fixed bottom-0 border-t border-gray-300 grid grid-cols-3 w-full h-16 bg-white z-20 sm:hidden">
                 <Link
-                    href="/dashboard"
+                    href="/"
                     className={`${
-                        pathname === "/dashboard" ? "text-cyan-500 " : ""
+                        pathname === "/" ? "text-cyan-500 " : ""
                     }flex flex-col justify-center items-center transition-colors duration-200 ease-in-out  hover:text-cyan-500`}
                 >
                     <span
                         className={`${
-                            pathname === "/dashboard" ? "filled " : ""
+                            pathname === "/" ? "filled " : ""
                         }material-symbols-outlined`}
                     >
                         {" "}
@@ -159,16 +158,14 @@ const Sidebar = ({
                     <p className="text-xs">Home</p>
                 </Link>
                 <Link
-                    href="/dashboard/settings"
+                    href="/settings"
                     className={`${
-                        pathname === "/dashboard/settings"
-                            ? "text-cyan-500 "
-                            : ""
+                        pathname === "/settings" ? "text-cyan-500 " : ""
                     }flex flex-col justify-center items-center transition-colors duration-200 ease-in-out  hover:text-cyan-500`}
                 >
                     <span
                         className={`${
-                            pathname === "/dashboard/settings" ? "filled " : ""
+                            pathname === "/settings" ? "filled " : ""
                         }material-symbols-outlined`}
                     >
                         {" "}
