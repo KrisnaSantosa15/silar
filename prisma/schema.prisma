@@ -58,9 +58,10 @@ model silar_class {
   classCode String      @id
   name      String
   teacherId Int
-  bgColor   String?   @default("Electric Lagoon")
-  createdAt DateTime  @default(now())
-  updatedAt DateTime? @updatedAt
+  bgColor   String?     @default("Electric Lagoon")
+  createdAt DateTime    @default(now())
+  updatedAt DateTime?   @updatedAt
+  
   // Relation
   student   student[]
   teacher   teacher     @relation(fields: [teacherId], references: [id])

@@ -4,114 +4,145 @@ import { PrismaClient } from "@prisma/client";
 const prisma = new PrismaClient();
 
 export async function GET(req: any, { params }: any) {
-    try {
-        const classCode = params.id;
-        const silarClass = await prisma.silar_class.findUnique({
-            where: { classCode: classCode },
-            include: {
-                student: true,
-                teacher: true,
-            },
-        });
-        if (!silarClass) {
-            return NextResponse.json(
-                { status: "error", message: "Class Not Found" },
-                { status: 404 }
-            );
-        }
+  try {
+    const url = new URL(req.url);
+    const name = url?.searchParams?.get("name") || "";
+    const classCode = params.id;
+
+    if (name && name.trim() !== "") {
+      const data = await prisma.student.findMany({
+        where: {
+          name: { contains: name },
+          classCode: classCode,
+        },
+        include: {
+          silar_class: true,
+        },
+      });
+
+      if (!data) {
         return NextResponse.json(
-            { status: "success", silarClass },
-            { status: 200 }
+          { status: "error", message: "Student Not Found" },
+          { status: 404 }
         );
-    } catch (error: any) {
+      }
+
+      if (data.length === 0) {
         return NextResponse.json(
-            {
-                status: "error",
-                message: error.message || "Internal Server Error",
-            },
-            { status: 500 }
+          { status: "error", message: "No Students Found" },
+          { status: 404 }
         );
+      }
+
+      return NextResponse.json(
+        { status: "success", name, data },
+        { status: 200 }
+      );
+    } else {
+      const data = await prisma.silar_class.findUnique({
+        where: { classCode: classCode },
+        include: {
+          student: true,
+          teacher: true,
+        },
+      });
+      if (!data) {
+        return NextResponse.json(
+          { status: "error", message: "Class Not Found" },
+          { status: 404 }
+        );
+      }
+      return NextResponse.json({ status: "success", data }, { status: 200 });
     }
+  } catch (error: any) {
+    return NextResponse.json(
+      {
+        status: "error",
+        message: error.message || "Internal Server Error",
+      },
+      { status: 500 }
+    );
+  }
 }
 
 export async function PUT(req: any, { params }: any) {
-    try {
-        const classCodeUpdate = params.id;
-        const silarClass = await prisma.silar_class.findUnique({
-            where: { classCode: classCodeUpdate },
-        });
+  try {
+    const classCodeUpdate = params.id;
+    const silarClass = await prisma.silar_class.findUnique({
+      where: { classCode: classCodeUpdate },
+    });
 
-        if (!silarClass) {
-            return NextResponse.json(
-                { status: "error", message: "Class Not Found" },
-                { status: 404 }
-            );
-        }
-
-        const data = await req.json();
-        const { name, teacherId, bgColor } = data;
-
-        const updatedClass = await prisma.silar_class.update({
-            where: { classCode: classCodeUpdate },
-            data: {
-                name,
-                bgColor,
-                teacherId,
-            },
-        });
-
-        return NextResponse.json(
-            {
-                status: "success",
-                message: "Class Updated Successfully",
-                updatedClass,
-            },
-            { status: 200 }
-        );
-    } catch (error: any) {
-        return NextResponse.json(
-            {
-                status: "error",
-                message: error.message || "Internal Server Error",
-            },
-            { status: 500 }
-        );
+    if (!silarClass) {
+      return NextResponse.json(
+        { status: "error", message: "Class Not Found" },
+        { status: 404 }
+      );
     }
+
+    const data = await req.json();
+    const { name, teacherId, bgColor } = data;
+
+    const updatedClass = await prisma.silar_class.update({
+      where: { classCode: classCodeUpdate },
+      data: {
+        name,
+        bgColor,
+        teacherId,
+      },
+    });
+
+    return NextResponse.json(
+      {
+        status: "success",
+        message: "Class Updated Successfully",
+        updatedClass,
+      },
+      { status: 200 }
+    );
+  } catch (error: any) {
+    return NextResponse.json(
+      {
+        status: "error",
+        message: error.message || "Internal Server Error",
+      },
+      { status: 500 }
+    );
+  }
 }
 
 export async function DELETE(req: any, { params }: any) {
-    try {
-        const classCode = params.id;
+  try {
+    const classCode = params.id;
 
-        const studentExist = await prisma.silar_class.findUnique({
-            where: { classCode: classCode },
-        });
+    const studentExist = await prisma.silar_class.findUnique({
+      where: { classCode: classCode },
+    });
 
-        if (!studentExist) {
-            return NextResponse.json(
-                { status: "error", message: "Class Not Found" },
-                { status: 404 }
-            );
-        }
-
-        const silar_class = await prisma.silar_class.delete({
-            where: { classCode: classCode },
-        });
-        return NextResponse.json(
-            {
-                status: "success",
-                message: "Class Deleted Successfully",
-                silar_class,
-            },
-            { status: 200 }
-        );
-    } catch (error: any) {
-        return NextResponse.json(
-            {
-                status: "error",
-                message: error.message || "Internal Server Error",
-            },
-            { status: 500 }
-        );
+    if (!studentExist) {
+      return NextResponse.json(
+        { status: "error", message: "Class Not Found" },
+        { status: 404 }
+      );
     }
+
+    const silar_class = await prisma.silar_class.delete({
+      where: { classCode: classCode },
+    });
+    return NextResponse.json(
+      {
+        status: "success",
+        message: "Class Deleted Successfully",
+        silar_class,
+      },
+      { status: 200 }
+    );
+  } catch (error: any) {
+    return NextResponse.json(
+      {
+        status: "error",
+        message: error.message || "Internal Server Error",
+      },
+      { status: 500 }
+    );
+  }
 }
