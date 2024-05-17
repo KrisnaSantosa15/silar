@@ -55,13 +55,13 @@ model assesment {
 }
 
 model silar_class {
-  classCode String      @id
+  classCode String    @id
   name      String
   teacherId Int
-  bgColor   String?     @default("Electric Lagoon")
-  createdAt DateTime    @default(now())
-  updatedAt DateTime?   @updatedAt
-  
+  bgColor   String?   @default("Electric Lagoon")
+  createdAt DateTime  @default(now())
+  updatedAt DateTime? @updatedAt
+
   // Relation
   student   student[]
   teacher   teacher     @relation(fields: [teacherId], references: [id])
@@ -69,16 +69,16 @@ model silar_class {
 }
 
 model student {
-  id        Int    @id @default(autoincrement())
+  id        Int     @id @default(autoincrement())
   name      String
-  classCode String
+  classCode String?
 
   // Relation
   assesment   assesment[]
   adventures  adventures[]
   alphabets   alphabets[]
   numbers     numbers[]
-  silar_class silar_class  @relation(fields: [classCode], references: [classCode])
+  silar_class silar_class? @relation(fields: [classCode], references: [classCode], onDelete: SetNull)
 }
 
 model adventures {
