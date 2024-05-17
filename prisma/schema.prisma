@@ -78,7 +78,7 @@ model student {
   adventures  adventures[]
   alphabets   alphabets[]
   numbers     numbers[]
-  silar_class silar_class? @relation(fields: [classCode], references: [classCode], onDelete: SetNull)
+  silar_class silar_class? @relation(fields: [classCode], references: [classCode], onDelete: SetNull, onUpdate: Cascade)
 }
 
 model adventures {

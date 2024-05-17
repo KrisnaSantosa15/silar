@@ -24,26 +24,6 @@ export async function POST(req: NextRequest) {
         { status: 400 }
       );
     }
-
-    if (!classCode) {
-      return NextResponse.json(
-        { status: "error", message: "Class Code is required" },
-        { status: 400 }
-      );
-    }
-
-    // Check if class code exists
-    const classExists = await prisma.silar_class.findUnique({
-      where: { classCode: classCode },
-    });
-
-    if (!classExists) {
-      return NextResponse.json(
-        { status: "error", message: "Class Code Doesn't Exists" },
-        { status: 404 }
-      );
-    }
-
     const student = await prisma.student.create({
       data: {
         name,

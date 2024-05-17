@@ -7,7 +7,8 @@ export async function GET(req: any, { params }: any) {
   try {
     const url = new URL(req.url);
     const keyword = url?.searchParams?.get("keyword") || "";
-
+    const limit = url?.searchParams?.get("limit") || "10";
+    const skip = url?.searchParams?.get("skip") || "0";
     let silarClass = null;
 
     // Find silar class by teacher id
@@ -22,6 +23,8 @@ export async function GET(req: any, { params }: any) {
         include: {
           teacher: true,
         },
+        take: parseInt(limit),
+        skip: parseInt(skip),
       });
 
       if (!silarClass) {
@@ -49,6 +52,8 @@ export async function GET(req: any, { params }: any) {
           student: true,
           teacher: true,
         },
+        take: parseInt(limit),
+        skip: parseInt(skip),
       });
 
       if (!silarClass) {

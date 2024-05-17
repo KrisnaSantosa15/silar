@@ -7,6 +7,8 @@ export async function GET(req: any, { params }: any) {
   try {
     const url = new URL(req.url);
     const name = url?.searchParams?.get("name") || "";
+    const limit = url?.searchParams?.get("limit") || "10";
+    const skip = url?.searchParams?.get("skip") || "0";
     const classCode = params.id;
 
     if (name && name.trim() !== "") {
@@ -18,6 +20,8 @@ export async function GET(req: any, { params }: any) {
         include: {
           silar_class: true,
         },
+        take: parseInt(limit),
+        skip: parseInt(skip),
       });
 
       if (!data) {
