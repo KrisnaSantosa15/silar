@@ -48,6 +48,7 @@ model assesment {
   comprehension Int
   studentId     Int
   classCode     String
+  learned       String?
   createdAt     DateTime    @default(now())
   // Relation
   student       student     @relation(fields: [studentId], references: [id])
