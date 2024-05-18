@@ -23,6 +23,7 @@ export async function GET(req: any, { params }: any) {
         assesment a ON sc.classCode = a.classCode
     WHERE
         a.type = 'NUMBER'
+        AND sc.classCode = ${classCode}
     GROUP BY 
         sc.classCode, sc.name;
     `;
