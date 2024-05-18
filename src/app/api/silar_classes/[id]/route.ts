@@ -11,56 +11,61 @@ export async function GET(req: any, { params }: any) {
         const skip = url?.searchParams?.get("skip") || "0";
         const classCode = params.id;
 
-        if (name && name.trim() !== "") {
-            const data = await prisma.student.findMany({
-                where: {
-                    name: { contains: name },
-                    classCode: classCode,
+        // if (name && name.trim() !== "") {
+        // const data = await prisma.student.findMany({
+        //     where: {
+        //         name: { contains: name },
+        //         classCode: classCode,
+        //     },
+        //     include: {
+        //         silar_class: true,
+        //     },
+        //     take: parseInt(limit),
+        //     skip: parseInt(skip),
+        // });
+
+        //     if (!data) {
+        //         return NextResponse.json(
+        //             { status: "error", message: "Student Not Found" },
+        //             { status: 200 }
+        //         );
+        //     }
+
+        //     if (data.length === 0) {
+        //         return NextResponse.json(
+        //             { status: "error", message: "No Students Found" },
+        //             { status: 200 }
+        //         );
+        //     }
+
+        //     return NextResponse.json(
+        //         { status: "success", name, data },
+        //         { status: 200 }
+        //     );
+        // } else {
+        const data = await prisma.silar_class.findUnique({
+            where: { classCode: classCode },
+            include: {
+                student: {
+                    where: {
+                        name: { contains: name },
+                    },
+                    take: parseInt(limit),
+                    skip: parseInt(skip),
                 },
-                include: {
-                    silar_class: true,
-                },
-                take: parseInt(limit),
-                skip: parseInt(skip),
-            });
+                teacher: true,
+            },
+        });
 
-            if (!data) {
-                return NextResponse.json(
-                    { status: "error", message: "Student Not Found" },
-                    { status: 200 }
-                );
-            }
-
-            if (data.length === 0) {
-                return NextResponse.json(
-                    { status: "error", message: "No Students Found" },
-                    { status: 200 }
-                );
-            }
-
+        if (!data) {
             return NextResponse.json(
-                { status: "success", name, data },
-                { status: 200 }
-            );
-        } else {
-            const data = await prisma.silar_class.findUnique({
-                where: { classCode: classCode },
-                include: {
-                    student: true,
-                    teacher: true,
-                },
-            });
-            if (!data) {
-                return NextResponse.json(
-                    { status: "error", message: "Class Not Found" },
-                    { status: 200 }
-                );
-            }
-            return NextResponse.json(
-                { status: "success", data },
+                { status: "error", message: "Class Not Found" },
                 { status: 200 }
             );
         }
+
+        return NextResponse.json({ status: "success", data }, { status: 200 });
+        // }
     } catch (error: any) {
         return NextResponse.json(
             {
