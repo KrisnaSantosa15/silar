@@ -9,7 +9,7 @@ export async function GET(req: any, { params }: any) {
     const url = new URL(req.url);
     const limit = url?.searchParams?.get("limit") || "10";
     const skip = url?.searchParams?.get("skip") || "0";
-    const scores = await prisma.$queryRaw`
+    const studentScores: any = await prisma.$queryRaw`
     SELECT 
         sc.classCode,
         sc.name AS className,
@@ -23,6 +23,7 @@ export async function GET(req: any, { params }: any) {
         assesment a ON sc.classCode = a.classCode
     WHERE
         a.type = 'NUMBER'
+        AND sc.classCode = ${classCode}
     GROUP BY 
         sc.classCode, sc.name;
     `;
@@ -54,6 +55,8 @@ export async function GET(req: any, { params }: any) {
         { status: 200 }
       );
     }
+
+    const scores = studentScores[0];
 
     return NextResponse.json(
       { status: "success", count, scores, assesment },
