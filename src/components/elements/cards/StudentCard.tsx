@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { toast } from "sonner";
 import DeleteModal from "../modals/DeleteModal";
 import { Student } from "@/types/student.types";
+import axios from "axios";
 
 const StudentCard = ({
     student,
@@ -34,24 +35,25 @@ const StudentCard = ({
     ];
 
     const unlinkStudent = () => {
-        toast.success("Student unlinked successfully");
-        modalUnlinkRef.current?.close();
-        // axios
-        //     .delete(`/api/silar_classes/${classItem.classCode}`)
-        //     .then(() => {
-        //         toast.success("Class deleted successfully");
-        //         modalDeleteRef.current?.close();
-        //     })
-        //     .catch((err) => {
-        //         if (err?.response.status === 400) {
-        //             toast.error(err?.response?.data?.message);
-        //         } else if (err?.response.status === 500) {
-        //             toast.error("Server Error");
-        //         } else {
-        //             toast.error("Something went wrong");
-        //         }
-        //         modalDeleteRef.current?.close();
-        //     });
+        // toast.success("Student unlinked successfully");
+        // modalUnlinkRef.current?.close();
+        axios
+            .put(`/api/students/${student.id}/unlink`)
+            .then(() => {
+                toast.success("Student unlinked successfully");
+                modalUnlinkRef.current?.close();
+            })
+            .catch((err) => {
+                console.log(err);
+                if (err?.response.status === 400) {
+                    toast.error(err?.response?.data?.message);
+                } else if (err?.response.status === 500) {
+                    toast.error("Server Error");
+                } else {
+                    toast.error("Something went wrong");
+                }
+                modalUnlinkRef.current?.close();
+            });
     };
 
     return (

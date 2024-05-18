@@ -8,7 +8,7 @@ export type Student = {
     id: number;
     name: string;
     classCode: string;
-    assesments: Assesment[];
+    assesment: Assesment[];
     adventures: Adventure[];
     alphabets: Alphabet[];
     numbers: Number[];

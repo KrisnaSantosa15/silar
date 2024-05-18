@@ -31,6 +31,10 @@ const Page = () => {
         fetcher
     );
 
+    if (!isLoading && !data?.data) {
+        router.back();
+    }
+
     const getFormattedDate = (date) => {
         const day = String(date.getDate()).padStart(2, "0");
         const month = String(date.getMonth() + 1).padStart(2, "0"); // getMonth() returns 0-based month
@@ -38,8 +42,6 @@ const Page = () => {
 
         return `${day}-${month}-${year}`;
     };
-
-    console.log(getFormattedDate(new Date()));
 
     const silarClass: SilarClass = data?.silarClass;
 
@@ -122,7 +124,7 @@ const Page = () => {
                             Getting data...
                             <span className="loading loading-spinner loading-md"></span>
                         </div>
-                    ) : !data?.data ? (
+                    ) : data?.data && data.data.student.length === 0 ? (
                         <AlertBanner
                             text="You haven't any student yet!"
                             color="default"
