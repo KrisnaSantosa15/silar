@@ -1,12 +1,21 @@
 import { Student } from "./student.types";
-import { Teacher } from "./teacher.types";
+import { SilarClass } from "./class.tyoes";
 
 export type Assesment = {
     id: number;
-    question: string;
+    type: GAME_TYPE;
+    clarity: number;
+    fluency: number;
+    comprehension: number;
     studentId: number;
-    teacherId: number;
+    classCode: string;
     createdAt: string;
     student: Student;
-    teacher: Teacher;
+    silar_class: SilarClass;
 };
+
+export enum GAME_TYPE {
+    ADVENTURE = "ADVENTURE",
+    ALPHABET = "ALPHABET",
+    NUMBER = "NUMBER",
+}

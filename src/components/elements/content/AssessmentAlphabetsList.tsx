@@ -1,9 +1,9 @@
-import { Alphabet } from "@/types/alphabet.types";
 import AlertBanner from "../banners/AlertBanner";
 import { dateFormatted } from "@/utils/formatDate";
+import { Student } from "@/types/student.types";
 
 type AssessmentAlphabetsRule = {
-    data: Alphabet[];
+    data: Student;
     error: any;
     isLoading: boolean;
 };
@@ -52,7 +52,7 @@ const AssessmentAlphabetsList = ({
                                     </div>
                                 </td>
                             </tr>
-                        ) : data.length === 0 ? (
+                        ) : data?.alphabets?.length === 0 ? (
                             <tr>
                                 <td colSpan={4}>
                                     <AlertBanner
@@ -62,7 +62,7 @@ const AssessmentAlphabetsList = ({
                                 </td>
                             </tr>
                         ) : (
-                            data.map((item, index) => (
+                            data?.alphabets?.map((item, index) => (
                                 <tr className="hover" key={index}>
                                     <th>{index + 1}</th>
                                     <td>{item.alphabet}</td>
@@ -81,24 +81,75 @@ const AssessmentAlphabetsList = ({
                     <thead>
                         <tr className="bg-cyan-50">
                             <th>#</th>
+                            <th>Fluency</th>
+                            <th>Clarity</th>
+                            <th>Comprehension</th>
                             <th>Date</th>
-                            <th>Alphabet</th>
-                            <th>Result</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr className="hover">
-                            <th>1</th>
-                            <td>Cy Ganderton</td>
-                            <td>Quality Control Specialist</td>
-                            <td>Blue</td>
-                        </tr>
-                        <tr className="hover">
-                            <th>2</th>
-                            <td>Hart Hagerty</td>
-                            <td>Desktop Support Technician</td>
-                            <td>Purple</td>
-                        </tr>
+                        {error ? (
+                            <tr>
+                                <td
+                                    colSpan={4}
+                                    className="text-center items-center"
+                                >
+                                    <AlertBanner
+                                        text="An error occurred while fetching data!"
+                                        color="error"
+                                    />
+                                </td>
+                            </tr>
+                        ) : isLoading ? (
+                            <tr>
+                                <td
+                                    colSpan={4}
+                                    className="text-center items-center"
+                                >
+                                    <div className="flex justify-center items-center gap-2">
+                                        Getting data...
+                                        <span className="loading loading-spinner loading-md"></span>
+                                    </div>
+                                </td>
+                            </tr>
+                        ) : !data || !data.assesment ? (
+                            <tr>
+                                <td colSpan={5}>
+                                    <AlertBanner
+                                        text="This student haven't any data yet!"
+                                        color="default"
+                                    />
+                                </td>
+                            </tr>
+                        ) : (
+                            (() => {
+                                const filteredItems = data.assesment.filter(
+                                    (item) => item.type === "ALPHABET"
+                                );
+                                return filteredItems.length === 0 ? (
+                                    <tr>
+                                        <td colSpan={5}>
+                                            <AlertBanner
+                                                text="This student haven't any data yet!"
+                                                color="default"
+                                            />
+                                        </td>
+                                    </tr>
+                                ) : (
+                                    filteredItems.map((item, index) => (
+                                        <tr className="hover" key={index}>
+                                            <th>{index + 1}</th>
+                                            <td>{item.fluency}</td>
+                                            <td>{item.clarity}</td>
+                                            <td>{item.comprehension}</td>
+                                            <td>
+                                                {dateFormatted(item.createdAt)}
+                                            </td>
+                                        </tr>
+                                    ))
+                                );
+                            })()
+                        )}
                     </tbody>
                 </table>
             </div>

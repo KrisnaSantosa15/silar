@@ -57,11 +57,15 @@ const Page = () => {
         fetcher
     );
 
+    if (!isLoading && data?.student?.classCode !== id) {
+        router.back();
+    }
+
     const asesmen = {
         adventure: (
             <AssessmentAdventuresList
                 key={1}
-                data={data?.student?.adventures}
+                data={data?.student}
                 isLoading={isLoading}
                 error={error}
             />
@@ -69,7 +73,7 @@ const Page = () => {
         alphabet: (
             <AssessmentAlphabetsList
                 key={2}
-                data={data?.student?.alphabets}
+                data={data?.student}
                 isLoading={isLoading}
                 error={error}
             />
@@ -77,7 +81,7 @@ const Page = () => {
         numeric: (
             <AssessmentNumbersList
                 key={3}
-                data={data?.student?.numbers}
+                data={data?.student}
                 isLoading={isLoading}
                 error={error}
             />
@@ -129,7 +133,7 @@ const Page = () => {
         <main className="relative min-h-screen left-0 w-full transition-all duration-500 ease-in-out z-0 top-0 p-4 sm:group-[.open]:w-[calc(100%_-_250px)] sm:group-[.open]:left-[250px] sm:left-[78px] sm:w-[calc(100%_-_78px)]">
             <section className="mx-auto max-w-7xl mb-4">
                 <Banner
-                    textMain="Student Name"
+                    textMain={data?.student?.name || "Student Name"}
                     textSecondary="Assessment History"
                 />
                 <div className="flex justify-between items-center my-3">

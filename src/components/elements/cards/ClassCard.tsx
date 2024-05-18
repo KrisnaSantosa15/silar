@@ -6,6 +6,7 @@ import DeleteModal from "../modals/DeleteModal";
 import { useRef } from "react";
 import axios from "axios";
 import { toast } from "sonner";
+import { useRouter } from "next/navigation";
 
 type ClassCard = {
     classnews?: string;
@@ -14,6 +15,7 @@ type ClassCard = {
 
 const ClassCard = ({ classnews, classItem }: ClassCard) => {
     const modalDeleteRef = useRef<any>(null);
+    const { push } = useRouter();
 
     const showModalDelete = () => {
         if (modalDeleteRef.current) {
@@ -45,24 +47,25 @@ const ClassCard = ({ classnews, classItem }: ClassCard) => {
     };
 
     const deleteClass = () => {
-        toast.success("Class deleted successfully");
-        modalDeleteRef.current?.close();
-        // axios
-        //     .delete(`/api/silar_classes/${classItem.classCode}`)
-        //     .then(() => {
-        //         toast.success("Class deleted successfully");
-        //         modalDeleteRef.current?.close();
-        //     })
-        //     .catch((err) => {
-        //         if (err?.response.status === 400) {
-        //             toast.error(err?.response?.data?.message);
-        //         } else if (err?.response.status === 500) {
-        //             toast.error("Server Error");
-        //         } else {
-        //             toast.error("Something went wrong");
-        //         }
-        //         modalDeleteRef.current?.close();
-        //     });
+        // toast.success("Class deleted successfully");
+        // modalDeleteRef.current?.close();
+        axios
+            .delete(`/api/silar_classes/${classItem.classCode}`)
+            .then(() => {
+                toast.success("Class deleted successfully");
+                modalDeleteRef.current?.close();
+                push("/");
+            })
+            .catch((err) => {
+                if (err?.response.status === 400) {
+                    toast.error(err?.response?.data?.message);
+                } else if (err?.response.status === 500) {
+                    toast.error("Server Error");
+                } else {
+                    toast.error("Something went wrong");
+                }
+                modalDeleteRef.current?.close();
+            });
     };
 
     return (

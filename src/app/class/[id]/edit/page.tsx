@@ -30,6 +30,10 @@ const Page = () => {
         fetcher
     );
 
+    if (!isLoading && !data?.data) {
+        push(`/class/${id}`);
+    }
+
     useEffect(() => {
         let silarClass: SilarClass = data?.data;
         if (!isLoading) {

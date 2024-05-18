@@ -24,19 +24,20 @@ export async function GET(req: any, { params }: any) {
                 alphabets: true,
                 numbers: true,
                 adventures: true,
+                assesment: true,
             },
         });
 
-        if (!student) {
-            return NextResponse.json(
-                {
-                    status: "error",
-                    message:
-                        "Student not found for the provided classCode and studentId",
-                },
-                { status: 200 }
-            );
-        }
+        // if (!student) {
+        //     return NextResponse.json(
+        //         {
+        //             status: "error",
+        //             message:
+        //                 "Student not found for the provided classCode and studentId",
+        //         },
+        //         { status: 200 }
+        //     );
+        // }
 
         return NextResponse.json(
             { status: "success", student },
