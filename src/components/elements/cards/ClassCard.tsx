@@ -46,10 +46,10 @@ const ClassCard = ({ classnews, classItem }: ClassCard) => {
         return `${day} ${month} ${year}`;
     };
 
-    const deleteClass = () => {
+    const deleteClass = async () => {
         // toast.success("Class deleted successfully");
         // modalDeleteRef.current?.close();
-        axios
+        await axios
             .delete(`/api/silar_classes/${classItem.classCode}`)
             .then(() => {
                 toast.success("Class deleted successfully");

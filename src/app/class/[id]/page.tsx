@@ -11,6 +11,18 @@ import useSWR from "swr";
 import { Student } from "@/types/student.types";
 import { useFormik } from "formik";
 import AlertBanner from "@/components/elements/banners/AlertBanner";
+import { toast } from "sonner";
+
+interface StudentCount {
+    assesment: number;
+    adventures: number;
+    alphabets: number;
+    numbers: number;
+}
+
+interface ClassData {
+    student: Student[];
+}
 
 const Page = () => {
     const { id } = useParams();
@@ -30,20 +42,49 @@ const Page = () => {
         `/api/silar_classes/${id}?name=${formik.values.keyword}`,
         fetcher
     );
+    const {
+        data: adventureAvgScore,
+        error: errorAdv,
+        isLoading: isLoadingAdv,
+    } = useSWR(`/api/silar_classes/${id}/assesment/adventures`, fetcher);
+    const {
+        data: alphabetsAvgScore,
+        error: errorAlp,
+        isLoading: isLoadingAlp,
+    } = useSWR(`/api/silar_classes/${id}/assesment/alphabets`, fetcher);
+    const {
+        data: numbersAvgScore,
+        error: errorNum,
+        isLoading: isLoadingNum,
+    } = useSWR(`/api/silar_classes/${id}/assesment/numbers`, fetcher);
 
     if (!isLoading && !data?.data) {
-        router.back();
+        toast.error("Class is not exist!");
+        router.push("/");
     }
 
-    const getFormattedDate = (date) => {
-        const day = String(date.getDate()).padStart(2, "0");
-        const month = String(date.getMonth() + 1).padStart(2, "0"); // getMonth() returns 0-based month
-        const year = date.getFullYear();
+    const silarClass: SilarClass = data?.data;
 
-        return `${day}-${month}-${year}`;
+    let totalCounts: StudentCount = {
+        assesment: 0,
+        adventures: 0,
+        alphabets: 0,
+        numbers: 0,
+    };
+    const getTotalCounts = (classData: ClassData): StudentCount => {
+        classData.student.forEach((student: any) => {
+            totalCounts.assesment += student._count.assesment;
+            totalCounts.adventures += student._count.adventures;
+            totalCounts.alphabets += student._count.alphabets;
+            totalCounts.numbers += student._count.numbers;
+        });
+
+        return totalCounts;
     };
 
-    const silarClass: SilarClass = data?.silarClass;
+    if (silarClass) {
+        totalCounts = getTotalCounts(silarClass);
+    }
 
     return (
         <main className="relative min-h-screen left-0 w-full transition-all duration-500 ease-in-out z-0 top-0 p-4 sm:group-[.open]:w-[calc(100%_-_250px)] sm:group-[.open]:left-[250px] sm:left-[78px] sm:w-[calc(100%_-_78px)]">
@@ -73,29 +114,74 @@ const Page = () => {
                 <div className="grid grid-cols-1 gap-2 group-[.open]:grid-cols-1 md:group-[.open]:grid-cols-3 md:grid-cols-3">
                     <div>
                         {/* <p className="text-xs mb-2 sm:text-sm">Total Playing</p> */}
-                        <div className="w-full border border-gray-300 p-2 rounded-lg sm:min-h-64">
-                            <BarChart type="totalPlaying" />
-                        </div>
+
+                        {!error && isLoading ? (
+                            <div className="skeleton w-full min-h-36 sm:min-h-64"></div>
+                        ) : error ? (
+                            <AlertBanner
+                                text="An error occurred while fetching data!"
+                                color="error"
+                                className="h-full flex justify-center items-center"
+                            />
+                        ) : (
+                            <div className="w-full border border-gray-300 p-2 rounded-lg sm:min-h-64">
+                                <BarChart
+                                    type="totalPlaying"
+                                    chartData={totalCounts}
+                                />
+                            </div>
+                        )}
                     </div>
                     <div>
                         {/* <p className="text-xs mb-2 sm:text-sm">
                             Duration per-session (second)
                         </p> */}
-                        <div className="w-full border border-gray-300 p-2 rounded-lg sm:min-h-64">
-                            <BarChart type="durationPerSession" />
-                        </div>
+                        {!error && isLoading ? (
+                            <div className="skeleton w-full min-h-36 sm:min-h-64"></div>
+                        ) : error ? (
+                            <AlertBanner
+                                text="An error occurred while fetching data!"
+                                color="error"
+                                className="h-full flex justify-center items-center"
+                            />
+                        ) : (
+                            <div className="w-full border border-gray-300 p-2 rounded-lg sm:min-h-64">
+                                <BarChart
+                                    type="durationPerSession"
+                                    chartData={""}
+                                />
+                            </div>
+                        )}
                     </div>
                     <div>
                         {/* <p className="text-xs mb-2 sm:text-sm">Avg. Score</p> */}
-                        <div className="w-full border border-gray-300 p-2 rounded-lg sm:min-h-64">
-                            <BarChart type="avgScore" />
-                        </div>
+                        {!error &&
+                        !errorAdv &&
+                        !errorAlp &&
+                        !errorNum &&
+                        (isLoadingAdv || isLoadingAlp || isLoadingNum) ? (
+                            <div className="skeleton w-full min-h-36 sm:min-h-64"></div>
+                        ) : error || errorAdv || errorAlp || errorNum ? (
+                            <AlertBanner
+                                text="An error occurred while fetching data!"
+                                color="error"
+                                className="h-full flex justify-center items-center"
+                            />
+                        ) : (
+                            <div className="w-full border border-gray-300 p-2 rounded-lg sm:min-h-64">
+                                <BarChart type="avgScore" chartData={""} />
+                            </div>
+                        )}
                     </div>
                 </div>
 
                 <div>
                     <div className="items-center justify-between my-3 sm:flex">
-                        <p className="text-header">Students</p>
+                        <p className="text-header">
+                            Students{" ("}
+                            {silarClass?.student?.length || 0}
+                            {")"}
+                        </p>
                         <div className="flex">
                             <form onSubmit={formik.handleSubmit}>
                                 <label className="input w-full input-bordered rounded-lg flex items-center gap-2 py-2 px-3 text-sm h-fit min-h-fit mt-2 sm:w-fit sm:mt-0">
@@ -120,10 +206,17 @@ const Page = () => {
                     </div>
 
                     {!error && isLoading ? (
-                        <div className="w-full flex gap-2 justify-center items-center min-h-56">
-                            Getting data...
-                            <span className="loading loading-spinner loading-md"></span>
+                        <div className="grid grid-cols-2 gap-2 group-[.open]:grid-cols-2 md:group-[.open]:grid-cols-4 md:grid-cols-4">
+                            <div className="skeleton h-32"></div>
+                            <div className="skeleton h-32"></div>
+                            <div className="skeleton h-32"></div>
+                            <div className="skeleton h-32"></div>
                         </div>
+                    ) : error ? (
+                        <AlertBanner
+                            text="An error occurred while fetching data!"
+                            color="error"
+                        />
                     ) : data?.data && data.data.student.length === 0 ? (
                         <AlertBanner
                             text="You haven't any student yet!"
@@ -149,3 +242,11 @@ const Page = () => {
 };
 
 export default Page;
+
+// const getFormattedDate = (date) => {
+//     const day = String(date.getDate()).padStart(2, "0");
+//     const month = String(date.getMonth() + 1).padStart(2, "0"); // getMonth() returns 0-based month
+//     const year = date.getFullYear();
+
+//     return `${day}-${month}-${year}`;
+// };

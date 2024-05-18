@@ -57,11 +57,23 @@ const Page = () => {
         fetcher
     );
 
+    const getTimeName = () => {
+        const date = new Date();
+        const hours = date.getHours();
+        if (hours >= 0 && hours < 12) {
+            return "Good Morning";
+        } else if (hours >= 12 && hours < 18) {
+            return "Good Afternoon";
+        } else {
+            return "Good Evening";
+        }
+    };
+
     return (
         <main className="relative min-h-screen left-0 w-full transition-all duration-500 ease-in-out z-0 top-0 p-4 sm:group-[.open]:w-[calc(100%_-_250px)] sm:group-[.open]:left-[250px] sm:left-[78px] sm:w-[calc(100%_-_78px)]">
             <section className="mx-auto max-w-7xl mb-4 grid gap-4 grid-cols-1 sm:grid-cols-2">
                 <div className="h-32 overflow-hidden p-4 rounded-lg bg-gradient-to-b from-cyan-200 to-cyan-100 sm:h-64">
-                    <p className="text-cyan-700 -mb-1">Good Morning</p>
+                    <p className="text-cyan-700 -mb-1">{getTimeName()}</p>
                     <p className="text-cyan-700 font-semibold tracking-tight text-xl sm:text-3xl">
                         {getTrimmedName(
                             session?.user?.teacherName || "Nama Kamu"
@@ -103,10 +115,17 @@ const Page = () => {
                 </div>
 
                 {!error && isLoading ? (
-                    <div className="w-full flex gap-2 justify-center items-center min-h-56">
-                        Getting data...
-                        <span className="loading loading-spinner loading-md"></span>
+                    <div className="grid grid-cols-2 gap-2 group-[.open]:grid-cols-2 md:group-[.open]:grid-cols-4 md:grid-cols-4">
+                        <div className="skeleton h-32"></div>
+                        <div className="skeleton h-32"></div>
+                        <div className="skeleton h-32"></div>
+                        <div className="skeleton h-32"></div>
                     </div>
+                ) : error ? (
+                    <AlertBanner
+                        text="An error occurred while fetching data!"
+                        color="error"
+                    />
                 ) : !data?.silarClass ? (
                     <AlertBanner
                         text="You haven't any class yet!"

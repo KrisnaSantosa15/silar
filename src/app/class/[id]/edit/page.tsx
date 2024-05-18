@@ -55,7 +55,7 @@ const Page = () => {
         },
         validationSchema,
         onSubmit: async (values) => {
-            axios
+            await axios
                 .put(`/api/silar_classes/${id}`, {
                     name: values.name,
                     bgColor: values.bgColor,
@@ -311,50 +311,54 @@ const Page = () => {
                     </form>
                 </div>
 
-                <div>
-                    <p className="text-header">Preview</p>
-                    <div className="group/class border border-gray-300 rounded-lg transition-shadow duration-200 ease-in-out hover:shadow-lg">
-                        <div
-                            className={`flex flex-col justify-between rounded-t-lg text-white bg-gradient-to-br ${
-                                dropdownItemColors[formik.values.bgColor]
-                            } p-2 h-fit sm:h-28`}
-                        >
-                            <div className="w-full flex justify-end">
-                                <button
-                                    type="button"
-                                    className="btn btn-circle z-10 h-8 w-8 !min-h-fit p-0 flex justify-center items-center bg-white text-black transition-colors duration-200 ease-in-out cursor-pointer pointer-events-auto hover:bg-gray-200"
-                                >
-                                    <i className="material-symbols-outlined pointer-events-none">
-                                        more_horiz
-                                    </i>
-                                </button>
-                            </div>
-                            <p className="font-semibold tracking-tight">
-                                {getTrimmedName(formik.values.name) ||
-                                    "Class Name"}
-                            </p>
-                        </div>
-                        <div className="p-2 flex flex-col justify-between pointer-events-auto">
-                            <div className="flex gap-2">
-                                <div>
-                                    <p className="text-sm">Student</p>
-                                    <p className="font-semibold text-xl tracking-tight">
-                                        {data?.data?.student?.length || 0}
-                                    </p>
+                {isLoading ? (
+                    <div className="skeleton w-full h-64"></div>
+                ) : (
+                    <div>
+                        <p className="text-header">Preview</p>
+                        <div className="group/class border border-gray-300 rounded-lg transition-shadow duration-200 ease-in-out hover:shadow-lg">
+                            <div
+                                className={`flex flex-col justify-between rounded-t-lg text-white bg-gradient-to-br ${
+                                    dropdownItemColors[formik.values.bgColor]
+                                } p-2 h-fit sm:h-28`}
+                            >
+                                <div className="w-full flex justify-end">
+                                    <button
+                                        type="button"
+                                        className="btn btn-circle z-10 h-8 w-8 !min-h-fit p-0 flex justify-center items-center bg-white text-black transition-colors duration-200 ease-in-out cursor-pointer pointer-events-auto hover:bg-gray-200"
+                                    >
+                                        <i className="material-symbols-outlined pointer-events-none">
+                                            more_horiz
+                                        </i>
+                                    </button>
                                 </div>
-                                {/* <div>
+                                <p className="font-semibold tracking-tight">
+                                    {getTrimmedName(formik.values.name) ||
+                                        "Class Name"}
+                                </p>
+                            </div>
+                            <div className="p-2 flex flex-col justify-between pointer-events-auto">
+                                <div className="flex gap-2">
+                                    <div>
+                                        <p className="text-sm">Student</p>
+                                        <p className="font-semibold text-xl tracking-tight">
+                                            {data?.data?.student?.length || 0}
+                                        </p>
+                                    </div>
+                                    {/* <div>
                                     <p className="text-sm">Activity</p>
                                     <p className="font-semibold text-xl tracking-tight">
                                         32
                                     </p>
                                 </div> */}
+                                </div>
+                                <p className="text-xs text-gray-500 italic mt-3">
+                                    Created {dateFormatted()}
+                                </p>
                             </div>
-                            <p className="text-xs text-gray-500 italic mt-3">
-                                Created {dateFormatted()}
-                            </p>
                         </div>
                     </div>
-                </div>
+                )}
             </section>
         </main>
     );

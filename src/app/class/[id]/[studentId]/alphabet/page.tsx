@@ -1,8 +1,39 @@
 "use client";
 
+import Button from "@/components/elements/buttons/Button";
+import AlphabetCard from "@/components/elements/cards/AlphabetNumberCard";
 import Image from "next/image";
 import Link from "next/link";
 import { useParams } from "next/navigation";
+
+const alphabetsList = {
+    A: "A",
+    B: "B",
+    C: "C",
+    D: "D",
+    E: "E",
+    F: "F",
+    G: "G",
+    H: "H",
+    I: "I",
+    J: "J",
+    K: "K",
+    L: "L",
+    M: "M",
+    N: "N",
+    O: "O",
+    P: "P",
+    Q: "Q",
+    R: "R",
+    S: "S",
+    T: "T",
+    U: "U",
+    V: "V",
+    W: "W",
+    X: "X",
+    Y: "Y",
+    Z: "Z",
+};
 
 const Page = () => {
     const { id, studentId } = useParams();
@@ -25,150 +56,18 @@ const Page = () => {
                         <p className="text-header mb-2">Learning Progress</p>
                         <div className="border border-gray-300 p-2 rounded-lg group-[.open]:h-fit sm:h-full lg:group-[.open]:h-full">
                             <div>
-                                <p>Letter Learned</p>
+                                <p>Letter Learned (0)</p>
                                 <div className="mt-2 max-h-80 overflow-y-scroll grid gap-2 grid-cols-5 sm:grid-cols-6">
-                                    <div>
-                                        <input
-                                            id="aplhabet1"
-                                            type="checkbox"
-                                            className="hidden peer"
-                                            name="alphabet"
-                                        />
-                                        <label
-                                            htmlFor="aplhabet1"
-                                            className="inline-flex flex-col transition-all duration-150 ease-in-out items-center h-fit w-full justify-between overflow-hidden text-gray-500 bg-white border border-gray-200 rounded-lg cursor-pointer  peer-checked:border-cyan-600 hover:text-gray-600  peer-checked:text-gray-600 hover:bg-gray-50 "
-                                        >
-                                            <Image
-                                                src={
-                                                    "/static/images/sibi/a.png"
-                                                }
-                                                alt="A"
-                                                width={100}
-                                                height={100}
-                                                className="!h-fit !w-full block object-cover bg-center"
-                                            />
-                                            <p className="text-center">A</p>
-                                        </label>
-                                    </div>
-                                    <div>
-                                        <input
-                                            id="aplhabet2"
-                                            type="checkbox"
-                                            className="hidden peer"
-                                            name="alphabet"
-                                        />
-                                        <label
-                                            htmlFor="aplhabet2"
-                                            className="inline-flex flex-col transition-all duration-150 ease-in-out items-center h-fit w-full justify-between overflow-hidden text-gray-500 bg-white border border-gray-200 rounded-lg cursor-pointer  peer-checked:border-cyan-600 hover:text-gray-600  peer-checked:text-gray-600 hover:bg-gray-50 "
-                                        >
-                                            <Image
-                                                src={
-                                                    "/static/images/sibi/b.png"
-                                                }
-                                                alt="B"
-                                                width={100}
-                                                height={100}
-                                                className="!h-fit !w-full block object-cover bg-center"
-                                            />
-                                            <p className="text-center">B</p>
-                                        </label>
-                                    </div>
-                                    <div>
-                                        <input
-                                            id="aplhabet3"
-                                            type="checkbox"
-                                            className="hidden peer"
-                                            name="alphabet"
-                                        />
-                                        <label
-                                            htmlFor="aplhabet3"
-                                            className="inline-flex flex-col transition-all duration-150 ease-in-out items-center h-fit w-full justify-between overflow-hidden text-gray-500 bg-white border border-gray-200 rounded-lg cursor-pointer  peer-checked:border-cyan-600 hover:text-gray-600  peer-checked:text-gray-600 hover:bg-gray-50 "
-                                        >
-                                            <Image
-                                                src={
-                                                    "/static/images/sibi/C.png"
-                                                }
-                                                alt="C"
-                                                width={100}
-                                                height={100}
-                                                className="!h-fit !w-full block object-cover bg-center"
-                                            />
-                                            <p className="text-center">A</p>
-                                        </label>
-                                    </div>
-                                    <div>
-                                        <input
-                                            id="aplhabet4"
-                                            type="checkbox"
-                                            className="hidden peer"
-                                            name="alphabet"
-                                        />
-                                        <label
-                                            htmlFor="aplhabet4"
-                                            className="inline-flex flex-col transition-all duration-150 ease-in-out items-center h-fit w-full justify-between overflow-hidden text-gray-500 bg-white border border-gray-200 rounded-lg cursor-pointer  peer-checked:border-cyan-600 hover:text-gray-600  peer-checked:text-gray-600 hover:bg-gray-50 "
-                                        >
-                                            <Image
-                                                src={
-                                                    "/static/images/sibi/a.png"
-                                                }
-                                                alt="A"
-                                                width={100}
-                                                height={100}
-                                                className="!h-fit !w-full block object-cover bg-center"
-                                            />
-                                            <p className="text-center">A</p>
-                                        </label>
-                                    </div>
-                                    <div>
-                                        <input
-                                            id="aplhabet5"
-                                            type="checkbox"
-                                            className="hidden peer"
-                                            name="alphabet"
-                                        />
-                                        <label
-                                            htmlFor="aplhabet5"
-                                            className="inline-flex flex-col transition-all duration-150 ease-in-out items-center h-fit w-full justify-between overflow-hidden text-gray-500 bg-white border border-gray-200 rounded-lg cursor-pointer  peer-checked:border-cyan-600 hover:text-gray-600  peer-checked:text-gray-600 hover:bg-gray-50 "
-                                        >
-                                            <Image
-                                                src={
-                                                    "/static/images/sibi/a.png"
-                                                }
-                                                alt="A"
-                                                width={100}
-                                                height={100}
-                                                className="!h-fit !w-full block object-cover bg-center"
-                                            />
-                                            <p className="text-center">A</p>
-                                        </label>
-                                    </div>
-                                    <div>
-                                        <input
-                                            id="aplhabet6"
-                                            type="checkbox"
-                                            className="hidden peer"
-                                            name="alphabet"
-                                        />
-                                        <label
-                                            htmlFor="aplhabet6"
-                                            className="inline-flex flex-col transition-all duration-150 ease-in-out items-center h-fit w-full justify-between overflow-hidden text-gray-500 bg-white border border-gray-200 rounded-lg cursor-pointer  peer-checked:border-cyan-600 hover:text-gray-600  peer-checked:text-gray-600 hover:bg-gray-50 "
-                                        >
-                                            <Image
-                                                src={
-                                                    "/static/images/sibi/a.png"
-                                                }
-                                                alt="A"
-                                                width={100}
-                                                height={100}
-                                                className="!h-fit !w-full block object-cover bg-center"
-                                            />
-                                            <p className="text-center">A</p>
-                                        </label>
-                                    </div>
+                                    <AlphabetCard letter="A" />
+                                    <AlphabetCard letter="B" />
+                                    <AlphabetCard letter="C" />
+                                    <AlphabetCard letter="D" />
+                                    <AlphabetCard letter="E" />
+                                    <AlphabetCard letter="F" />
                                 </div>
                             </div>
                             <div className="mt-3">
-                                <p>Letter Yet Learned</p>
+                                <p>Letter Yet Learned (0)</p>
                                 <div className="mt-2 max-h-80 overflow-y-scroll grid gap-2 grid-cols-5 sm:grid-cols-6">
                                     <div>
                                         <input
@@ -376,22 +275,18 @@ const Page = () => {
                                 <div className="flex justify-end gap-2">
                                     <Link
                                         href={`/class/${id}/${studentId}`}
-                                        className="btn btn-outline btn-error rounded-md py-2 px-3 text-sm h-fit min-h-fit hover:!text-white"
+                                        className="btn btn-ghost border-gray-300 rounded-md py-2 px-3 text-sm h-fit min-h-fit"
                                     >
                                         Cancel
-                                        <span className="material-symbols-outlined !text-xl !leading-4">
-                                            cancel
-                                        </span>
                                     </Link>
-                                    <Link
-                                        href={`/class/${id}/${studentId}/result`}
-                                        className="btn btn-primary rounded-md text-white py-2 px-3 text-sm h-fit min-h-fit"
-                                    >
-                                        See Result
-                                        <span className="material-symbols-outlined !text-xl !leading-4">
-                                            assignment_turned_in
-                                        </span>
-                                    </Link>
+
+                                    <Button
+                                        text="See Result"
+                                        type="primary"
+                                        textPosition="left"
+                                        icon="assignment_turned_in"
+                                        onClick={() => console.log("Clicked")}
+                                    />
                                 </div>
                             </form>
                         </div>

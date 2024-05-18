@@ -4,7 +4,7 @@ export const metadata: Metadata = {
     title: "Buat Asesmen Angka | SILAR",
 };
 
-export default function DashboardLayout({
+export default function NumbersAssessmentLayout({
     children,
 }: {
     children: React.ReactNode;

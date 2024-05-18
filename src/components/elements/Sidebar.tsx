@@ -192,18 +192,31 @@ const Sidebar = ({
                 ref={contactModal}
             >
                 <div className="modal-box rounded-lg p-4">
-                    <h3 className="font-bold text-lg">Hello!</h3>
-                    <p className="py-4">
-                        Press ESC key or click outside to close
+                    <h3 className="font-semibold text-lg">Admin Contact</h3>
+                    <p className="pt-4 text-gray-500 text-sm">
+                        If you have a problem with the app, please contact us.
                     </p>
+                    <p className="text-gray-500 text-sm">
+                        We&apos;ll contact you soon as possible, Our working
+                        hours are from:
+                    </p>
+                    <p className=" italic">Mon - Fri: 9am - 5pm</p>
+
                     <div className="modal-action">
                         <form method="dialog">
                             <button
                                 type="submit"
-                                className="btn py-2 px-3 text-sm h-fit min-h-fit"
+                                className="btn py-2 px-3 me-2 text-sm h-fit min-h-fit"
                             >
                                 Close
                             </button>
+                            <Link
+                                href="https://wa.me/+6289675984090"
+                                target="_blank"
+                                className="btn btn-primary py-2 px-3 text-sm h-fit min-h-fit !text-white"
+                            >
+                                Whatsapp us
+                            </Link>
                         </form>
                     </div>
                 </div>

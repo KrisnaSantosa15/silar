@@ -35,7 +35,7 @@ const AssessmentAlphabetsList = ({
                         <tr className="bg-cyan-50">
                             <th>#</th>
                             <th>Alphabet</th>
-                            <th>Duration (minutes)</th>
+                            <th>Duration (s)</th>
                             <th>Date</th>
                         </tr>
                     </thead>

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 
 const Clock = () => {
@@ -22,17 +23,42 @@ const Clock = () => {
         setTimeAP(ampm);
     };
 
+    const getDayOrNight = () => {
+        const date = new Date();
+        const hours = date.getHours();
+        return hours >= 6 && hours <= 18 ? "classroom-day" : "classroom-night";
+    };
+
     useEffect(() => {
         // getClock(); // Initialize clock immediately
         const interval = setInterval(getClock, 1000);
         return () => clearInterval(interval);
     }, [time]);
+
     return (
         <div className="h-64 relative bg-cyan-100 overflow-hidden rounded-lg">
-            <div className="w-full h-full bg-cover bg-center bg-[url('/static/images/classroom-day.jpg')]" />
+            <div className="w-full h-full bg-cover bg-center" />
+            <Image
+                src={`/static/images/${getDayOrNight()}.jpg`}
+                alt="Clock"
+                fill
+                style={{ objectFit: "cover" }}
+            />
             <div className="absolute z-10 bottom-0 flex justify-center items-end h-full w-full">
-                <div className="bg-cyan-100 w-3/4 h-2/3 border-8 border-cyan-700 p-2 flex justify-center items-center rounded-xl">
-                    <div className="text-cyan-600 flex items-end gap-1">
+                <div
+                    className={`w-3/4 h-2/3 border-8 border-cyan-700 p-2 flex justify-center items-center rounded-xl ${
+                        getDayOrNight() === "classroom-day"
+                            ? "bg-cyan-100"
+                            : "bg-cyan-100/30"
+                    }`}
+                >
+                    <div
+                        className={`flex items-end gap-1 ${
+                            getDayOrNight() === "classroom-day"
+                                ? "text-cyan-600"
+                                : "text-cyan-100"
+                        }`}
+                    >
                         <p
                             className="font-semibold tracking-tighter text-2xl md:text-3xl lg:text-5xl"
                             id="MyClock"
@@ -53,3 +79,13 @@ const Clock = () => {
 };
 
 export default Clock;
+
+{
+    /* <div
+                className={`w-full h-full bg-cover bg-center bg-[url('/static/images/${
+                    getDayOrNight() === "day"
+                        ? "classroom-day.jpg"
+                        : "classroom-night.jpg"
+                }')]`}
+            /> */
+}

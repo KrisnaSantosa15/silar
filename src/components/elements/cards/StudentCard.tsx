@@ -34,10 +34,10 @@ const StudentCard = ({
         },
     ];
 
-    const unlinkStudent = () => {
+    const unlinkStudent = async () => {
         // toast.success("Student unlinked successfully");
         // modalUnlinkRef.current?.close();
-        axios
+        await axios
             .put(`/api/students/${student.id}/unlink`)
             .then(() => {
                 toast.success("Student unlinked successfully");

@@ -18,16 +18,22 @@ ChartJS.register(
     Legend
 );
 
-type Barchar = {
+type BarchartType = {
     type: "totalPlaying" | "durationPerSession" | "avgScore";
+    chartData: any;
 };
 
-const BarChart = ({ type }: Barchar) => {
-    let currLabel, labels;
+const BarChart = ({ type, chartData }: BarchartType) => {
+    let currLabel, labels, datas;
     switch (type) {
         case "totalPlaying":
             currLabel = "Total Playing";
-            labels = ["M1", "M2", "M3", "M4"];
+            labels = ["Adv", "Alp", "Num"];
+            datas = [
+                chartData.adventures,
+                chartData.alphabets,
+                chartData.numbers,
+            ];
             break;
         case "durationPerSession":
             currLabel = "Duration per-session (second)";
@@ -35,7 +41,7 @@ const BarChart = ({ type }: Barchar) => {
             break;
         case "avgScore":
             currLabel = "Avg. Score";
-            labels = ["Alphabet", "Number", "Adventure"];
+            labels = ["Adv", "Alp", "Num"];
             break;
         default:
             break;
@@ -45,14 +51,14 @@ const BarChart = ({ type }: Barchar) => {
         labels,
         datasets: [
             {
-                label: "March Data",
+                label: "All Data",
                 backgroundColor: "rgba(75,192,192,1)",
                 borderColor: "rgba(75,192,192,1)",
                 borderWidth: 1,
                 borderRadius: 10,
                 hoverBackgroundColor: "rgba(75,192,192,0.4)",
                 hoverBorderColor: "rgba(75,192,192,1)",
-                data: [65, 59, 80, 81],
+                data: datas,
             },
         ],
     };
@@ -61,7 +67,7 @@ const BarChart = ({ type }: Barchar) => {
         responsive: true,
         plugins: {
             legend: {
-                position: "top",
+                position: "top" as const,
             },
             title: {
                 display: true,

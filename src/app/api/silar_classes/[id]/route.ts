@@ -60,12 +60,12 @@ export async function GET(req: any, { params }: any) {
             },
         });
 
-        if (!data) {
-            return NextResponse.json(
-                { status: "error", message: "Class Not Found" },
-                { status: 200 }
-            );
-        }
+        // if (!data) {
+        //     return NextResponse.json(
+        //         { status: "error", message: "Class Not Found" },
+        //         { status: 200 }
+        //     );
+        // }
 
         return NextResponse.json({ status: "success", data }, { status: 200 });
         // }

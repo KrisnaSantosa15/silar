@@ -34,9 +34,9 @@ const AssessmentNumbersList = ({
                     <thead>
                         <tr className="bg-cyan-50">
                             <th>#</th>
-                            <th>Date</th>
                             <th>Number</th>
-                            <th>Duration</th>
+                            <th>Duration (s)</th>
+                            <th>Date</th>
                         </tr>
                     </thead>
                     <tbody>
