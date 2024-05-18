@@ -1,6 +1,7 @@
 "use client";
 
 import Banner from "@/components/elements/banners/Banner";
+import DeleteModal from "@/components/elements/modals/DeleteModal";
 import Link from "next/link";
 import { useRef } from "react";
 
@@ -104,8 +105,15 @@ const Page = () => {
                 </div>
             </section>
 
+            <DeleteModal
+                ref={modalDeleteRef}
+                textMain="Are you sure want to delete this account?"
+                textSecondary="This action will delete all your data and can't be undo"
+                onClick={() => console.log("Clicked")}
+            />
+
             {/* MODAL DELETE USER */}
-            <dialog
+            {/* <dialog
                 className="modal modal-bottom sm:modal-middle"
                 ref={modalDeleteRef}
             >
@@ -155,7 +163,7 @@ const Page = () => {
                 <form method="dialog" className="modal-backdrop">
                     <button type="submit">close</button>
                 </form>
-            </dialog>
+            </dialog> */}
         </main>
     );
 };

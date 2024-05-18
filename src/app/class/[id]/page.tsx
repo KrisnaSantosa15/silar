@@ -1,6 +1,6 @@
 "use client";
 
-import { useParams } from "next/navigation";
+import { useParams, usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
 import "chart.js/auto";
 import StudentCard from "@/components/elements/cards/StudentCard";
@@ -10,22 +10,38 @@ import { SilarClass } from "@/types/class.tyoes";
 import useSWR from "swr";
 import { Student } from "@/types/student.types";
 import { useFormik } from "formik";
+import AlertBanner from "@/components/elements/banners/AlertBanner";
 
 const Page = () => {
     const { id } = useParams();
-
-    const { data, error, isLoading } = useSWR(
-        `/api/silar_classes/${id}`,
-        fetcher
-    );
-    const silarClass: SilarClass = data?.silarClass;
+    const pathname = usePathname();
+    const router = useRouter();
 
     const formik = useFormik({
         initialValues: { keyword: "" },
         onSubmit: async (values) => {
             console.log(values);
+
+            router.push(pathname + "?keyword=" + values.keyword);
         },
     });
+
+    const { data, error, isLoading } = useSWR(
+        `/api/silar_classes/${id}?name=${formik.values.keyword}`,
+        fetcher
+    );
+
+    const getFormattedDate = (date) => {
+        const day = String(date.getDate()).padStart(2, "0");
+        const month = String(date.getMonth() + 1).padStart(2, "0"); // getMonth() returns 0-based month
+        const year = date.getFullYear();
+
+        return `${day}-${month}-${year}`;
+    };
+
+    console.log(getFormattedDate(new Date()));
+
+    const silarClass: SilarClass = data?.silarClass;
 
     return (
         <main className="relative min-h-screen left-0 w-full transition-all duration-500 ease-in-out z-0 top-0 p-4 sm:group-[.open]:w-[calc(100%_-_250px)] sm:group-[.open]:left-[250px] sm:left-[78px] sm:w-[calc(100%_-_78px)]">
@@ -70,7 +86,7 @@ const Page = () => {
                     <div>
                         {/* <p className="text-xs mb-2 sm:text-sm">Avg. Score</p> */}
                         <div className="w-full border border-gray-300 p-2 rounded-lg sm:min-h-64">
-                            <BarChart type="totalPlaying" />
+                            <BarChart type="avgScore" />
                         </div>
                     </div>
                 </div>
@@ -100,13 +116,30 @@ const Page = () => {
                             </form>
                         </div>
                     </div>
-                    <div className="grid grid-cols-2 gap-2 group-[.open]:grid-cols-2 md:group-[.open]:grid-cols-4 md:grid-cols-4">
-                        {silarClass?.student?.map(
-                            (item: Student, i: number) => (
-                                <StudentCard key={i} id={id} student={item} />
-                            )
-                        )}
-                    </div>
+
+                    {!error && isLoading ? (
+                        <div className="w-full flex gap-2 justify-center items-center min-h-56">
+                            Getting data...
+                            <span className="loading loading-spinner loading-md"></span>
+                        </div>
+                    ) : !data?.data ? (
+                        <AlertBanner
+                            text="You haven't any student yet!"
+                            color="default"
+                        />
+                    ) : (
+                        <div className="grid grid-cols-2 gap-2 group-[.open]:grid-cols-2 md:group-[.open]:grid-cols-4 md:grid-cols-4">
+                            {data.data?.student.map(
+                                (item: Student, i: number) => (
+                                    <StudentCard
+                                        key={i}
+                                        id={id}
+                                        student={item}
+                                    />
+                                )
+                            )}
+                        </div>
+                    )}
                 </div>
             </section>
         </main>

@@ -2,19 +2,34 @@
 
 import Button from "@/components/elements/buttons/Button";
 import Dropdown from "@/components/elements/buttons/Dropdown";
-import AssemenAlphabetsList from "@/components/elements/content/AsesmenAlphabetsList";
-import AssemenAdventureList from "@/components/elements/content/AsesmenAdventureList";
-import AssemenNumericList from "@/components/elements/content/AsesmenNumericList";
 import Link from "next/link";
-import { useParams, useRouter, useSearchParams } from "next/navigation";
-import { useEffect } from "react";
+import {
+    useParams,
+    usePathname,
+    useRouter,
+    useSearchParams,
+} from "next/navigation";
+import { useEffect, useState } from "react";
 import Banner from "@/components/elements/banners/Banner";
+import useSWR from "swr";
+import { fetcher } from "@/utils/db/fetcher";
+import { toast } from "sonner";
+import AssessmentAdventuresList from "@/components/elements/content/AssessmentAdventuresList";
+import AssessmentAlphabetsList from "@/components/elements/content/AssessmentAlphabetsList";
+import AssessmentNumbersList from "@/components/elements/content/AssessmentNumbersList";
 
 const Page = () => {
+    const [currentPos, setCurrentPos] = useState("alphabet");
     const router = useRouter();
     const searchParams = useSearchParams();
     const { id, studentId } = useParams();
+    const pathname = usePathname();
     const type = searchParams.get("type");
+
+    if (!id || !studentId) {
+        toast.error("Something went wrong");
+        router.push("/");
+    }
 
     const dropdownClassItems = [
         {
@@ -37,20 +52,76 @@ const Page = () => {
         },
     ];
 
+    const { data, error, isLoading } = useSWR(
+        `/api/silar_classes/${id}/student/${studentId}`,
+        fetcher
+    );
+
     const asesmen = {
-        adventure: <AssemenAdventureList key={1} />,
-        alphabets: <AssemenAlphabetsList key={2} />,
-        numeric: <AssemenNumericList key={3} />,
+        adventure: (
+            <AssessmentAdventuresList
+                key={1}
+                data={data?.student?.adventures}
+                isLoading={isLoading}
+                error={error}
+            />
+        ),
+        alphabet: (
+            <AssessmentAlphabetsList
+                key={2}
+                data={data?.student?.alphabets}
+                isLoading={isLoading}
+                error={error}
+            />
+        ),
+        numeric: (
+            <AssessmentNumbersList
+                key={3}
+                data={data?.student?.numbers}
+                isLoading={isLoading}
+                error={error}
+            />
+        ),
+    };
+
+    const positions = {
+        alphabet: {
+            next: "numeric",
+            prev: "adventure",
+            leftText: "Assessmen Adventure",
+            rightText: "Assessmen Numeric",
+        },
+        numeric: {
+            next: "adventure",
+            prev: "alphabet",
+            leftText: "Assessmen Alphabet",
+            rightText: "Assessmen Adventure",
+        },
+        adventure: {
+            next: "alphabet",
+            prev: "numeric",
+            leftText: "Assessmen Numeric",
+            rightText: "Assessmen Alphabet",
+        },
+    };
+
+    const getPosition = (direction: "left" | "right") => {
+        const newPos =
+            direction === "left"
+                ? positions[currentPos as keyof typeof positions].prev
+                : positions[currentPos as keyof typeof positions].next;
+        setCurrentPos(newPos);
+        router.push(`${pathname}?type=${newPos}`);
     };
 
     useEffect(() => {
         if (
             type &&
-            type !== "alphabets" &&
+            type !== "alphabet" &&
             type !== "numeric" &&
             type !== "adventure"
         ) {
-            router.push(`/class/${id}/${studentId}?type=alphabets`);
+            router.push(`/class/${id}/${studentId}?type=alphabet`);
         }
     }, []);
 
@@ -83,14 +154,25 @@ const Page = () => {
                 <div>
                     {type
                         ? asesmen[type as keyof typeof asesmen]
-                        : asesmen["alphabets"]}
+                        : asesmen[currentPos as keyof typeof asesmen]}
                     <div className="flex justify-between items-center">
                         <Button
-                            text="Asesmen Alfabet"
+                            text={
+                                positions[currentPos as keyof typeof positions]
+                                    .leftText
+                            }
                             icon="chevron_left"
                             textPosition="right"
+                            onClick={() => getPosition("left")}
                         />
-                        <Button text="Asesmen Numerik" icon="chevron_right" />
+                        <Button
+                            text={
+                                positions[currentPos as keyof typeof positions]
+                                    .rightText
+                            }
+                            icon="chevron_right"
+                            onClick={() => getPosition("right")}
+                        />
                     </div>
                 </div>
             </section>

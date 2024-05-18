@@ -47,12 +47,12 @@ const Page = () => {
     });
 
     // Check if the session is loaded
-    const shouldFetch = session && session.user && session.user.id;
+    const shouldFetch = session && session.user && session.user.teacherId;
 
     // Use SWR only when the session is available
-    const { data, error, isLoading, mutate } = useSWR(
+    const { data, error, isLoading } = useSWR(
         shouldFetch
-            ? `/api/silar_classes/teacher/${session.user.id}?keyword=${formik.values.keyword}`
+            ? `/api/silar_classes/teacher/${session.user.teacherId}?keyword=${formik.values.keyword}`
             : null,
         fetcher
     );

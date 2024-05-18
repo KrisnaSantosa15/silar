@@ -13,4 +13,10 @@ export type Student = {
     alphabets: Alphabet[];
     numbers: Number[];
     silarClass: SilarClass;
+    _count?: {
+        assesment: number;
+        adventures: number;
+        alphabets: number;
+        numbers: number;
+    };
 };

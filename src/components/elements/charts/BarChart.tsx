@@ -23,23 +23,26 @@ type Barchar = {
 };
 
 const BarChart = ({ type }: Barchar) => {
-    let currLabel;
+    let currLabel, labels;
     switch (type) {
         case "totalPlaying":
             currLabel = "Total Playing";
+            labels = ["M1", "M2", "M3", "M4"];
             break;
         case "durationPerSession":
             currLabel = "Duration per-session (second)";
+            labels = ["M1", "M2", "M3", "M4"];
             break;
         case "avgScore":
             currLabel = "Avg. Score";
+            labels = ["Alphabet", "Number", "Adventure"];
             break;
         default:
             break;
     }
 
     const data = {
-        labels: ["M1", "M2", "M3", "M4"],
+        labels,
         datasets: [
             {
                 label: "March Data",

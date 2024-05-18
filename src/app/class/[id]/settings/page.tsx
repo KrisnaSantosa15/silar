@@ -98,6 +98,27 @@ const Page = () => {
         },
     ];
 
+    const deleteClass = () => {
+        toast.success("Class deleted successfully");
+        modalDeleteRef.current?.close();
+        // axios
+        //     .delete(`/api/silar_classes/${classItem.classCode}`)
+        //     .then(() => {
+        //         toast.success("Class deleted successfully");
+        //         modalDeleteRef.current?.close();
+        //     })
+        //     .catch((err) => {
+        //         if (err?.response.status === 400) {
+        //             toast.error(err?.response?.data?.message);
+        //         } else if (err?.response.status === 500) {
+        //             toast.error("Server Error");
+        //         } else {
+        //             toast.error("Something went wrong");
+        //         }
+        //         modalDeleteRef.current?.close();
+        //     });
+    };
+
     return (
         <main className="relative min-h-screen left-0 w-full transition-all duration-500 ease-in-out z-0 top-0 p-4 sm:group-[.open]:w-[calc(100%_-_250px)] sm:group-[.open]:left-[250px] sm:left-[78px] sm:w-[calc(100%_-_78px)]">
             <section className="mx-auto max-w-7xl mb-4">
@@ -172,7 +193,12 @@ const Page = () => {
                 </div>
             </section>
 
-            <DeleteModal ref={modalDeleteRef} textMain="Are you sure want to delete this?" textSecondary="This action will delete this class permanently, and can't undo" />
+            <DeleteModal
+                ref={modalDeleteRef}
+                textMain="Are you sure want to delete this?"
+                textSecondary="This action will delete this class permanently, and can't undo"
+                onClick={deleteClass}
+            />
         </main>
     );
 };

@@ -10,20 +10,10 @@ import axios from "axios";
 import { useFormik } from "formik";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { toast } from "sonner";
 import useSWR from "swr";
 import * as Yup from "yup";
-
-const itemColor: { [key: string]: string } = {
-    "from-cyan-300 to-cyan-800": "Electric Lagoon",
-    "from-purple-300 to-purple-800": "Royal Amethyst",
-    "from-yellow-300 to-yellow-800": "Sunny Delight",
-    "from-red-300 to-red-800": "Fiery Passion",
-    "from-purple-400 to-red-800": "Mystic Ember",
-    "from-cyan-400 to-purple-800": "Cosmic Twilight",
-    "from-purple-400 to-green-600": "Toxic Jungle",
-};
 
 const validationSchema = Yup.object().shape({
     name: Yup.string()
@@ -41,12 +31,15 @@ const Page = () => {
     );
 
     useEffect(() => {
-        if ((!isLoading && error) || (!isLoading && !data?.silarClass)) {
-            toast.error("Class is not found");
-            push(`/class/${id}`);
-        } else if (!isLoading && data?.silarClass) {
-            formik.setFieldValue("name", data?.silarClass?.name);
-            formik.setFieldValue("bgColor", data?.silarClass?.bgColor);
+        let silarClass: SilarClass = data?.data;
+        if (!isLoading) {
+            if (error || !data || data.status !== "success" || !silarClass) {
+                toast.error("Class is not found");
+                push(`/class/${id}`);
+            } else {
+                formik.setFieldValue("name", silarClass.name);
+                formik.setFieldValue("bgColor", silarClass.bgColor);
+            }
         }
     }, [data]);
 
@@ -342,15 +335,15 @@ const Page = () => {
                                 <div>
                                     <p className="text-sm">Student</p>
                                     <p className="font-semibold text-xl tracking-tight">
-                                        12
+                                        {data?.data?.student?.length || 0}
                                     </p>
                                 </div>
-                                <div>
+                                {/* <div>
                                     <p className="text-sm">Activity</p>
                                     <p className="font-semibold text-xl tracking-tight">
                                         32
                                     </p>
-                                </div>
+                                </div> */}
                             </div>
                             <p className="text-xs text-gray-500 italic mt-3">
                                 Created {dateFormatted()}

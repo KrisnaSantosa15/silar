@@ -6,5 +6,5 @@ export type Number = {
     duration: number;
     studentId: number;
     createdAt: string;
-    student: Student;
+    student?: Student;
 };

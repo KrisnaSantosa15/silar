@@ -1,4 +1,18 @@
-const AssemenNumericList = () => {
+import { Number } from "@/types/number.types";
+import AlertBanner from "../banners/AlertBanner";
+import { dateFormatted } from "@/utils/formatDate";
+
+type AssessmentNumbersRule = {
+    data: Number[];
+    error: any;
+    isLoading: boolean;
+};
+
+const AssessmentNumbersList = ({
+    data,
+    error,
+    isLoading,
+}: AssessmentNumbersRule) => {
     return (
         <div className="border border-gray-300 rounded-lg p-3 mb-3">
             <div className="flex justify-between items-center mb-3">
@@ -26,21 +40,41 @@ const AssemenNumericList = () => {
                         </tr>
                     </thead>
                     <tbody>
-                        <tr className="hover">
-                            <th>1</th>
-                            <td>Cy Ganderton</td>
-                            <td>Quality Control Specialist</td>
-                            <td>Blue</td>
-                        </tr>
-                        <tr className="hover">
-                            <th>2</th>
-                            <td>Hart Hagerty</td>
-                            <td>Desktop Support Technician</td>
-                            <td>Purple</td>
-                        </tr>
+                        {!error && isLoading ? (
+                            <tr>
+                                <td
+                                    colSpan={4}
+                                    className="text-center items-center"
+                                >
+                                    <div className="flex justify-center items-center gap-2">
+                                        Getting data...
+                                        <span className="loading loading-spinner loading-md"></span>
+                                    </div>
+                                </td>
+                            </tr>
+                        ) : data.length === 0 ? (
+                            <tr>
+                                <td colSpan={4}>
+                                    <AlertBanner
+                                        text="This student haven't any data yet!"
+                                        color="default"
+                                    />
+                                </td>
+                            </tr>
+                        ) : (
+                            data.map((item, index) => (
+                                <tr className="hover" key={index}>
+                                    <th>{index + 1}</th>
+                                    <td>{item.number}</td>
+                                    <td>{item.duration}</td>
+                                    <td>{dateFormatted(item.createdAt)}</td>
+                                </tr>
+                            ))
+                        )}
                     </tbody>
                 </table>
             </div>
+
             <div className="my-2" />
             <p className="text-gray-600">Assessment</p>
             <div className="overflow-x-auto">
@@ -70,7 +104,7 @@ const AssemenNumericList = () => {
                 </table>
             </div>
 
-            <div className="flex justify-center mt-3">
+            {/* <div className="flex justify-center mt-3">
                 <div className="join">
                     <button className="join-item btn-sm h-10 btn">«</button>
                     <button className="join-item btn-sm h-10 btn">1</button>
@@ -81,9 +115,9 @@ const AssemenNumericList = () => {
                     <button className="join-item btn-sm h-10 btn">4</button>
                     <button className="join-item btn-sm h-10 btn">»</button>
                 </div>
-            </div>
+            </div> */}
         </div>
     );
 };
 
-export default AssemenNumericList;
+export default AssessmentNumbersList;

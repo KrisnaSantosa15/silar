@@ -5,5 +5,5 @@ export type Adventure = {
     duration: number;
     studentId: number;
     createdAt: string;
-    student: Student;
+    student?: Student;
 };

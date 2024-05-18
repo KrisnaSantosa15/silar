@@ -1,8 +1,9 @@
 import Link from "next/link";
 import Dropdown from "../buttons/Dropdown";
+import { useRef } from "react";
+import { toast } from "sonner";
+import DeleteModal from "../modals/DeleteModal";
 import { Student } from "@/types/student.types";
-import useSWR from "swr";
-import { fetcher } from "@/utils/db/fetcher";
 
 const StudentCard = ({
     student,
@@ -15,25 +16,43 @@ const StudentCard = ({
         id = id[0];
     }
 
-    // const { data, isLoading } = useSWR(
-    //     `/api/games/student/${student.id}`,
-    //     fetcher
-    // );
+    const modalUnlinkRef = useRef<any>(null);
+
+    const showModalUnlink = () => {
+        if (modalUnlinkRef.current) {
+            modalUnlinkRef.current.showModal();
+        }
+    };
 
     const dropdownClassItems = [
-        {
-            icon: "border_color",
-            text: "Edit",
-            type: "default",
-            url: "#",
-        },
         {
             icon: "link_off",
             text: "Unlink",
             type: "danger",
-            url: "#",
+            url: showModalUnlink,
         },
     ];
+
+    const unlinkStudent = () => {
+        toast.success("Student unlinked successfully");
+        modalUnlinkRef.current?.close();
+        // axios
+        //     .delete(`/api/silar_classes/${classItem.classCode}`)
+        //     .then(() => {
+        //         toast.success("Class deleted successfully");
+        //         modalDeleteRef.current?.close();
+        //     })
+        //     .catch((err) => {
+        //         if (err?.response.status === 400) {
+        //             toast.error(err?.response?.data?.message);
+        //         } else if (err?.response.status === 500) {
+        //             toast.error("Server Error");
+        //         } else {
+        //             toast.error("Something went wrong");
+        //         }
+        //         modalDeleteRef.current?.close();
+        //     });
+    };
 
     return (
         <div className="group/card border border-gray-300 p-2 rounded-lg min-h-32 flex flex-col justify-between transition-shadow duration-200 ease-in-out hover:shadow-lg">
@@ -59,9 +78,18 @@ const StudentCard = ({
             >
                 <p className="text-sm text-gray-500 -mb-1">Total Plays</p>
                 <p className="font-semibold tracking-tight text-lg sm:text-xl">
-                    32
+                    {(student._count?.adventures ?? 0) +
+                        (student._count?.alphabets ?? 0) +
+                        (student._count?.numbers ?? 0)}
                 </p>
             </Link>
+
+            <DeleteModal
+                ref={modalUnlinkRef}
+                textMain={`Are you sure want to unlink ${student.name}?`}
+                textSecondary="This action cannot be undone and will permanently delete this class"
+                onClick={unlinkStudent}
+            />
         </div>
     );
 };
