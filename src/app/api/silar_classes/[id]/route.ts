@@ -47,6 +47,9 @@ export async function GET(req: any, { params }: any) {
             where: { classCode: classCode },
             include: {
                 student: {
+                    include: {
+                        _count: true,
+                    },
                     where: {
                         name: { contains: name },
                     },

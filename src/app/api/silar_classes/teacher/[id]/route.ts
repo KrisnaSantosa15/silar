@@ -21,6 +21,7 @@ export async function GET(req: any, { params }: any) {
                 name: { contains: keyword },
             },
             include: {
+                student: true,
                 teacher: true,
             },
             take: parseInt(limit),
