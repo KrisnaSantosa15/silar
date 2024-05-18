@@ -16,14 +16,14 @@ export async function GET(req: any, { params }: any) {
     if (!alphabets) {
       return NextResponse.json(
         { status: "error", message: "Alphabets Data Not Found" },
-        { status: 404 }
+        { status: 200 }
       );
     }
 
     if (alphabets.length === 0) {
       return NextResponse.json(
         { status: "error", message: "No Alphabets Data Found" },
-        { status: 404 }
+        { status: 200 }
       );
     }
 

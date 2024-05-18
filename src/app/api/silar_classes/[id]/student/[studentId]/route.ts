@@ -24,7 +24,6 @@ export async function GET(req: any, { params }: any) {
                 alphabets: true,
                 numbers: true,
                 adventures: true,
-                _count: true,
             },
         });
 
@@ -35,7 +34,7 @@ export async function GET(req: any, { params }: any) {
                     message:
                         "Student not found for the provided classCode and studentId",
                 },
-                { status: 404 }
+                { status: 200 }
             );
         }
 

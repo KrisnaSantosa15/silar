@@ -19,7 +19,7 @@ export async function GET(req: any, { params }: any) {
     if (!student) {
       return NextResponse.json(
         { status: "error", message: "Student Not Found" },
-        { status: 404 }
+        { status: 200 }
       );
     }
     return NextResponse.json({ status: "success", student }, { status: 200 });

@@ -8,7 +8,7 @@ export async function GET(req: NextRequest) {
   if (assesments.length === 0)
     return NextResponse.json(
       { status: "error", message: "No Assesments Found" },
-      { status: 404 }
+      { status: 200 }
     );
   return NextResponse.json({ status: "success", assesments }, { status: 200 });
 }
@@ -44,13 +44,13 @@ export async function POST(req: NextRequest) {
     if (!student) {
       return NextResponse.json(
         { status: "error", message: "Student not found" },
-        { status: 404 }
+        { status: 200 }
       );
     }
     if (!silarClass) {
       return NextResponse.json(
         { status: "error", message: "Class not found" },
-        { status: 404 }
+        { status: 200 }
       );
     }
 

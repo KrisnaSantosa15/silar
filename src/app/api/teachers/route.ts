@@ -8,7 +8,7 @@ export async function GET(req: NextRequest) {
   if (teachers.length === 0)
     return NextResponse.json(
       { status: "error", message: "No Teachers Found" },
-      { status: 404 }
+      { status: 200 }
     );
   return NextResponse.json({ status: "success", teachers }, { status: 200 });
 }
@@ -33,7 +33,7 @@ export async function POST(req: NextRequest) {
     if (!user) {
       return NextResponse.json(
         { status: "error", message: "User Id not found." },
-        { status: 404 }
+        { status: 200 }
       );
     }
 

@@ -16,14 +16,14 @@ export async function GET(req: any, { params }: any) {
     if (!numbers) {
       return NextResponse.json(
         { status: "error", message: "Numbers Data Not Found" },
-        { status: 404 }
+        { status: 200 }
       );
     }
 
     if (numbers.length === 0) {
       return NextResponse.json(
         { status: "error", message: "No Numbers Data Found" },
-        { status: 404 }
+        { status: 200 }
       );
     }
 

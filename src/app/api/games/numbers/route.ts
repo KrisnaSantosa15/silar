@@ -8,7 +8,7 @@ export async function GET(req: NextRequest) {
   if (numbersMode.length === 0)
     return NextResponse.json(
       { status: "error", message: "No Numbers Data Found" },
-      { status: 404 }
+      { status: 200 }
     );
   return NextResponse.json({ status: "success", numbersMode }, { status: 200 });
 }

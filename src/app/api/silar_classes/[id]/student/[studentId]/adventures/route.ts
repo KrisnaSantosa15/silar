@@ -5,12 +5,11 @@ const prisma = new PrismaClient();
 
 export async function GET(req: any, { params }: any) {
   try {
-    // Extract classCode and studentId from params
-    const [id] = params.id.split("/student/");
     const studentId = params.studentId;
-    // Convert studentId to integer
     const studentIdInt = parseInt(studentId);
-    // Find student by id and studentId
+    const url = new URL(req.url);
+    const limit = url?.searchParams?.get("limit") || "10";
+    const skip = url?.searchParams?.get("skip") || "0";
     const assesment = await prisma.assesment.findMany({
       where: {
         type: "ADVENTURE",
@@ -19,6 +18,8 @@ export async function GET(req: any, { params }: any) {
       include: {
         student: true,
       },
+      take: parseInt(limit),
+      skip: parseInt(skip),
     });
 
     if (!assesment) {
@@ -27,7 +28,7 @@ export async function GET(req: any, { params }: any) {
           status: "error",
           message: "Data not found",
         },
-        { status: 404 }
+        { status: 200 }
       );
     }
 
