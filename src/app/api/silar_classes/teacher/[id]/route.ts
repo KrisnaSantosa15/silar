@@ -30,14 +30,14 @@ export async function GET(req: any, { params }: any) {
       if (!silarClass) {
         return NextResponse.json(
           { status: "error", message: "Class Not Found" },
-          { status: 404 }
+          { status: 200 }
         );
       }
 
       if (silarClass.length === 0) {
         return NextResponse.json(
           { status: "error", message: "No Classes Found" },
-          { status: 404 }
+          { status: 200 }
         );
       }
 
@@ -59,14 +59,14 @@ export async function GET(req: any, { params }: any) {
       if (!silarClass) {
         return NextResponse.json(
           { status: "error", message: "Class Not Found" },
-          { status: 404 }
+          { status: 200 }
         );
       }
 
       if (silarClass.length === 0) {
         return NextResponse.json(
           { status: "error", message: "No Classes Found" },
-          { status: 404 }
+          { status: 200 }
         );
       }
 

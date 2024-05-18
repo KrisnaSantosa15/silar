@@ -15,7 +15,7 @@ export async function GET(req: any, { params }: any) {
     if (!alphabet) {
       return NextResponse.json(
         { status: "error", message: "Alphabet Data Not Found" },
-        { status: 404 }
+        { status: 200 }
       );
     }
     return NextResponse.json({ status: "success", alphabet }, { status: 200 });
@@ -37,7 +37,7 @@ export async function PUT(req: any, { params }: any) {
     if (!alphabetData) {
       return NextResponse.json(
         { status: "error", message: "Alphabet Data Not Found" },
-        { status: 404 }
+        { status: 200 }
       );
     }
 
@@ -74,7 +74,7 @@ export async function DELETE(req: any, { params }: any) {
     if (!alphabet) {
       return NextResponse.json(
         { status: "error", message: "Alphabet Data Not Found" },
-        { status: 404 }
+        { status: 200 }
       );
     }
 

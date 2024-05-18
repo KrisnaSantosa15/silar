@@ -13,7 +13,7 @@ export async function GET(req: any, { params }: any) {
     if (students.length === 0) {
       return NextResponse.json(
         { status: "error", message: "No Students Found" },
-        { status: 404 }
+        { status: 200 }
       );
     }
     return NextResponse.json({ status: "success", students }, { status: 200 });

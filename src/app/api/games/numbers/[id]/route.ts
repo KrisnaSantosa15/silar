@@ -15,7 +15,7 @@ export async function GET(req: any, { params }: any) {
     if (!number) {
       return NextResponse.json(
         { status: "error", message: "Number Data Not Found" },
-        { status: 404 }
+        { status: 200 }
       );
     }
     return NextResponse.json({ status: "success", number }, { status: 200 });
@@ -37,7 +37,7 @@ export async function PUT(req: any, { params }: any) {
     if (!numberData) {
       return NextResponse.json(
         { status: "error", message: "Number Data Not Found" },
-        { status: 404 }
+        { status: 200 }
       );
     }
 
@@ -74,7 +74,7 @@ export async function DELETE(req: any, { params }: any) {
     if (!number) {
       return NextResponse.json(
         { status: "error", message: "Number Data Not Found" },
-        { status: 404 }
+        { status: 200 }
       );
     }
 

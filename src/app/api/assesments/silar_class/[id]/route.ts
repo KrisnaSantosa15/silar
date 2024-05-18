@@ -17,14 +17,14 @@ export async function GET(req: any, { params }: any) {
     if (!assesments) {
       return NextResponse.json(
         { status: "error", message: "Assesments Not Found" },
-        { status: 404 }
+        { status: 200 }
       );
     }
 
     if (assesments.length === 0) {
       return NextResponse.json(
         { status: "error", message: "No Assesments Found" },
-        { status: 404 }
+        { status: 200 }
       );
     }
 

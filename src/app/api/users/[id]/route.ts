@@ -14,7 +14,7 @@ export async function GET(req: any, { params }: any) {
     if (!user) {
       return NextResponse.json(
         { status: "error", message: "User Not Found" },
-        { status: 404 }
+        { status: 200 }
       );
     }
     return NextResponse.json({ status: "success", user }, { status: 200 });
@@ -39,7 +39,7 @@ export async function PUT(req: any, { params }: any) {
     if (!userExists) {
       return NextResponse.json(
         { status: "error", message: "User Not Found" },
-        { status: 404 }
+        { status: 200 }
       );
     }
 
@@ -84,7 +84,7 @@ export async function DELETE(req: any, { params }: any) {
     if (!userExists) {
       return NextResponse.json(
         { status: "error", message: "User Not Found" },
-        { status: 404 }
+        { status: 200 }
       );
     }
 

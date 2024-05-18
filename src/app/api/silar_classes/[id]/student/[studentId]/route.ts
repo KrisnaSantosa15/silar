@@ -33,7 +33,7 @@ export async function GET(req: any, { params }: any) {
           status: "error",
           message: "Student not found for the provided classCode and studentId",
         },
-        { status: 404 }
+        { status: 200 }
       );
     }
 

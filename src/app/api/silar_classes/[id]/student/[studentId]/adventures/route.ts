@@ -28,7 +28,7 @@ export async function GET(req: any, { params }: any) {
           status: "error",
           message: "Data not found",
         },
-        { status: 404 }
+        { status: 200 }
       );
     }
 

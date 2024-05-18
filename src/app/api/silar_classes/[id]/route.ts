@@ -27,14 +27,14 @@ export async function GET(req: any, { params }: any) {
       if (!data) {
         return NextResponse.json(
           { status: "error", message: "Student Not Found" },
-          { status: 404 }
+          { status: 200 }
         );
       }
 
       if (data.length === 0) {
         return NextResponse.json(
           { status: "error", message: "No Students Found" },
-          { status: 404 }
+          { status: 200 }
         );
       }
 
@@ -53,7 +53,7 @@ export async function GET(req: any, { params }: any) {
       if (!data) {
         return NextResponse.json(
           { status: "error", message: "Class Not Found" },
-          { status: 404 }
+          { status: 200 }
         );
       }
       return NextResponse.json({ status: "success", data }, { status: 200 });
@@ -79,7 +79,7 @@ export async function PUT(req: any, { params }: any) {
     if (!silarClass) {
       return NextResponse.json(
         { status: "error", message: "Class Not Found" },
-        { status: 404 }
+        { status: 200 }
       );
     }
 
@@ -125,7 +125,7 @@ export async function DELETE(req: any, { params }: any) {
     if (!studentExist) {
       return NextResponse.json(
         { status: "error", message: "Class Not Found" },
-        { status: 404 }
+        { status: 200 }
       );
     }
 

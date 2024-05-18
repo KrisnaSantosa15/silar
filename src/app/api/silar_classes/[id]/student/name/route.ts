@@ -29,14 +29,14 @@ export async function GET(req: any, { params }: any) {
       if (!student) {
         return NextResponse.json(
           { status: "error", message: "Student Not Found" },
-          { status: 404 }
+          { status: 200 }
         );
       }
 
       if (student.length === 0) {
         return NextResponse.json(
           { status: "error", message: "No Student Found" },
-          { status: 404 }
+          { status: 200 }
         );
       }
 
@@ -59,14 +59,14 @@ export async function GET(req: any, { params }: any) {
       if (!student) {
         return NextResponse.json(
           { status: "error", message: "Student Not Found" },
-          { status: 404 }
+          { status: 200 }
         );
       }
 
       if (student.length === 0) {
         return NextResponse.json(
           { status: "error", message: "No Students Found" },
-          { status: 404 }
+          { status: 200 }
         );
       }
 

@@ -15,7 +15,7 @@ export async function GET(req: any, { params }: any) {
     if (!adventure) {
       return NextResponse.json(
         { status: "error", message: "Adventure Data Not Found" },
-        { status: 404 }
+        { status: 200 }
       );
     }
     return NextResponse.json({ status: "success", adventure }, { status: 200 });
@@ -37,7 +37,7 @@ export async function PUT(req: any, { params }: any) {
     if (!adventure) {
       return NextResponse.json(
         { status: "error", message: "Adventure Data Not Found" },
-        { status: 404 }
+        { status: 200 }
       );
     }
 
@@ -73,7 +73,7 @@ export async function DELETE(req: any, { params }: any) {
     if (!adventure) {
       return NextResponse.json(
         { status: "error", message: "Adventure Data Not Found" },
-        { status: 404 }
+        { status: 200 }
       );
     }
 

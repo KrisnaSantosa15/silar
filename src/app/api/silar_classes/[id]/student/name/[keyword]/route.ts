@@ -28,7 +28,7 @@ export async function GET(req: any, { params }: any) {
           message:
             "Student not found for the provided classCode and studentName",
         },
-        { status: 404 }
+        { status: 200 }
       );
     }
 

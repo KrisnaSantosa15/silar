@@ -13,7 +13,7 @@ export async function GET(req: any, { params }: any) {
     if (!teacher) {
       return NextResponse.json(
         { status: "error", message: "Teacher Not Found" },
-        { status: 404 }
+        { status: 200 }
       );
     }
     return NextResponse.json({ status: "success", teacher }, { status: 200 });
@@ -35,7 +35,7 @@ export async function PUT(req: any, { params }: any) {
     if (!teacher) {
       return NextResponse.json(
         { status: "error", message: "Teacher Not Found" },
-        { status: 404 }
+        { status: 200 }
       );
     }
 
@@ -87,7 +87,7 @@ export async function DELETE(req: any, { params }: any) {
     if (!teacherExists) {
       return NextResponse.json(
         { status: "error", message: "Teacher Not Found" },
-        { status: 404 }
+        { status: 200 }
       );
     }
 

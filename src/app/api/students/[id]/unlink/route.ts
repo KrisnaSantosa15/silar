@@ -13,7 +13,7 @@ export async function PUT(req: any, { params }: any) {
     if (!student) {
       return NextResponse.json(
         { status: "error", message: "Student Not Found" },
-        { status: 404 }
+        { status: 200 }
       );
     }
 
