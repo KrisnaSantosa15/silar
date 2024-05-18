@@ -7,7 +7,7 @@ type DropdownItem = {
     icon?: string;
     text: string;
     type: string;
-    url: string;
+    url: string | (() => void);
 };
 
 type DropdownProps = {
@@ -118,22 +118,42 @@ const Dropdown = ({
                 <div className="py-1" role="none">
                     {dropdownItems.map((item, index) => {
                         const itemType = typeList[item?.type || "default"];
-                        return (
-                            <Link
-                                key={index}
-                                href={item.url}
-                                className={`flex items-center gap-2 px-4 py-2 text-sm transition-colors duration-150 ease-in-out ${itemType.text} ${itemType.bg}`}
-                                role="menuitem"
-                                tabIndex={-1}
-                            >
-                                {item.icon && (
-                                    <span className="material-symbols-outlined !text-xl">
-                                        {item.icon}
-                                    </span>
-                                )}
-                                {item.text}
-                            </Link>
-                        );
+                        if (typeof item.url === "string") {
+                            return (
+                                <Link
+                                    key={index}
+                                    href={item.url}
+                                    className={`flex items-center gap-2 px-4 py-2 text-sm transition-colors duration-150 ease-in-out ${itemType.text} ${itemType.bg}`}
+                                    role="menuitem"
+                                    tabIndex={-1}
+                                >
+                                    {item.icon && (
+                                        <span className="material-symbols-outlined !text-xl">
+                                            {item.icon}
+                                        </span>
+                                    )}
+                                    {item.text}
+                                </Link>
+                            );
+                        } else {
+                            return (
+                                <button
+                                    key={index}
+                                    type="button"
+                                    onClick={item.url}
+                                    className={`flex items-center gap-2 w-full px-4 py-2 text-sm transition-colors duration-150 ease-in-out ${itemType.text} ${itemType.bg}`}
+                                    role="menuitem"
+                                    tabIndex={-1}
+                                >
+                                    {item.icon && (
+                                        <span className="material-symbols-outlined !text-xl">
+                                            {item.icon}
+                                        </span>
+                                    )}
+                                    {item.text}
+                                </button>
+                            );
+                        }
                     })}
                 </div>
             </div>

@@ -6,6 +6,7 @@ import DropdownColor from "@/components/elements/buttons/DropdownColor";
 import { dropdownItemColors } from "@/utils/dropdownItemColors";
 import axios from "axios";
 import { useFormik } from "formik";
+import { useSession } from "next-auth/react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -20,6 +21,7 @@ const validationSchema = Yup.object().shape({
 
 const Page = () => {
     const { push } = useRouter();
+    const { data: session } = useSession();
 
     const dropdownItems = [
         {
@@ -131,7 +133,7 @@ const Page = () => {
                 .post("/api/silar_classes", {
                     name: values.name,
                     bgColor: values.bgColor,
-                    teacherId: 10,
+                    teacherId: session?.user?.teacherId,
                 })
                 .then((res) => {
                     toast.success("Class created successfully");
@@ -275,6 +277,7 @@ const Page = () => {
                             <button
                                 type="submit"
                                 className="btn btn-primary py-2 px-3 text-sm h-fit min-h-fit text-white"
+                                disabled={!session?.user?.teacherId}
                             >
                                 Create Class
                             </button>
