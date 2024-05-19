@@ -58,6 +58,7 @@ const Page = () => {
             await axios
                 .post("/api/register", {
                     email: values.email,
+                    name: values.name,
                     password: values.password,
                 })
                 .then(() => {
