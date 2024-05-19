@@ -151,6 +151,12 @@ const Page = () => {
                                 : ""
                         }btn btn-outline rounded-lg w-full border-gray-500 text-gray-500 px-3 py-2 min-h-[2.5rem] h-10 hover:bg-transparent hover:text-gray-700`}
                         disabled={isLoading}
+                        onClick={() =>
+                            signIn("google", {
+                                callbackUrl,
+                                redirect: false,
+                            })
+                        }
                     >
                         {isLoading ? (
                             <>

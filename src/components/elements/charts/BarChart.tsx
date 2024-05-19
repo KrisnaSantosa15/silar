@@ -19,29 +19,40 @@ ChartJS.register(
 );
 
 type BarchartType = {
-    type: "totalPlaying" | "durationPerSession" | "avgScore";
+    type: "totalPlaying" | "avgFCS" | "avgScore";
     chartData: any;
 };
 
 const BarChart = ({ type, chartData }: BarchartType) => {
     let currLabel, labels, datas;
+    console.log(chartData);
     switch (type) {
         case "totalPlaying":
             currLabel = "Total Playing";
             labels = ["Adv", "Alp", "Num"];
             datas = [
-                chartData.adventures,
-                chartData.alphabets,
-                chartData.numbers,
+                chartData?.adventures,
+                chartData?.alphabets,
+                chartData?.numbers,
             ];
             break;
-        case "durationPerSession":
-            currLabel = "Duration per-session (second)";
-            labels = ["M1", "M2", "M3", "M4"];
+        case "avgFCS":
+            currLabel = "Average FCS (1-100)";
+            labels = ["Fluency", "Clarity", "Comphrenesion"];
+            datas = [
+                parseInt(chartData?.avgFluency),
+                parseInt(chartData?.avgClarity),
+                parseInt(chartData?.avgComprehension),
+            ];
             break;
         case "avgScore":
-            currLabel = "Avg. Score";
+            currLabel = "Avg. Score by Games";
             labels = ["Adv", "Alp", "Num"];
+            datas = [
+                parseInt(chartData?.adventure?.avgScore),
+                parseInt(chartData?.alphabet?.avgScore),
+                parseInt(chartData?.number?.avgScore),
+            ];
             break;
         default:
             break;
