@@ -92,7 +92,6 @@ const Page = () => {
         const missingNumbers = allNumbers.filter(
             (number) => !existingNumbers.includes(number)
         );
-
         return missingNumbers;
     };
     const missingNumbers = numbers && getMissingNumbers(numbers);

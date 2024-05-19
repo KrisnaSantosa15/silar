@@ -1,5 +1,6 @@
 import type { NextAuthOptions, User as NextAuthUser } from "next-auth";
 import Credentials from "next-auth/providers/credentials";
+import Google from "next-auth/providers/google";
 import bcrypt from "bcrypt";
 import { PrismaClient } from "@prisma/client";
 import type { JWT } from "next-auth/jwt";
@@ -69,6 +70,11 @@ export const authOptions: NextAuthOptions = {
                     teacherId: user.teacher?.id, // Add teacher id if exists
                 } as CustomUser; // Explicitly type the returned object
             },
+        }),
+        // Google OAuth Provider
+        Google({
+            clientId: process.env.GOOGLE_CLIENT_ID ?? "",
+            clientSecret: process.env.GOOGLE_CLIENT_SECRET ?? "",
         }),
     ],
     callbacks: {
