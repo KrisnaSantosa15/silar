@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: "Buat Asesmen Adventure | SILAR",
+    title: "New Adventure Assessment | SILAR",
 };
 
 export default function AdventuresAssessmentLayout({

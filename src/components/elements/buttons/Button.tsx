@@ -8,6 +8,8 @@ type ButtonProps = {
     onClick?: () => void;
     size?: "sm" | "md" | "lg";
     type?: "primary" | "secondary" | "error" | "ghost";
+    disabled?: boolean;
+    buttonType?: "button" | "submit";
 };
 
 const Button = ({
@@ -18,6 +20,8 @@ const Button = ({
     size = "md",
     type = "primary",
     classnew,
+    disabled = false,
+    buttonType = "button",
 }: ButtonProps) => {
     const sizeList = {
         sm: "w-6 h-6 sm:h-8 sm:w-8",
@@ -34,11 +38,12 @@ const Button = ({
 
     return (
         <button
-            type="button"
+            type={buttonType}
             className={`btn ${classnew} ${!text && sizeList[size]} ${
                 typeList[type]
             } px-3 py-2 flex justify-center items-center transition-colors duration-200 ease-in-out cursor-pointer pointer-events-auto text-sm h-fit min-h-fit`}
             onClick={onClick}
+            disabled={disabled}
         >
             {text && textPosition == "left" && text + " "}
             {icon && (

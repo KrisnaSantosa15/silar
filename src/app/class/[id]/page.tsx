@@ -183,7 +183,10 @@ const Page = () => {
                             {")"}
                         </p>
                         <div className="flex">
-                            <form onSubmit={formik.handleSubmit}>
+                            <form
+                                onSubmit={formik.handleSubmit}
+                                className="w-full"
+                            >
                                 <label className="input w-full input-bordered rounded-lg flex items-center gap-2 py-2 px-3 text-sm h-fit min-h-fit mt-2 sm:w-fit sm:mt-0">
                                     <input
                                         type="text"

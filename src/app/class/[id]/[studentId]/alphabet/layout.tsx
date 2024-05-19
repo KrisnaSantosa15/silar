@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: "Buat Asesmen Huruf | SILAR",
+    title: "New Alphabet Assessment | SILAR",
 };
 
 export default function AlphabetsAssessmentLayout({
