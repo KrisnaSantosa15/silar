@@ -24,6 +24,15 @@ interface ClassData {
     student: Student[];
 }
 
+interface Score {
+    classCode: string;
+    className: string;
+    avgFluency: string;
+    avgClarity: string;
+    avgComprehension: string;
+    avgScore: string;
+}
+
 const Page = () => {
     const { id } = useParams();
     const pathname = usePathname();
@@ -58,6 +67,12 @@ const Page = () => {
         isLoading: isLoadingNum,
     } = useSWR(`/api/silar_classes/${id}/assesment/numbers`, fetcher);
 
+    const {
+        data: assessmentsAvgScore,
+        error: errorAssessments,
+        isLoading: isLoadingAssessments,
+    } = useSWR(`/api/silar_classes/${id}/assesment`, fetcher);
+
     if (!isLoading && !data?.data) {
         toast.error("Class is not exist!");
         router.push("/");
@@ -71,6 +86,22 @@ const Page = () => {
         alphabets: 0,
         numbers: 0,
     };
+
+    let avgFCS: Score = {
+        classCode: "",
+        className: "",
+        avgFluency: "",
+        avgClarity: "",
+        avgComprehension: "",
+        avgScore: "",
+    };
+
+    let avgGames = {
+        adventure: {},
+        alphabet: {},
+        number: {},
+    };
+
     const getTotalCounts = (classData: ClassData): StudentCount => {
         classData.student.forEach((student: any) => {
             totalCounts.assesment += student._count.assesment;
@@ -84,6 +115,12 @@ const Page = () => {
 
     if (silarClass) {
         totalCounts = getTotalCounts(silarClass);
+        avgFCS = assessmentsAvgScore?.scores[0];
+        avgGames = {
+            adventure: adventureAvgScore?.scores,
+            alphabet: alphabetsAvgScore?.scores,
+            number: numbersAvgScore?.scores,
+        };
     }
 
     return (
@@ -115,7 +152,15 @@ const Page = () => {
                     <div>
                         {/* <p className="text-xs mb-2 sm:text-sm">Total Playing</p> */}
 
-                        {!error && isLoading ? (
+                        {!error &&
+                        !errorAdv &&
+                        !errorAlp &&
+                        !errorNum &&
+                        (isLoading ||
+                            isLoadingAdv ||
+                            isLoadingAlp ||
+                            isLoadingNum ||
+                            isLoadingAssessments) ? (
                             <div className="skeleton w-full min-h-36 sm:min-h-64"></div>
                         ) : error ? (
                             <AlertBanner
@@ -136,7 +181,15 @@ const Page = () => {
                         {/* <p className="text-xs mb-2 sm:text-sm">
                             Duration per-session (second)
                         </p> */}
-                        {!error && isLoading ? (
+                        {!error &&
+                        !errorAdv &&
+                        !errorAlp &&
+                        !errorNum &&
+                        (isLoading ||
+                            isLoadingAdv ||
+                            isLoadingAlp ||
+                            isLoadingNum ||
+                            isLoadingAssessments) ? (
                             <div className="skeleton w-full min-h-36 sm:min-h-64"></div>
                         ) : error ? (
                             <AlertBanner
@@ -146,10 +199,7 @@ const Page = () => {
                             />
                         ) : (
                             <div className="w-full border border-gray-300 p-2 rounded-lg sm:min-h-64">
-                                <BarChart
-                                    type="durationPerSession"
-                                    chartData={""}
-                                />
+                                <BarChart type="avgFCS" chartData={avgFCS} />
                             </div>
                         )}
                     </div>
@@ -159,7 +209,10 @@ const Page = () => {
                         !errorAdv &&
                         !errorAlp &&
                         !errorNum &&
-                        (isLoadingAdv || isLoadingAlp || isLoadingNum) ? (
+                        (isLoadingAdv ||
+                            isLoadingAlp ||
+                            isLoadingNum ||
+                            isLoadingAssessments) ? (
                             <div className="skeleton w-full min-h-36 sm:min-h-64"></div>
                         ) : error || errorAdv || errorAlp || errorNum ? (
                             <AlertBanner
@@ -169,7 +222,10 @@ const Page = () => {
                             />
                         ) : (
                             <div className="w-full border border-gray-300 p-2 rounded-lg sm:min-h-64">
-                                <BarChart type="avgScore" chartData={""} />
+                                <BarChart
+                                    type="avgScore"
+                                    chartData={avgGames}
+                                />
                             </div>
                         )}
                     </div>
@@ -245,11 +301,3 @@ const Page = () => {
 };
 
 export default Page;
-
-// const getFormattedDate = (date) => {
-//     const day = String(date.getDate()).padStart(2, "0");
-//     const month = String(date.getMonth() + 1).padStart(2, "0"); // getMonth() returns 0-based month
-//     const year = date.getFullYear();
-
-//     return `${day}-${month}-${year}`;
-// };

@@ -11,7 +11,7 @@ const Sidebar = ({
     toggleSidebar: () => void;
 }) => {
     const contactModal = useRef<HTMLDialogElement>(null);
-    const { data: session, status } = useSession();
+    const { data: session } = useSession();
 
     const showModal = () => {
         if (contactModal.current) {
