@@ -4,6 +4,7 @@ import Button from "@/components/elements/buttons/Button";
 import axios from "axios";
 import { error } from "console";
 import { useFormik } from "formik";
+import { signIn } from "next-auth/react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -204,6 +205,12 @@ const Page = () => {
                         className="btn btn-outline rounded-lg w-full border-gray-500 text-gray-500 px-3 py-2 min-h-[2.5rem] h-10 hover:bg-transparent hover:text-gray-700"
                         type="button"
                         disabled={isLoading}
+                        onClick={() =>
+                            signIn("google", {
+                                callbackUrl: "/",
+                                redirect: false,
+                            })
+                        }
                     >
                         <svg
                             xmlns="http://www.w3.org/2000/svg"

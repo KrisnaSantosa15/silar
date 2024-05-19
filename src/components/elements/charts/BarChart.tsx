@@ -25,7 +25,6 @@ type BarchartType = {
 
 const BarChart = ({ type, chartData }: BarchartType) => {
     let currLabel, labels, datas;
-    console.log(chartData);
     switch (type) {
         case "totalPlaying":
             currLabel = "Total Playing";
@@ -38,7 +37,7 @@ const BarChart = ({ type, chartData }: BarchartType) => {
             break;
         case "avgFCS":
             currLabel = "Average FCS (1-100)";
-            labels = ["Fluency", "Clarity", "Comphrenesion"];
+            labels = ["Fluency", "Clarity", "Comprehension"];
             datas = [
                 parseInt(chartData?.avgFluency),
                 parseInt(chartData?.avgClarity),
