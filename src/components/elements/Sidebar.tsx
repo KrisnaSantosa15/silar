@@ -120,7 +120,7 @@ const Sidebar = ({
                         <div className="flex items-center flex-nowrap">
                             <div>
                                 <div className="text-sm whitespace-nowrap">
-                                    {session?.user?.email}
+                                    {session?.user?.teacherName}
                                 </div>
                                 <div className="text-xs whitespace-nowrap">
                                     Teacher

@@ -10,24 +10,23 @@ import { fetcher } from "@/utils/db/fetcher";
 import { dateFormatted } from "@/utils/formatDate";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import useSWR from "swr";
 import { useFormik } from "formik";
 import * as Yup from "yup";
-import { calculateWeightedTotalScore } from "@/utils/calculateAssessmentWeight";
 
 const validationSchema = Yup.object().shape({
     letters: Yup.string().required("Choose at least one card"),
     clarity: Yup.number()
-        .min(1, "Minimum number for Clarity is 0")
+        .min(1, "Minimum number for Clarity is 1")
         .max(100, "Maximum number for Clarity is 100")
         .required("Clarity is required"),
     fluency: Yup.number()
-        .min(1, "Minimum number for fluency is 0")
+        .min(1, "Minimum number for fluency is 1")
         .max(100, "Maximum number for fluency is 100")
         .required("Fluency is required"),
     comprehension: Yup.number()
-        .min(1, "Minimum number for Comprehension is 0")
+        .min(1, "Minimum number for Comprehension is 1")
         .max(100, "Maximum number for Comprehension is 100")
         .required("Comprehension is required"),
 });
@@ -48,6 +47,12 @@ const Page = () => {
     if (!isLoading && data?.student?.classCode !== id) {
         router.back();
     }
+
+    useEffect(() => {
+        if (alphabets) {
+            formik.setFieldValue("learnedLetters", alphabets.length);
+        }
+    }, [isLoading]);
     // if (!isLoading && !error && letters.length === 0) {
     //     toast.warning("Choose at least one of the card!");
     // }
@@ -95,26 +100,17 @@ const Page = () => {
 
     const formik = useFormik({
         initialValues: {
-            type: "alphabet",
+            type: "ALPHABET",
             letters: "",
-            fluency: 0,
-            clarity: 0,
-            comprehension: 0,
-            missingLetters: missingAlphabets.length,
+            fluency: 1,
+            clarity: 1,
+            comprehension: 1,
+            learnedLetters: 0,
             testedLetters: 0,
         },
         validationSchema,
         onSubmit: async (values) => {
             // console.log(values);
-            // setFormData(values);
-            // formik.setFieldValue(
-            //     "result",
-            //     calculateWeightedTotalScore({
-            //         fluency: values.fluency,
-            //         clarity: values.clarity,
-            //         comprehension: values.comprehension,
-            //     })
-            // );
             localStorage.setItem("formDataAssessment", JSON.stringify(values));
             router.push(`/class/${id}/${studentId}/result`);
         },

@@ -10,7 +10,7 @@ import axios from "axios";
 import { useFormik } from "formik";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import useSWR from "swr";
 import * as Yup from "yup";
@@ -22,6 +22,7 @@ const validationSchema = Yup.object().shape({
 });
 
 const Page = () => {
+    const [isLoadingSubmit, setIsLoadingSubmit] = useState<boolean>(false);
     const { id } = useParams();
     const { push } = useRouter();
 
@@ -55,6 +56,7 @@ const Page = () => {
         },
         validationSchema,
         onSubmit: async (values) => {
+            setIsLoadingSubmit(true);
             await axios
                 .put(`/api/silar_classes/${id}`, {
                     name: values.name,
@@ -63,6 +65,7 @@ const Page = () => {
                 })
                 .then(() => {
                     toast.success("Class edited successfully");
+                    setIsLoadingSubmit(false);
                     push(`/class/${id}`);
                 })
                 .catch((err) => {
@@ -73,6 +76,7 @@ const Page = () => {
                     } else {
                         toast.error("Something went wrong");
                     }
+                    setIsLoadingSubmit(false);
                 });
         },
     });
@@ -300,13 +304,11 @@ const Page = () => {
                             >
                                 Cancel
                             </Link>
-                            <button
-                                type="submit"
-                                className="btn btn-primary py-2 px-3 text-sm h-fit min-h-fit text-white"
-                                disabled={isLoading}
-                            >
-                                Edit Class
-                            </button>
+                            <Button
+                                text="Edit Class"
+                                disabled={isLoading || isLoadingSubmit}
+                                buttonType="submit"
+                            />
                         </div>
                     </form>
                 </div>

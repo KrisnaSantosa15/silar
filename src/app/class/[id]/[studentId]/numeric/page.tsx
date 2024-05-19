@@ -10,9 +10,26 @@ import { fetcher } from "@/utils/db/fetcher";
 import { dateFormatted } from "@/utils/formatDate";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import useSWR from "swr";
-import { toast } from "sonner";
+import { useFormik } from "formik";
+import * as Yup from "yup";
+
+const validationSchema = Yup.object().shape({
+    letters: Yup.string().required("Choose at least one card"),
+    clarity: Yup.number()
+        .min(1, "Minimum number for Clarity is 1")
+        .max(100, "Maximum number for Clarity is 100")
+        .required("Clarity is required"),
+    fluency: Yup.number()
+        .min(1, "Minimum number for fluency is 1")
+        .max(100, "Maximum number for fluency is 100")
+        .required("Fluency is required"),
+    comprehension: Yup.number()
+        .min(1, "Minimum number for Comprehension is 1")
+        .max(100, "Maximum number for Comprehension is 100")
+        .required("Comprehension is required"),
+});
 
 const Page = () => {
     const [numbersLet, setNumbersLet] = useState<string[]>([]);
@@ -29,6 +46,13 @@ const Page = () => {
     if (!isLoading && data?.student?.classCode !== id) {
         router.back();
     }
+
+    useEffect(() => {
+        if (numbers) {
+            console.log(numbers.length);
+            formik.setFieldValue("learnedLetters", numbers.length);
+        }
+    }, [isLoading]);
     // if (!isLoading && !error && numbersLet.length === 0) {
     //     toast.warning("Choose at least one of the card!");
     // }
@@ -41,12 +65,22 @@ const Page = () => {
                 updatedNumebrs = prevNumbers.filter(
                     (letter) => letter !== newNumber
                 );
+                formik.setFieldValue(
+                    "testedLetters",
+                    formik.values.testedLetters - 1
+                );
             } else {
                 // ADD LETTER
                 updatedNumebrs = [...prevNumbers, newNumber];
+                formik.setFieldValue(
+                    "testedLetters",
+                    formik.values.testedLetters + 1
+                );
             }
             // SORT
-            return updatedNumebrs.sort();
+            updatedNumebrs.sort();
+            formik.setFieldValue("letters", updatedNumebrs.join(", "));
+            return updatedNumebrs;
         });
     };
     const formattedNumbers = numbersLet.join(", ");
@@ -62,13 +96,31 @@ const Page = () => {
     };
     const missingNumbers = numbers && getMissingNumbers(numbers);
 
+    const formik = useFormik({
+        initialValues: {
+            type: "NUMBER",
+            letters: "",
+            fluency: 1,
+            clarity: 1,
+            comprehension: 1,
+            learnedLetters: 0,
+            testedLetters: 0,
+        },
+        validationSchema,
+        onSubmit: async (values) => {
+            // console.log(values);
+            localStorage.setItem("formDataAssessment", JSON.stringify(values));
+            router.push(`/class/${id}/${studentId}/result`);
+        },
+    });
+
     return (
         <main className="relative min-h-screen left-0 w-full transition-all duration-500 ease-in-out z-0 top-0 p-4 sm:group-[.open]:w-[calc(100%_-_250px)] sm:group-[.open]:left-[250px] sm:left-[78px] sm:w-[calc(100%_-_78px)]">
             <section className="mx-auto max-w-7xl mb-4">
                 <div className="rounded-lg p-4 w-full flex items-center bg-gradient-to-r from-cyan-400 to-cyan-600 h-28 sm:h-36">
                     <div>
                         <p className="text-white text-sm -mb-1">
-                            Assessment Alphabets
+                            Assessment Numbers
                         </p>
                         <p className="font-semibold tracking-tight text-xl text-white">
                             {student?.name || "Student Name"}
@@ -164,10 +216,10 @@ const Page = () => {
                                     Item to be evaluated
                                 </p>
                                 <p className="text-header">
-                                    {formattedNumbers || "There's no number"}
+                                    {formattedNumbers || "There's no letter"}
                                 </p>
                             </div>
-                            <form>
+                            <form onSubmit={formik.handleSubmit}>
                                 <label className="form-control w-full mb-1">
                                     <div className="label">
                                         <span className="label-text">
@@ -183,8 +235,18 @@ const Page = () => {
                                         disabled={
                                             isLoading || numbersLet.length === 0
                                         }
+                                        name="clarity"
+                                        value={formik.values.clarity}
+                                        onChange={formik.handleChange}
+                                        onBlur={formik.handleBlur}
                                     />
                                 </label>
+                                {formik.touched.clarity &&
+                                    formik.errors.clarity && (
+                                        <div className="text-red-500 text-sm">
+                                            {formik.errors.clarity}
+                                        </div>
+                                    )}
                                 <label className="form-control w-full mb-1">
                                     <div className="label">
                                         <span className="label-text">
@@ -200,8 +262,18 @@ const Page = () => {
                                         disabled={
                                             isLoading || numbersLet.length === 0
                                         }
+                                        name="fluency"
+                                        value={formik.values.fluency}
+                                        onChange={formik.handleChange}
+                                        onBlur={formik.handleBlur}
                                     />
                                 </label>
+                                {formik.touched.fluency &&
+                                    formik.errors.fluency && (
+                                        <div className="text-red-500 text-sm">
+                                            {formik.errors.fluency}
+                                        </div>
+                                    )}
                                 <label className="form-control w-full mb-3">
                                     <div className="label">
                                         <span className="label-text">
@@ -217,8 +289,18 @@ const Page = () => {
                                         disabled={
                                             isLoading || numbersLet.length === 0
                                         }
+                                        name="comprehension"
+                                        value={formik.values.comprehension}
+                                        onChange={formik.handleChange}
+                                        onBlur={formik.handleBlur}
                                     />
                                 </label>
+                                {formik.touched.comprehension &&
+                                    formik.errors.comprehension && (
+                                        <div className="text-red-500 text-sm">
+                                            {formik.errors.comprehension}
+                                        </div>
+                                    )}
                                 <div className="flex justify-end gap-2">
                                     {isLoading ? (
                                         <>
@@ -239,13 +321,11 @@ const Page = () => {
                                                 type="primary"
                                                 textPosition="left"
                                                 icon="assignment_turned_in"
-                                                onClick={() =>
-                                                    console.log("Clicked")
-                                                }
                                                 disabled={
                                                     isLoading ||
                                                     numbersLet.length === 0
                                                 }
+                                                buttonType="submit"
                                             />
                                         </>
                                     )}

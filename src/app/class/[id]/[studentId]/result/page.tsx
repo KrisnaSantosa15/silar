@@ -5,7 +5,9 @@ import { Student } from "@/types/student.types";
 import { calculateWeightedTotalScore } from "@/utils/calculateAssessmentWeight";
 import { fetcher } from "@/utils/db/fetcher";
 import { dateFormatted } from "@/utils/formatDate";
+import axios from "axios";
 import Image from "next/image";
+import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -16,14 +18,23 @@ type AssessmentDataRule = {
     comprehension: number;
     fluency: number;
     letters: string;
-    missingLetters: number;
+    learnedLetters: number;
     testedLetters: number;
     type: string;
     result?: number;
 };
 
 const Page = () => {
-    const [formData, setFormData] = useState<AssessmentDataRule>(null);
+    const [isLoadingSubmit, setIsLoadingSubmit] = useState<boolean>(false);
+    const [formData, setFormData] = useState<AssessmentDataRule>({
+        clarity: 1,
+        comprehension: 1,
+        fluency: 1,
+        letters: "",
+        learnedLetters: 0,
+        testedLetters: 0,
+        type: "",
+    });
     const router = useRouter();
     const { id, studentId } = useParams();
 
@@ -73,13 +84,51 @@ const Page = () => {
         router.push(`/class/${id}/${studentId}`);
     }, []);
 
+    const saveAssessment = async () => {
+        setIsLoadingSubmit(true);
+        const { clarity, fluency, comprehension, type, letters } = formData;
+        const assessmentData = {
+            studentId: parseInt(
+                Array.isArray(studentId) ? studentId[0] : studentId
+            ),
+            classCode: id,
+            clarity,
+            fluency,
+            comprehension,
+            type,
+            learned: letters,
+        };
+
+        try {
+            await axios.post("/api/assesments", assessmentData);
+            toast.success("Assessment saved successfully");
+            setIsLoadingSubmit(false);
+            router.push(`/class/${id}/${studentId}`);
+        } catch (error: any) {
+            const { status, data } = error.response;
+
+            if (status === 400) {
+                toast.error(data?.message);
+            } else if (status === 500) {
+                toast.error("Server Error");
+            } else {
+                toast.error("Something went wrong");
+            }
+            setIsLoadingSubmit(false);
+        }
+    };
+
     return (
         <main className="relative min-h-screen left-0 w-full transition-all duration-500 ease-in-out z-0 top-0 p-4 sm:group-[.open]:w-[calc(100%_-_250px)] sm:group-[.open]:left-[250px] sm:left-[78px] sm:w-[calc(100%_-_78px)]">
             <section className="mx-auto max-w-7xl mb-4">
                 <div className="rounded-lg p-4 w-full flex items-center bg-gradient-to-r from-cyan-400 to-cyan-600 h-28 sm:h-36">
                     <div>
                         <p className="text-white text-sm -mb-1">
-                            Assessment Result
+                            Assessment{" "}
+                            {formData?.type === "ALPHABET"
+                                ? "Letter"
+                                : "Number"}{" "}
+                            Result
                         </p>
                         <p className="font-semibold tracking-tight text-xl text-white">
                             {student?.name || "Student Name"}
@@ -115,7 +164,10 @@ const Page = () => {
                         </div>
                         <div className="my-5 text-center">
                             <p className="text-gray-400 text-xs sm:text-sm -mb-2">
-                                Letter to be tested
+                                {formData?.type === "ALPHABET"
+                                    ? "Letter"
+                                    : "Number"}{" "}
+                                to be tested
                             </p>
                             {isLoading ? (
                                 <div className="flex justify-center items-center mt-3">
@@ -123,7 +175,7 @@ const Page = () => {
                                 </div>
                             ) : (
                                 <p className="text-header text-lg sm:text-xl">
-                                    {formData.letters}
+                                    {formData?.letters}
                                 </p>
                             )}
                         </div>
@@ -142,25 +194,31 @@ const Page = () => {
                             </div>
                             <div>
                                 <p className="text-gray-400 text-xs sm:text-sm -mb-2">
-                                    Letter Learned
+                                    {formData?.type === "ALPHABET"
+                                        ? "Letter"
+                                        : "Number"}{" "}
+                                    Learned
                                 </p>
                                 {isLoading ? (
                                     <div className="skeleton rounded-lg h-6 w-36 mt-3"></div>
                                 ) : (
                                     <p className="text-header text-lg sm:text-xl">
-                                        {formData.missingLetters}
+                                        {formData?.learnedLetters}
                                     </p>
                                 )}
                             </div>
                             <div>
                                 <p className="text-gray-400 text-xs sm:text-sm -mb-2">
-                                    Tested Letters
+                                    Tested{" "}
+                                    {formData?.type === "ALPHABET"
+                                        ? "Letter"
+                                        : "Number"}{" "}
                                 </p>
                                 {isLoading ? (
                                     <div className="skeleton rounded-lg h-6 w-36 mt-3"></div>
                                 ) : (
                                     <p className="text-header text-lg sm:text-xl">
-                                        {formData.testedLetters}
+                                        {formData?.testedLetters}
                                     </p>
                                 )}
                             </div>
@@ -187,7 +245,7 @@ const Page = () => {
                                 <div className="skeleton rounded-lg h-6 w-10 mt-3"></div>
                             ) : (
                                 <p className="text-header text-lg sm:text-xl">
-                                    {formData.clarity}
+                                    {formData?.clarity}
                                 </p>
                             )}
                         </div>
@@ -199,7 +257,7 @@ const Page = () => {
                                 <div className="skeleton rounded-lg h-6 w-10 mt-3"></div>
                             ) : (
                                 <p className="text-header text-lg sm:text-xl">
-                                    {formData.fluency}
+                                    {formData?.fluency}
                                 </p>
                             )}
                         </div>
@@ -211,7 +269,7 @@ const Page = () => {
                                 <div className="skeleton rounded-lg h-6 w-10 mt-3"></div>
                             ) : (
                                 <p className="text-header text-lg sm:text-xl">
-                                    {formData.comprehension}
+                                    {formData?.comprehension}
                                 </p>
                             )}
                         </div>
@@ -236,17 +294,25 @@ const Page = () => {
                             <>
                                 <div className="skeleton rounded-lg h-10 w-28"></div>
                                 <div className="skeleton rounded-lg h-10 w-28"></div>
-                                <div className="skeleton rounded-lg h-10 w-28"></div>
                             </>
                         ) : (
                             <>
-                                <Button
-                                    text="Discard"
-                                    icon="cancel"
-                                    textPosition="right"
-                                    type="error"
-                                />
-                                <button
+                                <Link
+                                    href={`/class/${id}/${studentId}`}
+                                    className="btn btn-ghost border-gray-300 rounded-md py-2 px-3 text-sm h-fit min-h-fit"
+                                    onClick={() =>
+                                        localStorage.removeItem(
+                                            "formDataAssessment"
+                                        )
+                                    }
+                                >
+                                    Discard{" "}
+                                    <span className="material-symbols-outlined filled !text-xl !leading-4">
+                                        {" "}
+                                        close
+                                    </span>
+                                </Link>
+                                {/* <button
                                     type="button"
                                     className="btn btn-success text-white py-2 px-3 text-sm h-fit min-h-fit"
                                 >
@@ -258,13 +324,14 @@ const Page = () => {
                                         height={20}
                                         className="h-5 w-5"
                                     />
-                                </button>
+                                </button> */}
                                 <Button
                                     text="Save"
                                     icon="save"
                                     textPosition="left"
                                     type="primary"
-                                    onClick={() => console.log("Clicked")}
+                                    onClick={saveAssessment}
+                                    disabled={isLoading || isLoadingSubmit}
                                 />
                             </>
                         )}

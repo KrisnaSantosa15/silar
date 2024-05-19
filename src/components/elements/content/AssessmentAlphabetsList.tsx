@@ -81,6 +81,7 @@ const AssessmentAlphabetsList = ({
                     <thead>
                         <tr className="bg-cyan-50">
                             <th>#</th>
+                            <th>Tested</th>
                             <th>Fluency</th>
                             <th>Clarity</th>
                             <th>Comprehension</th>
@@ -91,7 +92,7 @@ const AssessmentAlphabetsList = ({
                         {error ? (
                             <tr>
                                 <td
-                                    colSpan={4}
+                                    colSpan={6}
                                     className="text-center items-center"
                                 >
                                     <AlertBanner
@@ -103,7 +104,7 @@ const AssessmentAlphabetsList = ({
                         ) : isLoading ? (
                             <tr>
                                 <td
-                                    colSpan={4}
+                                    colSpan={6}
                                     className="text-center items-center"
                                 >
                                     <div className="flex justify-center items-center gap-2">
@@ -114,7 +115,7 @@ const AssessmentAlphabetsList = ({
                             </tr>
                         ) : !data || !data.assesment ? (
                             <tr>
-                                <td colSpan={5}>
+                                <td colSpan={6}>
                                     <AlertBanner
                                         text="This student haven't any data yet!"
                                         color="default"
@@ -128,7 +129,7 @@ const AssessmentAlphabetsList = ({
                                 );
                                 return filteredItems.length === 0 ? (
                                     <tr>
-                                        <td colSpan={5}>
+                                        <td colSpan={6}>
                                             <AlertBanner
                                                 text="This student haven't any data yet!"
                                                 color="default"
@@ -139,6 +140,7 @@ const AssessmentAlphabetsList = ({
                                     filteredItems.map((item, index) => (
                                         <tr className="hover" key={index}>
                                             <th>{index + 1}</th>
+                                            <td>{item.learned || "-"}</td>
                                             <td>{item.fluency}</td>
                                             <td>{item.clarity}</td>
                                             <td>{item.comprehension}</td>

@@ -10,6 +10,7 @@ export type Assesment = {
     studentId: number;
     classCode: string;
     createdAt: string;
+    learned?: string;
     student: Student;
     silar_class: SilarClass;
 };

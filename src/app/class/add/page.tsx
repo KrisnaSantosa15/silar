@@ -20,6 +20,7 @@ const validationSchema = Yup.object().shape({
 });
 
 const Page = () => {
+    const [isLoading, setIsLoading] = useState<boolean>(false);
     const { push } = useRouter();
     const { data: session } = useSession();
 
@@ -129,6 +130,7 @@ const Page = () => {
         },
         validationSchema,
         onSubmit: async (values) => {
+            setIsLoading(true);
             await axios
                 .post("/api/silar_classes", {
                     name: values.name,
@@ -137,6 +139,7 @@ const Page = () => {
                 })
                 .then((res) => {
                     toast.success("Class created successfully");
+                    setIsLoading(false);
                     push(`/class/${res.data?.silar_class?.classCode}`);
                 })
                 .catch((err) => {
@@ -147,6 +150,7 @@ const Page = () => {
                     } else {
                         toast.error("Something went wrong");
                     }
+                    setIsLoading(false);
                 });
         },
     });
@@ -274,13 +278,13 @@ const Page = () => {
                             >
                                 Cancel
                             </Link>
-                            <button
-                                type="submit"
-                                className="btn btn-primary py-2 px-3 text-sm h-fit min-h-fit text-white"
-                                disabled={!session?.user?.teacherId}
-                            >
-                                Create Class
-                            </button>
+                            <Button
+                                text="Create Class"
+                                disabled={
+                                    !session?.user?.teacherId || isLoading
+                                }
+                                buttonType="submit"
+                            />
                         </div>
                     </form>
                 </div>

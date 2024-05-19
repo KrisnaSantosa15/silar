@@ -75,7 +75,7 @@ const AssessmentAdventuresList = ({
                     </tbody>
                 </table>
             </div>
-            <div className="my-2" />
+            {/* <div className="my-2" />
             <p className="text-gray-600">Assessment</p>
             <div className="overflow-x-auto">
                 <table className="table">
@@ -152,8 +152,8 @@ const AssessmentAdventuresList = ({
                             })()
                         )}
                     </tbody>
-                </table>
-            </div>
+                </table> 
+            </div>*/}
 
             {/* <div className="flex justify-center mt-3">
                 <div className="join">
