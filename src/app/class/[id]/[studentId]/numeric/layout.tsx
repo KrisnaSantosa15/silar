@@ -1,10 +1,10 @@
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: "Buat Asesmen Angka | SILAR",
+    title: "New Number Assessment | SILAR",
 };
 
-export default function DashboardLayout({
+export default function NumbersAssessmentLayout({
     children,
 }: {
     children: React.ReactNode;

@@ -3,17 +3,36 @@
 import DropdownColor from "@/components/elements/buttons/DropdownColor";
 import DeleteModal from "@/components/elements/modals/DeleteModal";
 import DeleteClassModal from "@/components/elements/modals/DeleteModal";
+import { SilarClass } from "@/types/class.tyoes";
+import { fetcher } from "@/utils/db/fetcher";
+import { dropdownItemColors } from "@/utils/dropdownItemColors";
+import axios from "axios";
 // import { Metadata } from "next";
 import Link from "next/link";
-import { useParams } from "next/navigation";
-import { useRef, useState } from "react";
+import { useParams, useRouter } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
+import useSWR from "swr";
 
 const Page = () => {
     const { id } = useParams();
-
-    const [inviteCode] = useState("AJ8003");
+    const { push } = useRouter();
+    const [bgColor, setBgColor] = useState("Electric Lagoon");
+    const [inviteCode, setInviteCode] = useState("XXXXXX");
     const modalDeleteRef: any = useRef(null);
+
+    const { data, isLoading } = useSWR(`/api/silar_classes/${id}`, fetcher);
+    const silarClass: SilarClass = data?.data || null;
+
+    useEffect(() => {
+        if (!isLoading && !silarClass) {
+            toast.error("Class is not exist!");
+            push("/");
+        } else if (!isLoading && silarClass) {
+            setBgColor(silarClass.bgColor || "Electric Lagoon");
+            setInviteCode(silarClass.classCode);
+        }
+    }, [isLoading, silarClass]);
 
     const showModalDelete = () => {
         if (modalDeleteRef.current) {
@@ -40,7 +59,9 @@ const Page = () => {
                     Electric Lagoon
                 </>
             ),
-            onClick: () => {},
+            onClick: () => {
+                editClassColor({ color: "Electric Lagoon" });
+            },
         },
         {
             content: (
@@ -49,7 +70,9 @@ const Page = () => {
                     Royal Amethyst
                 </>
             ),
-            onClick: () => {},
+            onClick: () => {
+                editClassColor({ color: "Royal Amethyst" });
+            },
         },
         {
             content: (
@@ -58,7 +81,9 @@ const Page = () => {
                     Sunny Delight
                 </>
             ),
-            onClick: () => {},
+            onClick: () => {
+                editClassColor({ color: "Sunny Delight" });
+            },
         },
         {
             content: (
@@ -67,7 +92,9 @@ const Page = () => {
                     Fiery Passion
                 </>
             ),
-            onClick: () => {},
+            onClick: () => {
+                editClassColor({ color: "Fiery Passion" });
+            },
         },
         {
             content: (
@@ -76,7 +103,9 @@ const Page = () => {
                     Mystic Ember
                 </>
             ),
-            onClick: () => {},
+            onClick: () => {
+                editClassColor({ color: "Mystic Ember" });
+            },
         },
         {
             content: (
@@ -85,7 +114,9 @@ const Page = () => {
                     Cosmic Twilight
                 </>
             ),
-            onClick: () => {},
+            onClick: () => {
+                editClassColor({ color: "Cosmic Twilight" });
+            },
         },
         {
             content: (
@@ -94,29 +125,52 @@ const Page = () => {
                     Toxic Jungle
                 </>
             ),
-            onClick: () => {},
+            onClick: () => {
+                editClassColor({ color: "Toxic Jungle" });
+            },
         },
     ];
 
-    const deleteClass = () => {
-        toast.success("Class deleted successfully");
-        modalDeleteRef.current?.close();
-        // axios
-        //     .delete(`/api/silar_classes/${classItem.classCode}`)
-        //     .then(() => {
-        //         toast.success("Class deleted successfully");
-        //         modalDeleteRef.current?.close();
-        //     })
-        //     .catch((err) => {
-        //         if (err?.response.status === 400) {
-        //             toast.error(err?.response?.data?.message);
-        //         } else if (err?.response.status === 500) {
-        //             toast.error("Server Error");
-        //         } else {
-        //             toast.error("Something went wrong");
-        //         }
-        //         modalDeleteRef.current?.close();
-        //     });
+    const editClassColor = async ({ color }: { color: string }) => {
+        setBgColor(color);
+        await axios
+            .put(`/api/silar_classes/${id}`, {
+                bgColor: color,
+            })
+            .then(() => {
+                toast.success("Class color edited successfully");
+            })
+            .catch((err) => {
+                if (err?.response.status === 400) {
+                    toast.error(err?.response?.data?.message);
+                } else if (err?.response.status === 500) {
+                    toast.error("Server Error");
+                } else {
+                    toast.error("Something went wrong");
+                }
+            });
+    };
+
+    const deleteClass = async () => {
+        // toast.success("Class deleted successfully");
+        // modalDeleteRef.current?.close();
+        await axios
+            .delete(`/api/silar_classes/${id}`)
+            .then(() => {
+                toast.success("Class deleted successfully");
+                modalDeleteRef.current?.close();
+                push("/");
+            })
+            .catch((err) => {
+                if (err?.response.status === 400) {
+                    toast.error(err?.response?.data?.message);
+                } else if (err?.response.status === 500) {
+                    toast.error("Server Error");
+                } else {
+                    toast.error("Something went wrong");
+                }
+                modalDeleteRef.current?.close();
+            });
     };
 
     return (
@@ -144,13 +198,19 @@ const Page = () => {
                     <div className="divider my-0" />
                     <div className="flex justify-between items-center my-3">
                         <p>Change Color</p>
-                        <DropdownColor dropdownItems={dropdownItems}>
-                            <div className="w-8 h-8 rounded-md bg-gradient-to-br from-cyan-300 to-cyan-800"></div>
-                            Electric Lagoon
-                            <span className="material-symbols-outlined !text-xl !leading-[0]">
-                                expand_more
-                            </span>
-                        </DropdownColor>
+                        {isLoading ? (
+                            <div className="skeleton w-40 h-12 rounded-lg"></div>
+                        ) : (
+                            <DropdownColor dropdownItems={dropdownItems}>
+                                <div
+                                    className={`w-8 h-8 rounded-md bg-gradient-to-br ${dropdownItemColors[bgColor]}`}
+                                ></div>
+                                {bgColor}
+                                <span className="material-symbols-outlined !text-xl !leading-[0]">
+                                    expand_more
+                                </span>
+                            </DropdownColor>
+                        )}
                     </div>
                 </div>
                 <div>
@@ -158,18 +218,22 @@ const Page = () => {
                     <div className="divider my-0" />
                     <div className="flex justify-between items-center my-3">
                         <p>Invite Code</p>
-                        <div className="flex flex-row gap-2 justify-center items-center">
-                            <kbd className="kbd">{inviteCode}</kbd>
-                            <button
-                                type="button"
-                                className="btn btn-primary text-white py-2 px-2 text-sm h-fit min-h-fit"
-                                onClick={copyToClipboard}
-                            >
-                                <span className="material-symbols-outlined !text-xl !leading-4">
-                                    content_copy
-                                </span>
-                            </button>
-                        </div>
+                        {isLoading ? (
+                            <div className="skeleton w-40 h-12 rounded-lg"></div>
+                        ) : (
+                            <div className="flex flex-row gap-2 justify-center items-center">
+                                <kbd className="kbd">{inviteCode}</kbd>
+                                <button
+                                    type="button"
+                                    className="btn btn-primary text-white py-2 px-2 text-sm h-fit min-h-fit"
+                                    onClick={copyToClipboard}
+                                >
+                                    <span className="material-symbols-outlined !text-xl !leading-4">
+                                        content_copy
+                                    </span>
+                                </button>
+                            </div>
+                        )}
                     </div>
                     <div className="flex justify-between items-center my-3">
                         <div>
@@ -179,16 +243,20 @@ const Page = () => {
                                 and can&apos;t undo
                             </p>
                         </div>
-                        <button
-                            type="button"
-                            className="btn btn-error text-white py-2 px-3 text-sm h-fit min-h-fit"
-                            onClick={showModalDelete}
-                        >
-                            Delete Class
-                            <span className="material-symbols-outlined !text-xl !leading-4">
-                                delete
-                            </span>
-                        </button>
+                        {isLoading ? (
+                            <div className="skeleton w-40 h-12 rounded-lg"></div>
+                        ) : (
+                            <button
+                                type="button"
+                                className="btn btn-error text-white py-2 px-3 text-sm h-fit min-h-fit"
+                                onClick={showModalDelete}
+                            >
+                                Delete Class
+                                <span className="material-symbols-outlined !text-xl !leading-4">
+                                    delete
+                                </span>
+                            </button>
+                        )}
                     </div>
                 </div>
             </section>

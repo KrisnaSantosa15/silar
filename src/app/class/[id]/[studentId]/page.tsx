@@ -44,12 +44,12 @@ const Page = () => {
             type: "default",
             url: `/class/${id}/${studentId}/numeric`,
         },
-        {
-            icon: "landscape",
-            text: "Assessment Adventure",
-            type: "default",
-            url: `/class/${id}/${studentId}/adventure`,
-        },
+        // {
+        //     icon: "landscape",
+        //     text: "Assessment Adventure",
+        //     type: "default",
+        //     url: `/class/${id}/${studentId}/adventure`,
+        // },
     ];
 
     const { data, error, isLoading } = useSWR(
@@ -92,20 +92,20 @@ const Page = () => {
         alphabet: {
             next: "numeric",
             prev: "adventure",
-            leftText: "Assessmen Adventure",
-            rightText: "Assessmen Numeric",
+            leftText: "Adventure",
+            rightText: "Numeric",
         },
         numeric: {
             next: "adventure",
             prev: "alphabet",
-            leftText: "Assessmen Alphabet",
-            rightText: "Assessmen Adventure",
+            leftText: "Alphabet",
+            rightText: "Adventure",
         },
         adventure: {
             next: "alphabet",
             prev: "numeric",
-            leftText: "Assessmen Numeric",
-            rightText: "Assessmen Alphabet",
+            leftText: "Numeric",
+            rightText: "Alphabet",
         },
     };
 

@@ -129,7 +129,7 @@ const Page = () => {
         },
         validationSchema,
         onSubmit: async (values) => {
-            axios
+            await axios
                 .post("/api/silar_classes", {
                     name: values.name,
                     bgColor: values.bgColor,
@@ -316,12 +316,12 @@ const Page = () => {
                                         12
                                     </p>
                                 </div>
-                                <div>
+                                {/* <div>
                                     <p className="text-sm">Activity</p>
                                     <p className="font-semibold text-xl tracking-tight">
                                         32
                                     </p>
-                                </div>
+                                </div> */}
                             </div>
                             <p className="text-xs text-gray-500 italic mt-3">
                                 Created {dateFormatted()}
