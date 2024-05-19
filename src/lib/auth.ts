@@ -11,6 +11,7 @@ const prisma = new PrismaClient();
 interface CustomUser extends NextAuthUser {
   teacherName?: string | null;
   teacherId?: string;
+  isGoogle?: boolean; // Add isGoogle to CustomUser
 }
 
 interface CustomJWT extends JWT {
@@ -25,7 +26,7 @@ interface CustomSession extends Session {
     id?: string;
     email?: string;
     teacherName?: string | null;
-    teacherId?: number | null | undefined; // Update the type of teacherId
+    teacherId?: number | null | undefined;
   };
 }
 
@@ -49,11 +50,17 @@ export const authOptions: NextAuthOptions = {
             email: credentials.email,
           },
           include: {
-            teacher: true, // Include the teacher relation
+            teacher: true,
           },
         });
 
         if (!user) return null;
+
+        if (user.isGoogle) {
+          // Disallow credential login if isGoogle is true
+          throw new Error("Please use Google sign-in.");
+        }
+
         const decode = await bcrypt.compare(
           credentials.password,
           user.password || ""
@@ -66,12 +73,11 @@ export const authOptions: NextAuthOptions = {
           email: user.email,
           createdAt: user.createdAt,
           updatedAt: user.updatedAt,
-          teacherName: user.teacher?.name || null, // Add teacher name if exists
-          teacherId: user.teacher?.id, // Add teacher id if exists
-        } as CustomUser; // Explicitly type the returned object
+          teacherName: user.teacher?.name || null,
+          teacherId: user.teacher?.id,
+        } as CustomUser;
       },
     }),
-    // Google OAuth Provider
     Google({
       clientId: process.env.GOOGLE_CLIENT_ID ?? "",
       clientSecret: process.env.GOOGLE_CLIENT_SECRET ?? "",
@@ -79,9 +85,8 @@ export const authOptions: NextAuthOptions = {
   ],
   callbacks: {
     async signIn({ user, account, profile }) {
-      const customUser = user as CustomUser; // Cast user to CustomUser
+      const customUser = user as CustomUser;
 
-      // Check if the user already exists in the database
       const existingUser = await prisma.user.findFirst({
         where: { email: { equals: customUser.email ?? "" } },
         include: {
@@ -89,15 +94,19 @@ export const authOptions: NextAuthOptions = {
         },
       });
 
+      if (existingUser && !existingUser.isGoogle) {
+        // Disallow Google login if isGoogle is false
+        throw new Error("Please use credentials to sign in.");
+      }
+
       if (!existingUser) {
-        // If user does not exist, create a new user record
         const newUser = await prisma.user.create({
           data: {
-            email: customUser.email ?? "", // Provide a default value for email
+            email: customUser.email ?? "",
             isGoogle: true,
             teacher: {
               create: {
-                name: customUser.name ?? "", // Assuming the teacher's name is the same as the user's name
+                name: customUser.name ?? "",
               },
             },
           },
@@ -109,7 +118,6 @@ export const authOptions: NextAuthOptions = {
         customUser.teacherId = newUser.teacher?.id?.toString() ?? undefined;
         customUser.teacherName = newUser.teacher?.name;
       } else {
-        // Manually assign the teacher name and id to the user object if the user already exists
         customUser.teacherName = existingUser.teacher?.name;
         customUser.teacherId =
           existingUser.teacher?.id?.toString() ?? undefined;
@@ -120,11 +128,11 @@ export const authOptions: NextAuthOptions = {
     async jwt(params) {
       const { token, user } = params;
       if (user) {
-        const customUser = user as CustomUser; // Update the type of user to CustomUser
+        const customUser = user as CustomUser;
         (token as CustomJWT).id = customUser.id;
         (token as CustomJWT).email = customUser.email ?? undefined;
-        (token as CustomJWT).teacherName = customUser.teacherName; // Add teacher's name to token
-        (token as CustomJWT).teacherId = customUser.teacherId; // Add teacher's id to token
+        (token as CustomJWT).teacherName = customUser.teacherName;
+        (token as CustomJWT).teacherId = customUser.teacherId;
       }
       return token as CustomJWT;
     },
@@ -134,8 +142,8 @@ export const authOptions: NextAuthOptions = {
         user: {
           id: (token as CustomJWT).id,
           email: (token as CustomJWT).email,
-          teacherName: (token as CustomJWT).teacherName, // Include teacher's name in the session
-          teacherId: (token as CustomJWT).teacherId, // Include teacher's id in the session
+          teacherName: (token as CustomJWT).teacherName,
+          teacherId: (token as CustomJWT).teacherId,
         },
       } as CustomSession;
     },
