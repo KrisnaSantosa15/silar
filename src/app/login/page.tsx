@@ -38,10 +38,10 @@ const Page = () => {
             setShowPassword(false);
             try {
                 const res = await signIn("credentials", {
+                    callbackUrl,
                     redirect: false,
                     email: values.email,
                     password: values.password,
-                    callbackUrl,
                 });
 
                 if (!res?.error) {
@@ -59,6 +59,7 @@ const Page = () => {
 
                 setIsLoading(false);
             } catch (error) {
+                console.log(error);
                 if (error) {
                     toast.error("Email or password is incorrect");
                 } else {

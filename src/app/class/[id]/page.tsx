@@ -41,8 +41,6 @@ const Page = () => {
     const formik = useFormik({
         initialValues: { keyword: "" },
         onSubmit: async (values) => {
-            console.log(values);
-
             router.push(pathname + "?keyword=" + values.keyword);
         },
     });
