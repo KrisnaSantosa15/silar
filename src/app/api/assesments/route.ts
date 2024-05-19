@@ -16,8 +16,15 @@ export async function GET(req: NextRequest) {
 export async function POST(req: NextRequest) {
   try {
     const data = await req.json();
-    const { studentId, classCode, clarity, fluency, comprehension, type } =
-      data;
+    const {
+      studentId,
+      classCode,
+      clarity,
+      fluency,
+      comprehension,
+      type,
+      learned,
+    } = data;
 
     // validate all fields
     if (
@@ -63,6 +70,7 @@ export async function POST(req: NextRequest) {
         fluency,
         comprehension,
         type,
+        learned,
       },
     });
     return NextResponse.json({ status: "success", assesment }, { status: 201 });
