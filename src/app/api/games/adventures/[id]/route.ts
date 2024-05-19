@@ -1,0 +1,91 @@
+import { NextResponse } from "next/server";
+import { PrismaClient } from "@prisma/client";
+
+const prisma = new PrismaClient();
+
+export async function GET(req: any, { params }: any) {
+  try {
+    const id = parseInt(params.id);
+    const adventure = await prisma.adventures.findUnique({
+      where: { id: id },
+      include: {
+        student: true,
+      },
+    });
+    if (!adventure) {
+      return NextResponse.json(
+        { status: "error", message: "Adventure Data Not Found" },
+        { status: 200 }
+      );
+    }
+    return NextResponse.json({ status: "success", adventure }, { status: 200 });
+  } catch (error: any) {
+    return NextResponse.json(
+      { status: "error", message: error.message || "Internal Server Error" },
+      { status: 500 }
+    );
+  }
+}
+
+export async function PUT(req: any, { params }: any) {
+  try {
+    const id = parseInt(params.id);
+    const adventure = await prisma.adventures.findUnique({
+      where: { id: id },
+    });
+
+    if (!adventure) {
+      return NextResponse.json(
+        { status: "error", message: "Adventure Data Not Found" },
+        { status: 200 }
+      );
+    }
+
+    const data = await req.json();
+    const { duration } = data;
+
+    const updatedAdventure = await prisma.adventures.update({
+      where: { id: id },
+      data: {
+        duration,
+      },
+    });
+
+    return NextResponse.json(
+      { status: "success", updatedAdventure },
+      { status: 200 }
+    );
+  } catch (error: any) {
+    return NextResponse.json(
+      { status: "error", message: error.message || "Internal Server Error" },
+      { status: 500 }
+    );
+  }
+}
+
+export async function DELETE(req: any, { params }: any) {
+  try {
+    const id = parseInt(params.id);
+    const adventure = await prisma.adventures.findUnique({
+      where: { id: id },
+    });
+
+    if (!adventure) {
+      return NextResponse.json(
+        { status: "error", message: "Adventure Data Not Found" },
+        { status: 200 }
+      );
+    }
+
+    await prisma.adventures.delete({
+      where: { id: id },
+    });
+
+    return NextResponse.json({ status: "success", adventure }, { status: 200 });
+  } catch (error: any) {
+    return NextResponse.json(
+      { status: "error", message: error.message || "Internal Server Error" },
+      { status: 500 }
+    );
+  }
+}
