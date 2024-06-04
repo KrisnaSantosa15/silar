@@ -90,10 +90,16 @@ export const authOptions: NextAuthOptions = {
                 },
             });
 
-            if (existingUser && !existingUser.isGoogle) {
+            if (
+                existingUser &&
+                existingUser.isGoogle &&
+                account?.provider !== "google"
+            ) {
                 // Disallow Google login if isGoogle is false
                 throw new Error("Please use credentials to sign in.");
             }
+
+            // console.log("LOGIN PAKE CREDENTIALS");
 
             if (!existingUser) {
                 const newUser = await prisma.user.create({
