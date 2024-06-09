@@ -9,22 +9,22 @@ import type { Session } from "next-auth";
 const prisma = new PrismaClient();
 
 interface CustomUser extends NextAuthUser {
-    teacherName?: string | null;
-    teacherId?: string;
+    teacherName?: any | null;
+    teacherId?: any;
     isGoogle?: boolean; // Add isGoogle to CustomUser
 }
 
 interface CustomJWT extends JWT {
-    id?: string;
-    email?: string;
-    teacherName?: string | null;
-    teacherId?: string;
+    id?: any;
+    email?: any;
+    teacherName?: any | null;
+    teacherId?: any;
 }
 
 interface CustomSession extends Session {
     user: {
-        id?: string;
-        email?: string;
+        id?: any;
+        email?: any;
         teacherName?: string | null;
         teacherId?: number | null | undefined;
     };
