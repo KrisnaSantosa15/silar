@@ -29,9 +29,9 @@ export async function GET(req: any, { params }: any) {
         const totalAdventures = studentGameData?.adventures?.length || 0;
 
         // Menambahkan total data ke objek studentGameData
-        studentGameData.totalAlphabets = totalAlphabets;
-        studentGameData.totalNumbers = totalNumbers;
-        studentGameData.totalAdventures = totalAdventures;
+        studentGameData.totalAlphabets = totalAlphabets || 0;
+        studentGameData.totalNumbers = totalNumbers || 0;
+        studentGameData.totalAdventures = totalAdventures || 0;
         studentGameData.totalPlays =
             totalAdventures + totalAlphabets + totalNumbers;
 
