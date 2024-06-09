@@ -1,7 +1,7 @@
 "use client";
 
 import { useFormik } from "formik";
-import { useState } from "react";
+import { useState, Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import * as Yup from "yup";
@@ -15,7 +15,7 @@ const validationSchema = Yup.object().shape({
     password: Yup.string().required("Password is required"),
 });
 
-const Page = () => {
+const LoginForm = () => {
     const [isLoading, setIsLoading] = useState<boolean>(false);
     const [showPassword, setShowPassword] = useState(false);
 
@@ -190,5 +190,11 @@ const Page = () => {
         </main>
     );
 };
+
+const Page = () => (
+    <Suspense fallback={<div>Loading...</div>}>
+        <LoginForm />
+    </Suspense>
+);
 
 export default Page;
