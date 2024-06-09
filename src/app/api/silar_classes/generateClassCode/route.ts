@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-7;
-import { generateRandomCode } from "@/utils/generateRandomCode";
+import { generateRandomCode } from "@/lib/generateRandomCode";
 
 export async function GET(req: NextRequest) {
     const classCode = generateRandomCode(6);

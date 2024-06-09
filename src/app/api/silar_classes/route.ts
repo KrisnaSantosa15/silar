@@ -1,6 +1,6 @@
 import { PrismaClient } from "@prisma/client";
 import { NextRequest, NextResponse } from "next/server";
-import { generateRandomCode } from "./generateClassCode/route";
+import { generateRandomCode } from "@/lib/generateRandomCode";
 
 const prisma = new PrismaClient();
 
