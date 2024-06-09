@@ -1,40 +1,41 @@
 {
-  "name": "silar",
-  "version": "0.1.0",
-  "private": true,
-  "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "next lint",
-    "api-docs": "npx serve ./api-docs"
-  },
-  "dependencies": {
-    "@prisma/client": "^5.13.0",
-    "axios": "^1.6.8",
-    "bcrypt": "^5.1.1",
-    "chart.js": "^4.4.2",
-    "daisyui": "^4.11.1",
-    "formik": "^2.4.6",
-    "next": "14.2.3",
-    "next-auth": "^4.24.7",
-    "react": "^18",
-    "react-chartjs-2": "^5.2.0",
-    "react-dom": "^18",
-    "sonner": "^1.4.41",
-    "swr": "^2.2.5",
-    "yup": "^1.4.0"
-  },
-  "devDependencies": {
-    "@types/bcrypt": "^5.0.2",
-    "@types/node": "^20.12.11",
-    "@types/react": "^18",
-    "@types/react-dom": "^18",
-    "eslint": "^8",
-    "eslint-config-next": "14.2.3",
-    "postcss": "^8",
-    "prisma": "^5.13.0",
-    "tailwindcss": "^3.4.1",
-    "typescript": "^5.4.5"
-  }
+    "name": "silar",
+    "version": "0.1.0",
+    "private": true,
+    "scripts": {
+        "dev": "next dev",
+        "build": "prisma generate && next build",
+        "start": "next start",
+        "lint": "next lint",
+        "api-docs": "npx serve ./api-docs",
+        "postinstall": "prisma generate"
+    },
+    "dependencies": {
+        "@prisma/client": "^5.13.0",
+        "axios": "^1.6.8",
+        "bcrypt": "^5.1.1",
+        "chart.js": "^4.4.2",
+        "daisyui": "^4.11.1",
+        "formik": "^2.4.6",
+        "next": "14.2.3",
+        "next-auth": "^4.24.7",
+        "react": "^18",
+        "react-chartjs-2": "^5.2.0",
+        "react-dom": "^18",
+        "sonner": "^1.4.41",
+        "swr": "^2.2.5",
+        "yup": "^1.4.0"
+    },
+    "devDependencies": {
+        "@types/bcrypt": "^5.0.2",
+        "@types/node": "^20.12.11",
+        "@types/react": "^18",
+        "@types/react-dom": "^18",
+        "eslint": "^8",
+        "eslint-config-next": "14.2.3",
+        "postcss": "^8",
+        "prisma": "^5.13.0",
+        "tailwindcss": "^3.4.1",
+        "typescript": "^5.4.5"
+    }
 }
