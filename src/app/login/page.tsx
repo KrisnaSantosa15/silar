@@ -15,13 +15,11 @@ const validationSchema = Yup.object().shape({
     password: Yup.string().required("Password is required"),
 });
 
-const LoginForm = () => {
-    const [isLoading, setIsLoading] = useState<boolean>(false);
+const LoginForm = ({ callbackUrl }) => {
+    const [isLoading, setIsLoading] = useState(false);
     const [showPassword, setShowPassword] = useState(false);
 
     const { push } = useRouter();
-    const searchParams = useSearchParams();
-    const callbackUrl = searchParams.get("callbackUrl") || "/";
 
     const togglePasswordVisibility = () => {
         setShowPassword(!showPassword);
@@ -45,26 +43,19 @@ const LoginForm = () => {
                 });
 
                 if (!res?.error) {
-                    setIsLoading(false);
                     toast.success("Log In successfully");
                     push(callbackUrl);
                 } else {
-                    setIsLoading(false);
                     if (res?.status === 401) {
                         toast.error("Email or password is incorrect");
                     } else {
                         toast.error("Something went wrong");
                     }
                 }
-
-                setIsLoading(false);
             } catch (error) {
-                console.log(error);
-                if (error) {
-                    toast.error("Email or password is incorrect");
-                } else {
-                    toast.error("Something went wrong");
-                }
+                console.error(error);
+                toast.error("Something went wrong");
+            } finally {
                 setIsLoading(false);
             }
         },
@@ -133,7 +124,7 @@ const LoginForm = () => {
                         </div>
                     )}
                     <Button
-                        text={isLoading ? "Logining..." : "Log In"}
+                        text={isLoading ? "Logging in..." : "Log In"}
                         icon="login"
                         textPosition="left"
                         buttonType="submit"
@@ -141,22 +132,17 @@ const LoginForm = () => {
                         classnew="w-full text-center mt-3"
                         disabled={isLoading}
                     />
-                    {/* DIVIDER */}
                     <div className="divider">Or</div>
-                    {/* DIVIDER */}
                     <button
                         type="button"
                         className={`${
                             isLoading
-                                ? "btn-disabled cursor-not-allowed disabled "
+                                ? "btn-disabled cursor-not-allowed disabled"
                                 : ""
-                        }btn btn-outline rounded-lg w-full border-gray-500 text-gray-500 px-3 py-2 min-h-[2.5rem] h-10 hover:bg-transparent hover:text-gray-700`}
+                        } btn btn-outline rounded-lg w-full border-gray-500 text-gray-500 px-3 py-2 min-h-[2.5rem] h-10 hover:bg-transparent hover:text-gray-700`}
                         disabled={isLoading}
                         onClick={() =>
-                            signIn("google", {
-                                callbackUrl,
-                                redirect: false,
-                            })
+                            signIn("google", { callbackUrl, redirect: false })
                         }
                     >
                         {isLoading ? (
@@ -191,9 +177,18 @@ const LoginForm = () => {
     );
 };
 
+const CallbackUrlWrapper = ({ children }) => {
+    const searchParams = useSearchParams();
+    const callbackUrl = searchParams.get("callbackUrl") || "/";
+
+    return children(callbackUrl);
+};
+
 const Page = () => (
     <Suspense fallback={<div>Loading...</div>}>
-        <LoginForm />
+        <CallbackUrlWrapper>
+            {(callbackUrl) => <LoginForm callbackUrl={callbackUrl} />}
+        </CallbackUrlWrapper>
     </Suspense>
 );
 
