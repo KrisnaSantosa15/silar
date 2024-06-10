@@ -99,8 +99,6 @@ export const authOptions: NextAuthOptions = {
                 throw new Error("Please use credentials to sign in.");
             }
 
-            // console.log("LOGIN PAKE CREDENTIALS");
-
             if (!existingUser) {
                 const newUser = await prisma.user.create({
                     data: {
