@@ -99,6 +99,7 @@ export const authOptions: NextAuthOptions = {
                 throw new Error("Please use credentials to sign in.");
             }
 
+            // console.log("Existing User: ", existingUser);
             if (!existingUser) {
                 const newUser = await prisma.user.create({
                     data: {
@@ -128,6 +129,7 @@ export const authOptions: NextAuthOptions = {
         },
         async jwt(params) {
             const { token, user } = params;
+            // console.log(token);
             if (user) {
                 const customUser = user as CustomUser;
                 (token as CustomJWT).id = customUser.id;
@@ -138,6 +140,7 @@ export const authOptions: NextAuthOptions = {
             return token as CustomJWT;
         },
         async session({ session, token }) {
+            // console.log(token);
             return {
                 ...session,
                 user: {
