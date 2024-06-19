@@ -21,23 +21,34 @@ export async function middleware(req: NextRequest) {
     const pathname = req.nextUrl.pathname;
     const token = await getToken({ req, secret: process.env.NEXTAUTH_SECRET });
 
-    // CHECK IF THE ROUTE IS NOT PUBLIC
-    if (!publicRoutes.some((route) => pathname.startsWith(route))) {
-        // CHECK IF THE USER IS LOGGED IN, AND THE URL IS NOT THE AUTH
-        if (
-            pathname.startsWith(baseUrl) &&
-            !restrictedRoutes.includes(pathname) &&
-            !token
-        ) {
+    // CHECK IF THE ROUTE IS PUBLIC
+    const isPublicRoute = publicRoutes.some((route) =>
+        pathname.startsWith(route)
+    );
+
+    // Allow access to public routes
+    if (isPublicRoute) {
+        return NextResponse.next();
+    }
+
+    // CHECK IF THE USER IS LOGGED IN
+    if (!token) {
+        // USER IS NOT LOGGED IN
+        if (!restrictedRoutes.includes(pathname)) {
+            // USER IS TRYING TO ACCESS A RESTRICTED ROUTE WITHOUT LOGIN
             const url = new URL("/login", req.url);
             url.searchParams.set("callbackUrl", encodeURI(req.url));
             return NextResponse.redirect(url);
-        } else if (restrictedRoutes.includes(pathname)) {
-            // IF THE URL IS AUTH, THEN CHECK IF THE USER IS LOGGED IN?
-            if (token) {
-                const url = new URL("/", req.url);
-                return NextResponse.redirect(url);
-            }
+        }
+    } else {
+        // USER IS LOGGED IN
+        if (restrictedRoutes.includes(pathname)) {
+            // USER IS TRYING TO ACCESS LOGIN OR REGISTER PAGE WHILE LOGGED IN
+            const url = new URL("/", req.url);
+            return NextResponse.redirect(url);
         }
     }
+
+    // ALLOW ACCESS TO OTHER ROUTES
+    return NextResponse.next();
 }

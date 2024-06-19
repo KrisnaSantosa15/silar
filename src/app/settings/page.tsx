@@ -29,10 +29,6 @@ const Page = () => {
         }
     };
 
-    //!
-    //! ADA MASALAH PADA AMBIL SESSION
-    //!
-
     const { data, isLoading } = useSWR(
         `/api/teachers/${session?.user?.teacherId}`,
         fetcher
@@ -54,7 +50,7 @@ const Page = () => {
             <section className="mx-auto max-w-7xl mb-4">
                 <Banner textMain="SILAR" textSecondary="Settings" />
                 <div className="my-5">
-                    <p className="text-header">Personalize</p>
+                    {/* <p className="text-header">Personalize</p>
                     <div className="divider my-0" />
                     <div className="flex justify-between items-center my-3">
                         <p className="text-sm sm:text-base">Change Theme</p>
@@ -67,7 +63,7 @@ const Page = () => {
                                 expand_more
                             </span>
                         </button>
-                    </div>
+                    </div> */}
                     {/* <div className="flex justify-between items-center my-3">
                         <p>Primary Color</p>
                         <button

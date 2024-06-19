@@ -9,7 +9,10 @@ type DeleteModalProps = {
 };
 
 const DeleteModal = forwardRef<HTMLDialogElement, DeleteModalProps>(
-    function DeleteModal({ textMain, textSecondary, onClick = () => {} }, ref) {
+    function DeleteModal(
+        { textMain, textSecondary, onClick = () => {} },
+        ref: any
+    ) {
         const [isChecked, setIsChecked] = useState(false);
         const modalRef = useRef<HTMLDialogElement>(null);
 
@@ -28,6 +31,10 @@ const DeleteModal = forwardRef<HTMLDialogElement, DeleteModalProps>(
             returnValue: modalRef.current?.returnValue ?? "",
             show: modalRef.current?.show ?? (() => {}),
             addEventListener: modalRef.current?.addEventListener,
+            removeEventListener: modalRef.current?.removeEventListener,
+            accessKey: modalRef.current?.accessKey,
+            accessKeyLabel: modalRef.current?.accessKeyLabel,
+            autocapitalize: modalRef.current?.autocapitalize,
         }));
 
         return (

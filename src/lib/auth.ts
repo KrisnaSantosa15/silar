@@ -9,22 +9,22 @@ import type { Session } from "next-auth";
 const prisma = new PrismaClient();
 
 interface CustomUser extends NextAuthUser {
-    teacherName?: string | null;
-    teacherId?: string;
+    teacherName?: any | null;
+    teacherId?: any;
     isGoogle?: boolean; // Add isGoogle to CustomUser
 }
 
 interface CustomJWT extends JWT {
-    id?: string;
-    email?: string;
-    teacherName?: string | null;
-    teacherId?: string;
+    id?: any;
+    email?: any;
+    teacherName?: any | null;
+    teacherId?: any;
 }
 
 interface CustomSession extends Session {
     user: {
-        id?: string;
-        email?: string;
+        id?: any;
+        email?: any;
         teacherName?: string | null;
         teacherId?: number | null | undefined;
     };
@@ -90,11 +90,16 @@ export const authOptions: NextAuthOptions = {
                 },
             });
 
-            if (existingUser && !existingUser.isGoogle) {
+            if (
+                existingUser &&
+                existingUser.isGoogle &&
+                account?.provider !== "google"
+            ) {
                 // Disallow Google login if isGoogle is false
                 throw new Error("Please use credentials to sign in.");
             }
 
+            // console.log("Existing User: ", existingUser);
             if (!existingUser) {
                 const newUser = await prisma.user.create({
                     data: {
@@ -124,6 +129,7 @@ export const authOptions: NextAuthOptions = {
         },
         async jwt(params) {
             const { token, user } = params;
+            // console.log(token);
             if (user) {
                 const customUser = user as CustomUser;
                 (token as CustomJWT).id = customUser.id;
@@ -134,6 +140,7 @@ export const authOptions: NextAuthOptions = {
             return token as CustomJWT;
         },
         async session({ session, token }) {
+            // console.log(token);
             return {
                 ...session,
                 user: {
